@@ -35,9 +35,9 @@ A push to `main` deploys the site. The flow, the server layout and the rollback 
 The rules for each folder are in `CONTRIBUTING.md`.
 
 - [site/](site/): the published site, and nothing else.
-  - [index.njk](site/index.njk): home page, with the Exercices, Leçons, Flashcards and Ressources tabs.
-  - [_includes/](site/_includes/), [_data/](site/_data/): layout, partials, icons and data (not published).
-  - [_flashcards/](site/_flashcards/): the flashcard CSV files and their exams and subjects (not published).
+  - [index.njk](site/index.njk): home page, with the Exercices, Leçons, Flashcards and Ressources tabs; exercises and lessons are listed by exam and category.
+  - [_includes/](site/_includes/), [_data/](site/_data/): layout, partials, icons and data, including the exams and categories shared by lessons, exercises and flashcards (not published).
+  - [_flashcards/](site/_flashcards/): the flashcard CSV files and the `Matiere` values of each exam's subjects (not published).
   - [lessons/](site/lessons/): one page per lesson.
   - [exercises/](site/exercises/): one page per exercise.
   - [flashcards.njk](site/flashcards.njk): the flashcards page, with its settings screen.

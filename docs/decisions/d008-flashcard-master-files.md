@@ -2,7 +2,7 @@
 
 Taken on 2026-11-23.
 
-Flashcards come from 2 master CSV files in `site/_flashcards/`, one per kind of card: `acronymes.csv` and `questions.csv`. Each file has the header `Importance,Matiere,Front,Back,Extra`. The build files each card under an exam and a subject by its `Matiere`. `site/_flashcards/flashcards.json` lists the core categories every exam shares (Hardware, Software, Réseau), then the exams in display order (Théorie, Pratique). Each exam gives the `Matiere` values of each category, plus its own extra subjects. A value that is not listed fails the build.
+Flashcards come from 2 master CSV files in `site/_flashcards/`, one per kind of card: `acronymes.csv` and `questions.csv`. Each file has the header `Importance,Matiere,Front,Back,Extra`. The build files each card under an exam and a subject by its `Matiere`. The exams and the core categories they share come from `site/_data/curriculum.json` (D10). For each exam, `site/_flashcards/flashcards.json` gives the `Matiere` values of each category, plus the exam's own extra subjects. A value that is not listed fails the build.
 
 `Matiere` alone picks the exam and the subject: Pratique cards take `Pratique` before the subject (`Pratique OS`). The CSV has no exam column.
 

@@ -1,6 +1,8 @@
 ---
 title: Le masque de sous-réseau
 tags: lesson
+exam: pratique
+category: reseau
 order: 1
 ---
 {% extends "layouts/base.njk" %}
@@ -10,21 +12,58 @@ order: 1
     <h1>Le masque de sous-réseau</h1>
   </header>
 
-  <section class="lesson-card">
-    <h2>Bit, octet et adresse IPv4</h2>
+  <a class="exercise-link lesson-link lesson-reminder" href="{{ rootPrefix }}lessons/binary/">
+    <span class="reminder-label">À lire avant de commencer</span>
+    <span class="exercise-title">
+      {% icon "book" %}
+      Leçon&nbsp;: le binaire
+    </span>
+    <span class="reminder-text">Cette leçon utilise les bits, les octets et le passage du binaire au décimal. Si ces notions sont nouvelles pour vous, lisez d'abord la leçon sur le binaire.</span>
+  </a>
+
+  <details class="lesson-card lesson-recap">
+    <summary>
+      <span class="reminder-label recap-label">{% icon "info" %} Rappel</span>
+      <h2>Réseau, hôte et adresse IPv4</h2>
+      <span class="reminder-text">Ces notions sont supposées connues. Ouvrez ce rappel si besoin.</span>
+    </summary>
     <div class="panel">
-      <p>Un <strong>bit</strong> (de l'anglais <em>binary digit</em>, «&nbsp;chiffre binaire&nbsp;») est la plus petite unité d'information en informatique&nbsp;: il ne peut valoir que <strong>0</strong> ou <strong>1</strong>.</p>
-      <p>Un <strong>octet</strong> est un groupe de <strong>8 bits</strong>. Sa plus petite valeur s'obtient quand tous ses bits valent 0, sa plus grande quand tous ses bits valent 1&nbsp;:</p>
-      <div class="binary-scroll">
-        <table class="weight-table">
-          <thead><tr><td></td><th scope="col">Minimum</th><th scope="col">Maximum</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Binaire</th><td>00000000</td><td class="is-set">11111111</td></tr>
-            <tr><th scope="row">Décimal</th><td>0</td><td class="is-set">255</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Un octet peut donc prendre 256 valeurs différentes, de 0 à 255.</p>      <p>Une adresse IPv4 est composée de <strong>32 bits</strong>, regroupés en <strong>4 octets</strong>. Pour la rendre plus lisible, on l'écrit d'habitude en notation décimale pointée&nbsp;: chaque octet est converti en un nombre décimal entre 0 et 255, et les octets sont séparés par des points, par exemple <code id="dotted-example"></code>.</p>
+      <p>Un <strong>réseau</strong> est un ensemble d'appareils (ordinateurs, téléphones, imprimantes…) reliés entre eux pour échanger des données. Par exemple, les appareils connectés à la box internet d'une maison forment un réseau.</p>
+      <p>Chaque appareil connecté à un réseau s'appelle un <strong>hôte</strong> (<em>host</em> en anglais). Pour que les données arrivent au bon hôte, chacun reçoit une <strong>adresse IP</strong>, un peu comme une adresse postale.</p>
+      <p>IP vient de l'anglais <em>Internet Protocol</em>&nbsp;: c'est l'ensemble des règles qui permet aux appareils d'échanger des données sur un réseau et sur internet. <strong>IPv4</strong> est la version de ces règles.</p>
+      <p>Une adresse IPv4 est composée de <strong>32 bits</strong>, regroupés en <strong>4 octets</strong>. Pour la rendre plus lisible, on l'écrit d'habitude en notation décimale pointée&nbsp;: chaque octet est converti en un nombre décimal entre 0 et 255, et les octets sont séparés par des points, par exemple <code id="dotted-example"></code>.</p>
+    </div>
+  </details>
+
+  <section class="lesson-card">
+    <h2>Le masque de sous-réseau</h2>
+    <div class="panel">
+      <p>Une adresse IPv4 se découpe en deux parties, comme une adresse postale se découpe en nom de rue et numéro de maison&nbsp;:</p>
+      <ul>
+        <li>les premiers bits, les <strong>bits réseau</strong>, désignent le réseau. Tous les hôtes d'un même réseau ont les mêmes bits réseau&nbsp;;</li>
+        <li>les bits restants, les <strong>bits d'hôte</strong>, désignent l'hôte à l'intérieur de ce réseau. Chaque hôte du réseau a des bits d'hôte différents.</li>
+      </ul>
+      <p>Un grand réseau peut être découpé en plusieurs réseaux plus petits, appelés <strong>sous-réseaux</strong>. Dans cette leçon et son exercice, «&nbsp;réseau&nbsp;» et «&nbsp;sous-réseau&nbsp;» désignent la même chose&nbsp;: le groupe d'adresses auquel appartient l'hôte.</p>
+      <p>Le <strong>masque de sous-réseau</strong> (<em>subnet mask</em>) indique où se trouve la frontière entre bits réseau et bits d'hôte. C'est un nombre de 32 bits, comme l'adresse&nbsp;: il commence par des 1, placés sous les bits réseau, et finit par des 0, placés sous les bits d'hôte.</p>
+      <p>À quoi sert-il&nbsp;? Avant d'envoyer des données, un hôte utilise le masque pour comparer les bits réseau de sa propre adresse avec ceux de l'adresse de destination&nbsp;:</p>
+      <ul>
+        <li>s'ils sont identiques, la destination est dans le même sous-réseau&nbsp;: l'hôte lui envoie les données directement&nbsp;;</li>
+        <li>sinon, la destination est ailleurs&nbsp;: l'hôte envoie les données au <strong>routeur</strong>, qui les transmet vers les autres réseaux. À la maison, le routeur, c'est la box internet.</li>
+      </ul>
+      <p>On l'écrit souvent en abrégé, juste après l'adresse&nbsp;: c'est le <strong>préfixe</strong> <code>/n</code>, où <code>n</code> est le nombre de bits à 1 du masque, donc le nombre de bits réseau. Par exemple, <code>/22</code> veut dire 22 bits réseau et <code>32 − 22 = 10</code> bits d'hôte.</p>
+    </div>
+  </section>
+
+  <section class="lesson-card">
+    <h2>Les adresses d'un sous-réseau</h2>
+    <div class="panel">
+      <p>Avec <code>h</code> bits d'hôte, un sous-réseau contient 2<sup>h</sup> adresses (voir <a href="{{ rootPrefix }}lessons/binary/#why-256">«&nbsp;Pourquoi 256&nbsp;?&nbsp;»</a> dans la leçon sur le binaire). Elles vont de la première, où tous les bits d'hôte valent 0, à la dernière, où tous les bits d'hôte valent 1.</p>
+      <p>Deux de ces adresses ne sont jamais données à un hôte&nbsp;:</p>
+      <ul>
+        <li>la première, l'<strong>adresse réseau</strong> (<em>network address</em>), désigne le sous-réseau lui-même&nbsp;;</li>
+        <li>la dernière, l'<strong>adresse de diffusion</strong> (<em>broadcast address</em>), sert à envoyer des données à tous les hôtes du sous-réseau à la fois, comme une annonce au haut-parleur.</li>
+      </ul>
+      <p>Il reste donc 2<sup>h</sup> − 2 adresses pour les hôtes.</p>
     </div>
   </section>
 

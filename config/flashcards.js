@@ -107,20 +107,20 @@ function readSourceCards(file, subjectIdByMatiere) {
 
 // An exam's subjects: the shared categories first, in their listed order, then the exam's own extras.
 // A subject's id is prefixed with its exam's id, so 2 exams can share a category.
-function examSubjects(exam, categories) {
-  const unknown = Object.keys(exam.categories).filter(
+function examSubjects(exam, examMatieres, categories) {
+  const unknown = Object.keys(examMatieres.categories ?? {}).filter(
     (categoryId) => !categories.some((category) => category.id === categoryId),
   );
   if (unknown.length > 0) {
-    throw new Error(`flashcards.json, exam "${exam.id}": unknown categories: ${unknown.join(", ")}`);
+    throw new Error(`flashcards.json, exam "${exam.id}": categories not in curriculum.json: ${unknown.join(", ")}`);
   }
   const coreSubjects = categories.map((category) => ({
     id: category.id,
     title: category.title,
-    matieres: exam.categories[category.id] ?? [],
+    matieres: examMatieres.categories?.[category.id] ?? [],
     isCore: true,
   }));
-  const extraSubjects = (exam.extras ?? []).map((extra) => ({ ...extra, isCore: false }));
+  const extraSubjects = (examMatieres.extras ?? []).map((extra) => ({ ...extra, isCore: false }));
   return [...coreSubjects, ...extraSubjects].map((subject) => ({
     ...subject,
     id: `${exam.id}-${subject.id}`,
@@ -129,11 +129,20 @@ function examSubjects(exam, categories) {
 }
 
 // Every card, sorted by exam, then by subject, then by source, with the filters' counts.
-export function loadFlashcards(flashcardsDir) {
-  const { sources, categories, exams } = JSON.parse(
+export function loadFlashcards(flashcardsDir, { exams, categories }) {
+  const { sources, exams: matieresByExam } = JSON.parse(
     readFileSync(path.join(flashcardsDir, "flashcards.json"), "utf8"),
   );
-  const subjectsByExam = exams.map((exam) => ({ exam, subjects: examSubjects(exam, categories) }));
+  const unknownExams = Object.keys(matieresByExam).filter(
+    (examId) => !exams.some((exam) => exam.id === examId),
+  );
+  if (unknownExams.length > 0) {
+    throw new Error(`flashcards.json: exams not in curriculum.json: ${unknownExams.join(", ")}`);
+  }
+  const subjectsByExam = exams.map((exam) => ({
+    exam,
+    subjects: examSubjects(exam, matieresByExam[exam.id] ?? {}, categories),
+  }));
   const subjects = subjectsByExam.flatMap(({ subjects: examSubjectList }) => examSubjectList);
   const subjectIdByMatiere = new Map(
     subjects.flatMap((subject) => subject.matieres.map((matiere) => [matiere, subject.id])),

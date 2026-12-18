@@ -37,12 +37,14 @@ title: Cours d'informatique - DYL
   </section>
 
   <section class="tab-panel" role="tabpanel" id="lessons" aria-labelledby="tab-lessons">
-{%- set pages = collections.lessons %}
+{%- set groups = collections.lessons %}
+{%- set tabId = "lessons" %}
 {% include "partials/page-list.njk" %}
   </section>
 
   <section class="tab-panel" role="tabpanel" id="exercises" aria-labelledby="tab-exercises">
-{%- set pages = collections.exercises %}
+{%- set groups = collections.exercises %}
+{%- set tabId = "exercises" %}
 {% include "partials/page-list.njk" %}
   </section>
 {% endblock %}

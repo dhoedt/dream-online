@@ -1,0 +1,12 @@
+{
+  "exams": [
+    { "id": "theorie", "title": "Théorie" },
+    { "id": "pratique", "title": "Pratique" }
+  ],
+  "categories": [
+    { "id": "bases", "title": "Bases" },
+    { "id": "hardware", "title": "Hardware" },
+    { "id": "software", "title": "Software" },
+    { "id": "reseau", "title": "Réseau" }
+  ]
+}

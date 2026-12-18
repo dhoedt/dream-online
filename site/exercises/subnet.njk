@@ -1,6 +1,8 @@
 ---
 title: Le masque de sous-réseau
 tags: exercise
+exam: pratique
+category: reseau
 order: 1
 ---
 {% extends "layouts/base.njk" %}
@@ -17,7 +19,7 @@ order: 1
 
   <h1>Exercice&nbsp;: le masque de sous-réseau</h1>
   <div class="statement" id="statement">
-    <p class="statement-label">Adresse IPv4 d'un hôte et son masque de sous-réseau</p>
+    <p class="statement-label">Adresse IPv4 d'un hôte et préfixe de son masque de sous-réseau</p>
     <div class="statement-row">
       <div class="statement-value">
         <p class="statement-address" id="statement-address"></p>
@@ -48,7 +50,7 @@ order: 1
         </button>
       </div>
     </div>
-    <p class="group-label custom-help" id="custom-help" hidden>Entrée pour valider, Échap pour annuler.</p>
+    <p class="group-label custom-help" id="custom-help" hidden>Touche Entrée pour valider, touche Échap (Esc, en haut à gauche du clavier) pour annuler.</p>
     <p class="feedback" role="status"></p>
   </div>
 
@@ -222,7 +224,7 @@ order: 1
 
     if (mismatchedFields.length > 0) {
       mismatchedFields.forEach((input) => setFieldWrong(input, true));
-      setFeedback(section, '✗ Incorrect. Corrigez les champs signalés et réessayez, ou consultez l\'aide ci-dessous.', 'is-wrong');
+      setFeedback(section, '✗ Incorrect. Corrigez les champs signalés et réessayez, ou affichez l\'indice (bouton ampoule) ou la réponse.', 'is-wrong');
       return;
     }
 
@@ -259,10 +261,10 @@ order: 1
     const custom = createExercise(octetsToInt(octets), prefix);
     const addressFields = [0, 1, 2, 3];
     if (custom.address === custom.network) {
-      return { error: `${formatDotted(custom.address)} est l'adresse réseau de ce sous-réseau, pas l'adresse d'une machine : choisissez une autre adresse.`, wrongFields: addressFields };
+      return { error: `${formatDotted(custom.address)} est l'adresse réseau de ce sous-réseau, pas l'adresse d'un hôte : choisissez une autre adresse.`, wrongFields: addressFields };
     }
     if (custom.address === custom.broadcast) {
-      return { error: `${formatDotted(custom.address)} est l'adresse de diffusion (broadcast) de ce sous-réseau, pas l'adresse d'une machine : choisissez une autre adresse.`, wrongFields: addressFields };
+      return { error: `${formatDotted(custom.address)} est l'adresse de diffusion (broadcast) de ce sous-réseau, pas l'adresse d'un hôte : choisissez une autre adresse.`, wrongFields: addressFields };
     }
     return { exercise: custom };
   }

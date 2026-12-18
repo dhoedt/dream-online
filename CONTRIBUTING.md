@@ -18,13 +18,14 @@ site/                    the published site
 ├── js/common.js         helpers shared by the exercises (panels, feedback, wrong fields)
 ├── js/<topic>.js        logic shared by the lesson and the exercise of one topic (subnet.js)
 ├── _includes/           layouts/, partials/ and icons/ (not published)
-├── _data/               resources.json, build time and commit, flashcards, derived page data (not published)
+├── _data/               resources.json, curriculum.json (exams and categories), build time and commit, flashcards, derived page data (not published)
 └── _flashcards/         the flashcard CSV files and flashcards.json (not published)
 eleventy.config.js       11ty config: input, output, filters, shortcodes, collections, copied files
-config/                  the code behind the config: asset_url, icon, page kinds, root prefix, CSV and flashcards
+config/                  the code behind the config: asset_url, icon, page kinds, root prefix, curriculum, CSV and flashcards
 package.json             Node version, 11ty dependency, npm scripts
 deploy.sh                runs on the server: updates the clone, builds a release, switches to it
 .github/workflows/       the deploy workflow
+.claude/skills/          agent skills for reviewing content (neophyte-review: reads material as a first-day student)
 docs/
 ├── architecture.md      pages, shared code, build and deploy
 ├── decisions/           one file per decision
@@ -64,15 +65,19 @@ When code and docs disagree, fix one of them; do not leave both.
 
 ### Adding a lesson or an exercise
 
-1. Copy an existing page of the same kind, then set its front matter. The page appears in its home page tab with no other change.
+1. Copy an existing page of the same kind, then set its front matter. The page appears in its home page tab, under its exam and category, with no other change.
 
    ```yaml
    ---
    title: Le masque de sous-réseau
    tags: lesson        # or exercise
-   order: 1            # position in its tab
+   exam: pratique      # theorie or pratique
+   category: reseau    # bases, hardware, software or reseau
+   order: 1            # position in its category
    ---
    ```
+
+   The ids are listed in `_data/curriculum.json`; any other value fails the build. A page has one exam. When a topic fits both, pick the one where it is practised.
 
 2. Keep `{% extends "layouts/base.njk" %}`, the `main` block (the `<h1>` and the content) and the `after_main` block (the scripts). The head, the `<title>` and the back link come from the layout.
 3. When a lesson and an exercise cover the same topic, put the shared logic in `js/<topic>.js` and link the lesson to its exercise.
@@ -83,7 +88,7 @@ A title starting with a proper noun gets a wrong `<title>`, since its first lett
 
 1. Export the `all` tab of the cards' spreadsheet as CSV, keeping the header `Importance,Matiere,Front,Back,Extra`.
 2. Replace `_flashcards/acronymes.csv` or `_flashcards/questions.csv` with it. Keep the file name.
-3. A new `Matiere` value needs an entry in `_flashcards/flashcards.json`: add it to a category of its exam, or to one of the exam's `extras`, or add an extra where it should appear in the list. Otherwise the build fails.
+3. A new `Matiere` value needs an entry in `_flashcards/flashcards.json`: add it to a category of its exam, or to one of the exam's `extras`, or add an extra where it should appear in the list. Otherwise the build fails. A new exam or core category goes in `_data/curriculum.json` first; it then applies to the lessons and exercises too.
 
 A card's `Matiere` picks both its exam and its subject. Théorie cards use the bare subject (`Hardware`); Pratique cards add `Pratique` before it (`Pratique Hardware`). `flashcards.json` holds the full list.
 

@@ -3,15 +3,8 @@
     { "id": "acronymes", "file": "acronymes.csv", "title": "Acronymes" },
     { "id": "questions", "file": "questions.csv", "title": "Questions" }
   ],
-  "categories": [
-    { "id": "hardware", "title": "Hardware" },
-    { "id": "software", "title": "Software" },
-    { "id": "reseau", "title": "Réseau" }
-  ],
-  "exams": [
-    {
-      "id": "theorie",
-      "title": "Théorie",
+  "exams": {
+    "theorie": {
       "categories": {
         "hardware": ["Hardware"],
         "software": ["OS", "Software"],
@@ -19,9 +12,7 @@
       },
       "extras": []
     },
-    {
-      "id": "pratique",
-      "title": "Pratique",
+    "pratique": {
       "categories": {
         "hardware": ["Pratique Hardware"],
         "software": ["Pratique OS"],
@@ -31,5 +22,5 @@
         { "id": "raccourcis", "title": "Raccourcis clavier", "matieres": ["Shortcuts", "Pratique Raccourcis"] }
       ]
     }
-  ]
+  }
 }
