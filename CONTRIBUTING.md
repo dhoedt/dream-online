@@ -14,7 +14,8 @@ site/                    the published site
 ├── flashcards.njk       the flashcards page: settings, then study
 ├── lessons/             one page per lesson (.njk)
 ├── exercises/           one page per exercise (.njk)
-├── css/style.css        the only stylesheet, shared by every page
+├── exam-results/        unlisted CESS P results explorer: index.njk, data/<session>/resultats_extraits.csv
+├── css/style.css        the shared stylesheet, used by every page except exam-results/
 ├── js/common.js         helpers shared by the exercises (panels, feedback, wrong fields)
 ├── js/<topic>.js        logic shared by the lesson and the exercise of one topic (subnet.js)
 ├── _includes/           layouts/, partials/ and icons/ (not published)
@@ -88,6 +89,15 @@ A title starting with a proper noun gets a wrong `<title>`, since its first lett
 A card's `Matiere` picks both its exam and its subject. Théorie cards use the bare subject (`Hardware`); Pratique cards add `Pratique` before it (`Pratique Hardware`). `flashcards.json` holds the full list.
 
 Card text is plain text, plus `<br>`, `<b>…</b>` and `` `code` ``. The build rules are in `docs/architecture.md` (Flashcards).
+
+### Updating the exam results
+
+The data comes from the separate `dyl-exam-results` project, which writes one `data/out/<session>/resultats_extraits.csv` per session.
+
+1. Copy each session's `resultats_extraits.csv` to `exam-results/data/<session>/`. Keep the file name and the session folder name (`2026-2027-1`).
+2. A new session also needs an entry at the top of the `SESSIONS` list in `exam-results/index.njk`, newest first.
+
+The page is a copy of that project's `explorer.html`. A change made there must be copied again, keeping the edits listed in `docs/architecture.md` (Exam results).
 
 ### Page conventions
 

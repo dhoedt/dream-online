@@ -41,6 +41,7 @@ The rules for each folder are in `CONTRIBUTING.md`.
   - [lessons/](site/lessons/): one page per lesson.
   - [exercises/](site/exercises/): one page per exercise.
   - [flashcards.njk](site/flashcards.njk): the flashcards page, with its settings screen.
+  - [exam-results/](site/exam-results/): the unlisted CESS P results explorer and its data, one CSV per session.
   - [css/](site/css/), [js/](site/js/): shared style and scripts.
 - [eleventy.config.js](eleventy.config.js), [config/](config/): the 11ty build.
 - [docs/architecture.md](docs/architecture.md): pages, shared code, build and deploy.

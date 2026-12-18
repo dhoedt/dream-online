@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Unlisted page holding personal data: keep it out of search engines -->
+<meta name="robots" content="noindex">
+<title>Résultats du CESS</title>
+<link rel="icon" href="data:,">
+<style>
+:root {
+  color-scheme: light;
+  --surface: #ffffff;
+  --page: #f9f9f9;
+  --ink: #191919;
+  --ink-2: #666666;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --border: rgba(11, 11, 11, 0.10);
+  --wash: rgba(11, 11, 11, 0.045);
+  --series-1: #257de0;
+  /* Categorical slots 2-6, in the validated order (timeline: one line per section) */
+  --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac; --series-6: #008a17;
+  --muted-fill: #cfcfcf;
+  --pass: #257de0;
+  --fail: #dc3c3d;
+  --absent: #b3b3b3;
+  --on-pass: #ffffff;
+  --on-fail: #ffffff;
+  --on-absent: #0b0b0b;
+  --not-present: #6f6f6f;
+  --on-not-present: #ffffff;
+  --div-neg: #dc3c3d;
+  --div-mid: #efefef;
+  --div-pos: #1757ac;
+  --seq-lo: #cce3fd;
+  --seq-hi: #0e3d7e;
+  --empty-cell: #f3f3f3;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --surface: #191919; --page: #0b0b0b; --ink: #efefef; --ink-2: #9c9c9c;
+    --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --wash: rgba(255, 255, 255, 0.06);
+    --series-1: #338ced; --muted-fill: #3d3d3d; --pass: #338ced; --fail: #eb6263; --absent: #5e5e5e; --not-present: #9a9a9a; --on-not-present: #0b0b0b;
+    --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23;
+    --on-pass: #ffffff; --on-fail: #ffffff; --on-absent: #ffffff;
+    --div-neg: #eb6263; --div-mid: #383838; --div-pos: #338ced; --seq-lo: #16263b; --seq-hi: #9dc8f7;
+    --empty-cell: #222222;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #191919; --page: #0b0b0b; --ink: #efefef; --ink-2: #9c9c9c;
+  --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --wash: rgba(255, 255, 255, 0.06);
+  --series-1: #338ced; --muted-fill: #3d3d3d; --pass: #338ced; --fail: #eb6263; --absent: #5e5e5e; --not-present: #9a9a9a; --on-not-present: #0b0b0b;
+  --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23;
+  --on-pass: #ffffff; --on-fail: #ffffff; --on-absent: #ffffff;
+  --div-neg: #eb6263; --div-mid: #383838; --div-pos: #338ced; --seq-lo: #16263b; --seq-hi: #9dc8f7;
+  --empty-cell: #222222;
+}
+
+* { box-sizing: border-box; }
+/* The hidden attribute must win over display rules such as .multi .option { display: flex } */
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+h1 { font-size: 21px; margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+h2 { font-size: 16px; margin: 0; font-weight: 620; }
+.secondary { color: var(--ink-2); }
+.small { font-size: 13px; }
+
+/* Icons (inline SVG sprite, stroke style) */
+.icon { display: inline-block; width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -3px; overflow: visible; }
+.icon-button { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; border: 1px solid transparent; background: transparent; color: var(--ink-2); border-radius: 8px; cursor: pointer; }
+.icon-button:hover { background: var(--wash); color: var(--ink); }
+.icon-button[aria-pressed="true"], .icon-button[aria-expanded="true"] { background: var(--wash); color: var(--series-1); }
+.icon-button:focus-visible, .view-button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+.icon-button .icon { width: 18px; height: 18px; }
+
+/* Header: the page title scrolls away, the row of actions below it stays at the top of the window */
+.page-title { padding-top: 22px; padding-bottom: 6px; }
+.page-title p { margin: 2px 0 0; }
+.site-head { position: sticky; top: 0; z-index: 25; background: var(--page); border-bottom: 1px solid var(--grid); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); }
+.page-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding-top: 10px; padding-bottom: 10px; }
+.theme-toggle { border-color: var(--border); background: var(--surface); }
+/* View and theme buttons: on the same row as the session button, pushed to the right */
+.head-actions { display: flex; align-items: center; gap: 8px; flex: none; margin-left: auto; }
+/* Switch between the student view and the detailed view: a pill button in the header */
+.view-button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 4px 14px; min-height: 36px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 14px; cursor: pointer; }
+.view-button:hover { border-color: var(--axis); background: var(--wash); }
+.view-button .icon { color: var(--series-1); }
+/* Session menu: a pill button opening the list of sessions */
+.other-sessions { position: relative; }
+.other-sessions > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 0 12px 0 14px; min-height: 36px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink-2); }
+.other-sessions > summary::-webkit-details-marker { display: none; }
+.other-sessions > summary:hover { border-color: var(--axis); background: var(--wash); }
+.other-sessions > summary:focus-visible { outline: 2px solid var(--series-1); outline-offset: 1px; }
+.other-sessions[open] > summary { border-color: var(--series-1); }
+.other-sessions > summary b { color: var(--ink); font-weight: 600; }
+.other-sessions > summary > .icon:first-child { color: var(--series-1); }
+/* An older session than the latest one: the button stands out */
+.other-sessions.older > summary { border-color: var(--series-4); background: color-mix(in srgb, var(--series-4) 12%, var(--surface)); }
+.other-sessions .chevron { transition: transform 0.15s ease; }
+.other-sessions[open] .chevron { transform: rotate(180deg); }
+.session-menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 30; min-width: 270px; display: grid; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); }
+.session-menu .menu-title { margin: 2px 10px 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.session-menu button { display: flex; justify-content: space-between; gap: 12px; border: 0; background: none; text-align: left; padding: 8px 10px; border-radius: 6px; cursor: pointer; color: var(--ink); }
+.session-menu button:hover, .session-menu button:focus-visible { background: var(--wash); outline-offset: -2px; }
+.session-menu button[aria-current="true"] { font-weight: 600; background: color-mix(in srgb, var(--series-1) 8%, transparent); }
+/* Section selector of the student view, once a section is chosen */
+.section-switch { display: inline-flex; align-items: stretch; min-height: 36px; padding: 3px; gap: 3px; border: 1px solid var(--border); border-radius: 999px; background: var(--wash); }
+.section-switch button { border: 0; background: none; padding: 0 16px; border-radius: 999px; cursor: pointer; font-weight: 550; color: var(--ink-2); }
+.section-switch button:hover { color: var(--ink); }
+.section-switch button[aria-pressed="true"] { background: var(--surface); color: var(--series-1); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+.section-switch button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 0; }
+/* Drop-down used instead of the pill switch when there are too many sections for one row */
+.section-select { min-height: 36px; border-radius: 999px; padding-left: 12px; }
+@media (max-width: 640px) {
+  /* Compact header: the way back to the latest session is the first entry of the session menu */
+  #back-to-latest { display: none; }
+  .view-button .view-label { display: none; }
+  .view-button { min-width: 36px; padding: 0; }
+}
+/* Student view: section figures and the matricule search; detailed view: filters and every panel */
+body[data-view="student"] .advanced-only { display: none !important; }
+body[data-view="advanced"] .student-only { display: none !important; }
+body[data-view="student"] .wrap { max-width: 860px; }
+/* A pair of cards with one hidden: the other takes the full width */
+.two-col:has(> .card[hidden]) { grid-template-columns: minmax(0, 1fr); }
+
+/* Filter bar */
+.filters { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--page) 86%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); }
+/* The main filters: four boxes of the same height, no outside captions */
+.filter-main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px 0 8px; }
+.filter-item { min-width: 0; width: 100%; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--grid); }
+.control { display: inline-flex; align-items: center; gap: 6px; }
+.control > span.caption { color: var(--ink-2); font-size: 13px; }
+.field, .multi > summary { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 6px 10px; min-height: 40px; }
+.field:hover, .multi > summary:hover { border-color: var(--axis); }
+.field:focus-visible, .multi > summary:focus-visible { outline: 2px solid var(--series-1); outline-offset: 0; }
+input.field[type="number"] { width: 72px; }
+/* A field with a leading icon (and, for selects, a trailing chevron) */
+.with-icon { position: relative; display: block; }
+.with-icon > .icon { position: absolute; top: 50%; transform: translateY(-50%); color: var(--ink-2); pointer-events: none; }
+.with-icon > .icon:first-child { left: 12px; }
+.with-icon > .field { width: 100%; padding-left: 36px; }
+/* Selects: same chevron as the list menus (mid grey, readable in both themes) */
+select.field { appearance: none; -webkit-appearance: none; padding-right: 32px; cursor: pointer; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center / 16px; }
+.multi { position: relative; }
+.multi > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; white-space: nowrap; padding-left: 12px; }
+.multi > summary > .icon { color: var(--ink-2); }
+.multi > summary .summary-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.multi > summary::-webkit-details-marker { display: none; }
+.multi > summary .chevron { transition: transform 0.15s ease; }
+.multi[open] > summary .chevron { transform: rotate(180deg); }
+.multi[open] > summary { border-color: var(--series-1); }
+.multi.active > summary { border-color: var(--series-1); background: color-mix(in srgb, var(--series-1) 8%, var(--surface)); }
+.multi .menu { position: absolute; top: calc(100% + 4px); left: 0; width: min(340px, calc(100vw - 24px)); max-height: min(420px, 70vh); display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); z-index: 30; }
+.multi .menu-top { padding: 8px; display: flex; gap: 6px; border-bottom: 1px solid var(--grid); }
+.multi .menu-top input { flex: 1; min-width: 0; }
+.multi .options { overflow: auto; padding: 4px 0; overscroll-behavior: contain; }
+.multi .option { display: flex; align-items: center; gap: 10px; padding: 6px 12px; min-height: 36px; cursor: pointer; }
+.multi .option:hover { background: var(--wash); }
+.multi .option input { width: 18px; height: 18px; flex: none; accent-color: var(--series-1); }
+.multi .option .name { flex: 1; }
+.multi .option.pinned .name { font-weight: 600; }
+.multi .option.pinned-last { border-bottom: 1px solid var(--grid); margin-bottom: 4px; padding-bottom: 10px; }
+.multi .option .count { color: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.multi .menu-bottom { display: none; padding: 8px; border-top: 1px solid var(--grid); }
+.link-button { border: 0; background: none; color: var(--series-1); cursor: pointer; padding: 6px 8px; min-height: 32px; border-radius: 6px; }
+.link-button:hover { background: var(--wash); }
+.switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-height: 32px; }
+.switch:has(input:disabled) { opacity: 0.45; cursor: default; }
+.switch input { width: 18px; height: 18px; margin: 0; accent-color: var(--series-1); }
+.filter-status { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 0 0 8px; }
+.summary-line { color: var(--ink-2); font-size: 13px; }
+.link-button.with-label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.filter-warnings { margin: 0 0 10px; padding: 8px 12px 8px 28px; border-left: 3px solid #d08b00; border-radius: 6px; background: var(--wash); color: var(--ink); font-size: 12.5px; max-width: 90ch; }
+.filter-warnings li + li { margin-top: 4px; }
+.row-label { flex: none; width: 92px; color: var(--ink-2); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+
+/* Tablets: two filters per row */
+@media (max-width: 760px) {
+  .filter-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .row-label { width: 100%; }
+}
+/* Phones and short screens: the filter bar scrolls away instead of covering the content */
+/* The advanced filters are too tall to stay on screen */
+@media (max-width: 760px), (max-height: 560px) {
+  .filters { position: static; }
+}
+body[data-view="advanced"] .filters { position: static; }
+/* Phones: the list menus open as a sheet at the bottom of the screen */
+@media (max-width: 600px) {
+  .wrap { padding: 0 12px; }
+  .page-title { padding-top: 16px; }
+  h1 { font-size: 19px; }
+  .multi .menu { position: fixed; left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 75vh; box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.25); }
+  .multi .menu-bottom { display: block; }
+  .multi .menu-bottom button { width: 100%; min-height: 44px; border: 0; border-radius: 8px; background: var(--series-1); color: #ffffff; font-weight: 600; cursor: pointer; }
+  .control { width: 100%; justify-content: space-between; }
+}
+/* Touch screens: larger targets */
+@media (pointer: coarse) {
+  .field, .multi > summary { min-height: 44px; }
+  .icon-button { width: 44px; height: 44px; }
+  .multi .option { min-height: 44px; }
+  .switch { min-height: 44px; }
+}
+
+/* Panel visibility: a separate strip, styled as chips so it never reads as a data filter */
+.panel-bar { border-bottom: 1px solid var(--border); background: var(--page); }
+.panel-bar .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; padding-top: 10px; padding-bottom: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid var(--border); background: transparent; color: var(--ink-2); border-radius: 999px; padding: 3px 12px 3px 10px; min-height: 30px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; border-style: dashed; }
+.chip .icon { width: 14px; height: 14px; }
+.chip[aria-pressed="true"] { background: var(--surface); color: var(--ink); border-color: var(--axis); border-style: solid; }
+.chip[aria-pressed="true"] .icon { color: var(--series-1); }
+.chip:hover { background: var(--wash); }
+
+/* Cards */
+main { padding: 24px 0 72px; display: grid; gap: 20px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px 24px; container-type: inline-size; min-width: 0; }
+.card[hidden] { display: none; }
+.card-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+.card-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; }
+.card-title { display: flex; align-items: center; gap: 8px; }
+.card-title .icon { color: var(--series-1); width: 18px; height: 18px; }
+.card-actions { display: flex; gap: 2px; margin: -4px -6px 0 0; }
+.card-info { margin: -6px 0 18px; padding: 10px 14px; border-radius: 10px; background: var(--wash); color: var(--ink-2); font-size: 13.5px; max-width: 80ch; }
+.card-note { margin: 14px 0 0; color: var(--ink-2); font-size: 13px; }
+.card-note:empty { display: none; }
+.empty-state { padding: 28px 0; text-align: center; color: var(--ink-2); }
+.two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+@media (max-width: 900px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+
+/* Overview */
+.hero { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.hero-value { font-size: 56px; font-weight: 650; line-height: 1; letter-spacing: -0.02em; color: var(--pass); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 22px 0 24px; }
+/* Each tile spans three rows of the grid so labels, values and details line up even when a label wraps */
+.tile { background: var(--wash); border-radius: 12px; padding: 12px 14px; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+.tile .label { display: flex; align-items: flex-start; gap: 6px; color: var(--ink-2); font-size: 13px; line-height: 1.35; }
+.tile .label .icon { width: 15px; height: 15px; margin-top: 1px; }
+.tile .value { font-size: 24px; font-weight: 640; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.tile .detail { color: var(--ink-2); font-size: 12.5px; }
+.segbar { display: flex; gap: 3px; height: 12px; }
+.segbar .part { border-radius: 6px; min-width: 3px; cursor: default; }
+.segbar .part:hover, .segbar .part:focus-visible { filter: brightness(1.08); outline: 2px solid var(--ink); outline-offset: 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; color: var(--ink-2); font-size: 13px; }
+.legend b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.legend .key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.legend .line-key { display: inline-block; width: 16px; border-top: 1.5px dashed var(--ink-2); margin-right: 6px; vertical-align: 3px; }
+
+/* Horizontal bars */
+.hbars { position: relative; --label-w: 200px; --value-w: 64px; }
+.hbar-row { display: grid; grid-template-columns: var(--label-w) minmax(0, 1fr); gap: 12px; align-items: center; min-height: 26px; border-radius: 6px; cursor: default; }
+.hbar-row:hover, .hbar-row:focus-visible { background: var(--wash); outline: none; }
+.hbar-row:focus-visible { box-shadow: 0 0 0 2px var(--series-1); }
+.hbar-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 4px; font-size: 14px; }
+.hbar-track { display: flex; align-items: center; }
+.hbar-plot { position: relative; flex: 1; height: 26px; }
+.hbar-spacer { width: var(--value-w); flex: none; }
+.hbar { position: absolute; left: 0; top: 8px; height: 10px; border-radius: 0 5px 5px 0; }
+.hbar-row:hover .hbar { filter: brightness(1.1); }
+/* The value label masks the grid and reference lines behind it */
+.hbar-value { position: absolute; top: 3px; white-space: nowrap; font-size: 12.5px; font-variant-numeric: tabular-nums; background: var(--surface); padding: 0 3px; border-radius: 3px; }
+.hbar-overlay { position: absolute; top: 0; bottom: 22px; left: calc(var(--label-w) + 12px); right: var(--value-w); pointer-events: none; }
+.hbar-overlay .gridline { position: absolute; top: 0; bottom: 0; border-left: 1px solid var(--grid); }
+.hbar-overlay .gridline.baseline { border-left-color: var(--axis); }
+.hbar-overlay .refline { position: absolute; top: -4px; bottom: 0; border-left: 1.5px dashed var(--ink-2); }
+.hbar-overlay .refline span { position: absolute; top: -18px; left: 4px; white-space: nowrap; font-size: 12px; color: var(--ink-2); background: var(--surface); padding: 0 3px; }
+.hbar-axis { position: relative; height: 22px; margin-left: calc(var(--label-w) + 12px); margin-right: var(--value-w); font-size: 12px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.hbar-axis span { position: absolute; top: 4px; transform: translateX(-50%); }
+.hbars.has-ref { padding-top: 20px; }
+.hbars.has-ref .hbar-overlay { top: 20px; }
+@container (max-width: 520px) {
+  .hbar-row { grid-template-columns: minmax(0, 1fr); gap: 0; padding-top: 4px; }
+  .hbar-overlay, .hbar-axis { left: 0; margin-left: 0; }
+}
+
+/* SVG charts */
+svg { display: block; overflow: visible; }
+svg .column, svg text { pointer-events: none; }
+svg text { fill: var(--ink-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+svg .gridline { stroke: var(--grid); stroke-width: 1; shape-rendering: crispEdges; }
+svg .baseline { stroke: var(--axis); stroke-width: 1; shape-rendering: crispEdges; }
+svg .refline { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+svg .hit { fill: transparent; cursor: default; }
+svg .hit:hover + .column, svg .hit:focus + .column { filter: brightness(1.12); }
+svg .hit:focus { outline: none; }
+svg .hit:focus-visible { stroke: var(--ink); stroke-width: 1.5; }
+svg .value-label { fill: var(--ink); font-weight: 600; }
+/* Timeline */
+svg .series-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+svg .overall-line { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+svg .marker { stroke: var(--surface); stroke-width: 2; }
+svg .crosshair { stroke: var(--axis); stroke-width: 1; opacity: 0; }
+svg .hit:hover + .crosshair, svg .hit:focus-visible + .crosshair { opacity: 1; }
+svg .series-line, svg .overall-line, svg .marker, svg .crosshair, svg .slot-band { pointer-events: none; }
+svg .slot-band { fill: var(--wash); }
+svg text.tick-current { fill: var(--ink); font-weight: 600; }
+svg text.tick-missing { font-style: italic; }
+.card-controls { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: -6px 0 14px; }
+.legend .series-key { display: inline-block; width: 16px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: 3px; }
+
+/* Heatmap */
+.heat-scroll { overflow-x: auto; }
+table.heat { border-collapse: separate; border-spacing: 2px; }
+table.heat th { font-weight: 500; color: var(--ink-2); font-size: 12px; }
+table.heat thead th { vertical-align: bottom; height: 150px; padding: 0 0 6px; }
+table.heat thead th div { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; max-height: 150px; overflow: hidden; text-overflow: ellipsis; margin: 0 auto; }
+table.heat tbody th { text-align: left; white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis; padding-right: 8px; position: sticky; left: 0; background: var(--surface); }
+table.heat td { width: 30px; min-width: 30px; height: 26px; border-radius: 4px; padding: 0; }
+table.heat td.cell { cursor: default; }
+table.heat td.cell:hover, table.heat td.cell:focus-visible { outline: 2px solid var(--ink); outline-offset: -1px; }
+table.heat td.empty { background: var(--empty-cell); }
+.scale-legend { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--ink-2); flex-wrap: wrap; }
+.scale-bar { width: 220px; height: 10px; border-radius: 5px; }
+
+/* Data tables */
+.table-scroll { overflow-x: auto; }
+table.data { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+table.data th { color: var(--ink-2); font-weight: 550; font-size: 12.5px; }
+table.data th.num button { margin-left: auto; }
+table.data td.num, table.data th.num { text-align: right; }
+table.data th button { border: 0; background: none; padding: 0; cursor: pointer; color: inherit; font-weight: inherit; display: inline-flex; align-items: center; gap: 3px; }
+table.data th button:hover { color: var(--ink); }
+table.data th button .icon { width: 13px; height: 13px; }
+table.data th[aria-sort="none"] button .icon { opacity: 0; }
+table.data th[aria-sort="none"] button:hover .icon { opacity: 0.5; }
+table.data tr.candidate { cursor: pointer; }
+table.data tr.candidate:hover, table.data tr.candidate:focus-visible { background: var(--wash); outline: none; }
+table.data tr.detail > td { background: var(--page); padding: 8px 10px 12px 34px; }
+table.data tr.detail table.data td, table.data tr.detail table.data th { padding: 4px 10px; }
+table.data tr.not-counted td { color: var(--ink-2); }
+/* Decision and subject result: coloured icon + text */
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px 1px 6px; border-radius: 999px; font-size: 13px; font-weight: 550; }
+.badge .icon { width: 14px; height: 14px; }
+.badge.pass { color: var(--pass); background: color-mix(in srgb, var(--pass) 12%, transparent); }
+.badge.fail { color: var(--ink-2); padding-left: 0; }
+.badge.fail .icon { color: var(--fail); }
+.result { display: inline-flex; align-items: center; gap: 5px; }
+.result .icon { width: 14px; height: 14px; }
+.result.pass .icon { color: var(--pass); }
+.result.fail .icon { color: var(--fail); }
+.expander { color: var(--ink-2); margin-right: 6px; transition: transform 0.15s ease; }
+tr.candidate[aria-expanded="true"] .expander { transform: rotate(90deg); }
+td.c-matricule { font-variant-numeric: tabular-nums; }
+.pager { display: flex; gap: 8px; align-items: center; justify-content: flex-end; margin-top: 14px; color: var(--ink-2); }
+.pager button { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 0; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.pager button:hover:not(:disabled) { background: var(--wash); }
+.pager .page-info { font-size: 13px; font-variant-numeric: tabular-nums; }
+.pager button:disabled { opacity: 0.4; cursor: default; }
+
+.card-head p, .card-note { max-width: 80ch; }
+.sort-control { display: none; margin-bottom: 8px; }
+
+/* Narrow cards: tighter tiles and bars, candidates as a list */
+@container (max-width: 600px) {
+  .hero-value { font-size: 44px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 14px 0; }
+  .tile .value { font-size: 20px; }
+  /* Two tiles per row: an odd last tile takes the full row */
+  .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .hbar-row { min-height: 0; padding: 3px 0 0; }
+  .hbar-plot { height: 20px; }
+  .hbar { top: 4px; height: 12px; }
+  .hbar-value { top: 2px; }
+  /* The label sits above its bar: mask the grid and reference lines behind the text */
+  .hbar-label { justify-self: start; max-width: 100%; white-space: normal; position: relative; z-index: 1; background: var(--surface); padding-right: 6px; font-size: 13px; line-height: 1.3; }
+  .hbar-row:hover .hbar-label { background: transparent; }
+  .sort-control { display: flex; }
+  .sort-control .field { flex: 1; min-width: 0; }
+  table.candidate-table > thead { display: none; }
+  table.candidate-table, table.candidate-table > tbody { display: block; }
+  table.candidate-table > tbody > tr.candidate { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 10px 4px; border-bottom: 1px solid var(--grid); }
+  table.candidate-table > tbody > tr.candidate > td { border: 0; padding: 0; white-space: normal; }
+  table.candidate-table td.c-matricule { order: 1; flex: 1; font-weight: 600; }
+  table.candidate-table td.c-decision { order: 2; }
+  table.candidate-table td.c-section { order: 3; flex-basis: 100%; color: var(--ink-2); }
+  table.candidate-table td.c-stat { order: 4; font-size: 12.5px; text-align: left; }
+  table.candidate-table td.c-stat::before { content: attr(data-label) " "; color: var(--ink-2); }
+  table.candidate-table > tbody > tr.detail { display: block; }
+  table.candidate-table > tbody > tr.detail > td { display: block; padding: 4px 8px 10px; border-bottom: 1px solid var(--grid); }
+  table.subject-table > thead { display: none; }
+  table.subject-table, table.subject-table > tbody { display: block; }
+  table.subject-table > tbody > tr { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 6px 0; border-bottom: 1px solid var(--grid); }
+  table.subject-table > tbody > tr > td { border: 0; padding: 0 !important; white-space: normal; font-size: 12.5px; }
+  table.subject-table td.d-subject { flex-basis: 100%; font-size: 13.5px; color: var(--ink); }
+  table.subject-table td.d-grade { font-weight: 600; }
+  table.subject-table td.d-type, table.subject-table td.d-cycle { color: var(--ink-2); }
+  table.heat tbody th { max-width: 42vw; }
+}
+@media (max-width: 600px) {
+  main { padding-top: 12px; gap: 12px; }
+  .card { padding: 16px; border-radius: 14px; }
+  .card-head { margin-bottom: 10px; }
+  .pager { justify-content: space-between; }
+}
+@media (pointer: coarse) {
+  .pager button { width: 44px; height: 44px; }
+  .chip, .view-button, .other-sessions > summary, .section-switch, .section-select { min-height: 44px; }
+  .view-button { min-width: 44px; }
+}
+
+/* Student view: choice of a section, then the section's figures and the student's result */
+.landing { display: grid; gap: 16px; }
+.landing p { margin: 0; }
+.landing h2 { font-size: 17px; margin: 0 0 4px; }
+.landing .card { padding: 20px 22px; }
+.landing .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 24px; flex-wrap: wrap; margin-bottom: 0; }
+.landing .landing-note { margin-top: 12px; }
+/* "ou" between the matricule search and the section choice: a word between two lines */
+.or-separator { display: flex; align-items: center; gap: 14px; color: var(--ink-2); font-size: 14px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.or-separator::before, .or-separator::after { content: ""; flex: 1; border-top: 1px solid var(--axis); }
+/* Step 1: section choice */
+.landing .choice-intro { text-align: center; padding: 26px 22px; }
+.landing .choice-intro h2 { font-size: 22px; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 18px; }
+.choice { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 16px; border: 2px solid var(--border); border-radius: 14px; background: var(--surface); cursor: pointer; text-align: center; }
+.choice:hover { border-color: var(--series-1); background: color-mix(in srgb, var(--series-1) 5%, var(--surface)); }
+.choice:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.choice .short { font-size: 20px; font-weight: 650; }
+.choice .long { color: var(--ink-2); font-size: 13.5px; }
+/* Matricule: a large field with the main button next to it */
+@media (max-width: 480px) { .matricule-row .primary-button { flex: 1 1 100%; } }
+.matricule-form label { display: block; font-weight: 600; margin-bottom: 4px; }
+/* The field takes the width of the card, the button stays next to it (below it on narrow screens) */
+.matricule-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.matricule-row input { width: 100%; min-height: 52px; padding: 8px 14px; font-size: 20px; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.matricule-row .primary-button { min-height: 52px; padding: 0 22px; font-size: 16px; }
+.matricule-row input[aria-invalid="true"] { border-color: var(--fail); }
+/* Short list of matching matricules under the field, as the student types */
+.matricule-combo { position: relative; flex: 1 1 260px; min-width: 0; }
+.matricule-options { position: absolute; top: calc(100% + 4px); left: 0; min-width: 100%; z-index: 15; margin: 0; padding: 6px; list-style: none; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14); }
+.matricule-options li { display: flex; align-items: baseline; padding: 8px 10px; border-radius: 6px; cursor: pointer; white-space: nowrap; font-size: 18px; letter-spacing: 0.05em; font-variant-numeric: tabular-nums; }
+.matricule-options li b { font-weight: 650; }
+/* Landing page: the section of each matricule, on the right */
+.matricule-options li .option-section { margin-left: auto; padding-left: 16px; color: var(--ink-2); font-size: 13px; letter-spacing: 0; }
+.matricule-options li:hover, .matricule-options li[aria-selected="true"] { background: var(--wash); }
+.matricule-options li[aria-selected="true"] { box-shadow: inset 2px 0 0 var(--series-1); }
+.matricule-options li.more { cursor: default; color: var(--ink-2); font-size: 13px; letter-spacing: 0; white-space: normal; }
+.matricule-options li.more:hover { background: none; }
+@media (pointer: coarse) { .matricule-options li { padding: 11px 10px; } }
+.primary-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--series-1); color: #ffffff; font-weight: 600; cursor: pointer; }
+.primary-button:hover { background: color-mix(in srgb, var(--series-1) 88%, #000000); }
+.primary-button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.landing .field-error { margin-top: 6px; color: var(--fail); font-size: 14px; }
+/* Once a result is shown: whose result it is, and a way to change it */
+.result-owner { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.result-owner .nowrap { white-space: nowrap; }
+.result-owner b { font-variant-numeric: tabular-nums; letter-spacing: 0.03em; }
+.verdict { display: flex; gap: 12px; align-items: flex-start; margin-top: 14px; padding: 14px 16px; border-radius: 12px; }
+/* Focused programmatically after submit, for screen readers: no ring needed */
+.verdict:focus { outline: none; }
+.verdict.fail { background: color-mix(in srgb, var(--fail) 9%, transparent); }
+.verdict.pass { background: color-mix(in srgb, var(--pass) 10%, transparent); }
+.verdict .icon { width: 28px; height: 28px; margin-top: 1px; }
+.verdict.pass .icon { color: var(--pass); }
+.verdict.fail .icon { color: var(--fail); }
+.verdict .big { font-size: 20px; font-weight: 650; }
+/* Key figures: rate among students present next to the rate among all candidates */
+.heroes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 28px; margin-top: 10px; }
+.landing .hero { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.landing .hero + .hero { padding-left: 24px; border-left: 1px solid var(--grid); }
+.landing .hero .count { display: block; font-size: 13px; }
+.landing .hero-value { font-size: 48px; font-weight: 650; color: var(--pass); line-height: 1; letter-spacing: -0.02em; }
+.landing .hero.muted .hero-value { color: color-mix(in srgb, var(--pass) 55%, var(--surface)); }
+/* Asterisk tying "candidats inscrits" to the note below the figures */
+.footnote-mark { color: var(--series-1); font-weight: 700; padding-left: 1px; }
+#absent-note .footnote-mark { font-size: 17px; line-height: 1; vertical-align: -2px; padding: 0 2px 0 0; }
+/* Subject bars: each subject on a 0-20 scale with the mean of the students present, plus the student's grade when a result is shown */
+.bars { display: grid; gap: 6px; margin-top: 14px; }
+.bar-row { display: grid; grid-template-columns: 230px minmax(0, 1fr) 120px; grid-template-areas: "name track value"; gap: 4px 10px; align-items: center; font-size: 14px; border-radius: 6px; }
+.bar-row:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.bar-row .name { grid-area: name; }
+.bar-row .track { grid-area: track; position: relative; height: 14px; border-radius: 6px; background: linear-gradient(to right, color-mix(in srgb, var(--fail) 10%, var(--surface)) 50%, color-mix(in srgb, var(--pass) 10%, var(--surface)) 50%); }
+.bar-row .value { grid-area: value; text-align: right; font-variant-numeric: tabular-nums; font-size: 13px; }
+.bar-row .value b { font-size: 14px; }
+.bar-row .parts { display: block; color: var(--ink-2); font-size: 12px; line-height: 1.35; }
+.bar-row .pass-line { position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px dashed var(--axis); }
+.bar-row .mean-mark { position: absolute; top: -3px; width: 3px; height: 20px; margin-left: -1.5px; background: var(--ink-2); border-radius: 2px; }
+.bar-row .you-dot { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
+.subjects-legend { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.subjects-legend > span { display: flex; align-items: center; gap: 8px; }
+/* Fixed-width key cell so the labels line up whatever the marker */
+.legend-key { display: inline-flex; align-items: center; justify-content: center; gap: 3px; width: 30px; flex: none; }
+.key-you { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--ink); }
+.key-you.pass, .you-dot.pass { background: var(--pass); }
+.key-you.fail, .you-dot.fail { background: var(--fail); }
+.key-mean { width: 3px; height: 14px; background: var(--ink-2); border-radius: 2px; }
+.key-pass-line { width: 0; height: 14px; border-left: 2px dashed var(--axis); }
+/* Group heading: trade exams, then general courses */
+.bar-group { margin-top: 10px; padding-bottom: 4px; border-bottom: 1px solid var(--grid); font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); }
+.bar-group:first-child { margin-top: 0; }
+/* Trend: one column per session on a common baseline, the session shown highlighted */
+.trend { display: flex; margin-top: 16px; }
+.trend .col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; font-size: 12px; color: var(--ink-2); border-radius: 6px; }
+.trend .col:focus-visible { outline: 2px solid var(--series-1); outline-offset: 2px; }
+.trend .plot { height: 110px; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; border-bottom: 1px solid var(--axis); }
+.trend .stick { width: 60%; max-width: 46px; background: color-mix(in srgb, var(--series-1) 45%, var(--surface)); border-radius: 6px 6px 0 0; }
+.trend .label { margin-top: 6px; text-align: center; line-height: 1.3; }
+.trend .label span { display: block; font-size: 11px; }
+.trend .col.current .stick { background: var(--series-1); }
+.trend .col.current { color: var(--ink); font-weight: 600; }
+@media (max-width: 640px) {
+  /* The values next to the subject name, the track gets the full width */
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name value" "track track"; align-items: end; }
+  .bar-row .track { margin: 4px 0 6px; }
+  .heroes { grid-template-columns: 1fr; }
+  .landing .hero + .hero { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--grid); }
+}
+@media (max-width: 600px) {
+  .landing { gap: 12px; }
+  .landing .card { padding: 16px; }
+}
+
+/* Tooltip */
+.tooltip { position: fixed; z-index: 50; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18); padding: 8px 10px; max-width: 300px; font-size: 12.5px; }
+.tooltip .tip-value { font-size: 15px; font-weight: 650; display: flex; align-items: center; gap: 6px; }
+.tooltip .tip-key { width: 14px; border-top: 2px solid; display: inline-block; }
+.tooltip .tip-label { color: var(--ink-2); }
+.tooltip .tip-line { color: var(--ink); }
+
+/* Loader */
+.loader { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+.loader code { background: var(--wash); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body data-view="student">
+
+<!-- Icon sprite (stroke icons, 24 × 24 grid) -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M12 3v18"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M18 17V9M13 17V5M8 17v-3"/></symbol>
+  <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 3v18h18M7 8h10M7 13h6M7 18h12"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65M22 12.65l-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  <symbol id="i-graduation" viewBox="0 0 24 24"><path d="M21.42 10.92a1 1 0 0 0-.02-1.84L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.83l8.57 3.91a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 11l2 2 4-4"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M17 8l5 5M22 8l-5 5"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="i-sigma" viewBox="0 0 24 24"><path d="M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+  <symbol id="i-percent" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17M16 7h6v6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></symbol>
+</svg>
+
+<div class="wrap page-title">
+  <h1>Résultats du CESS</h1>
+  <p class="secondary small advanced-only" id="data-status">Chargement des données…</p>
+</div>
+
+<header class="site-head">
+  <div class="wrap page-head">
+    <details class="other-sessions" id="other-sessions">
+      <summary title="Choisir une autre session">
+        <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <span>Session <b id="session-name"></b></span>
+        <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </summary>
+      <div class="session-menu" id="session-menu">
+        <p class="menu-title">Choisir une session</p>
+      </div>
+    </details>
+    <button class="link-button" type="button" id="back-to-latest" hidden>Revenir à la plus récente</button>
+    <span class="student-only" id="section-picker" hidden></span>
+    <div class="head-actions">
+      <button class="view-button" id="view-toggle" type="button"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg><span class="view-label" id="view-toggle-text">Vue détaillée</span></button>
+      <button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Thème : automatique" title="Thème : automatique"><svg class="icon"><use href="#i-monitor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="filters advanced-only" aria-label="Filtres" id="filters" hidden>
+  <div class="wrap">
+    <div class="filter-main">
+      <div id="filter-sections" class="filter-item"></div>
+      <div id="filter-subjects" class="filter-item"></div>
+      <label class="with-icon filter-item"><svg class="icon"><use href="#i-graduation"/></svg>
+        <select class="field" id="filter-decision" aria-label="Décision"><option value="all">Toutes les décisions</option></select></label>
+      <label class="with-icon filter-item"><svg class="icon"><use href="#i-search"/></svg>
+        <input class="field" id="filter-search" type="search" placeholder="Rechercher un matricule" aria-label="Rechercher un matricule" inputmode="numeric"></label>
+    </div>
+    <div class="filter-row" role="group" aria-labelledby="row-candidates">
+      <span class="row-label" id="row-candidates">Candidats</span>
+      <label class="control"><span class="caption">Avec une note de 0</span>
+        <select class="field" id="filter-zero-candidates"><option value="all">Inclure</option><option value="exclude">Exclure</option><option value="only">Uniquement eux</option></select>
+      </label>
+      <label class="control"><span class="caption">Absents à un examen</span>
+        <select class="field" id="filter-not-present"><option value="all">Inclure</option><option value="exclude">Exclure</option><option value="only">Uniquement eux</option></select>
+      </label>
+      <label class="switch" id="general-label"><input type="checkbox" id="toggle-general"> Afficher les cours généraux</label>
+    </div>
+    <div class="filter-row" role="group" aria-labelledby="row-grades">
+      <span class="row-label" id="row-grades">Notes</span>
+      <div id="filter-types"></div>
+      <label class="switch" id="zeros-label"><input type="checkbox" id="toggle-zeros"> Exclure les notes de 0</label>
+      <label class="control"><span class="caption">Seuil de réussite</span>
+        <input class="field" id="filter-pass" type="number" min="0" max="20" step="0.5" value="10">
+      </label>
+      <label class="control"><span class="caption">Comparer les groupes par</span>
+        <select class="field" id="filter-metric"></select>
+      </label>
+      <label class="control"><span class="caption">Taille min. d’un groupe</span>
+        <input class="field" id="filter-min" type="number" min="1" max="500" step="1" value="5">
+      </label>
+    </div>
+    <div class="filter-status">
+      <span class="summary-line" id="summary-line" role="status"></span>
+      <button class="link-button with-label" id="reset" type="button" hidden><svg class="icon"><use href="#i-reset"/></svg>Réinitialiser</button>
+    </div>
+    <ul class="filter-warnings" id="filter-warnings" role="status" hidden></ul>
+  </div>
+</section>
+
+<nav class="panel-bar advanced-only" aria-label="Panneaux affichés sur cette page" id="panel-bar" hidden>
+  <div class="wrap">
+    <span class="row-label">Panneaux</span>
+    <span id="panel-toggles" class="chips"></span>
+  </div>
+</nav>
+
+<div class="wrap">
+  <main id="main">
+    <div class="loader" id="loader">
+      <p>Lecture du fichier de résultats…</p>
+    </div>
+    <div class="landing student-only" id="landing" hidden>
+
+      <!-- Personal result: on the landing page it leads to the student's section, then shows the result there -->
+      <section class="card" id="my-result">
+        <h2>Votre résultat</h2>
+        <form class="matricule-form" id="matricule-form" novalidate>
+          <p class="secondary" style="margin-bottom: 12px;" id="matricule-intro"></p>
+          <label for="matricule">Votre matricule</label>
+          <div class="matricule-row">
+            <!-- Combobox: matricules starting with the digits typed, in the chosen section or (no section yet) in every section offered -->
+            <div class="matricule-combo">
+              <input class="field" id="matricule" inputmode="numeric" autocomplete="off" spellcheck="false" maxlength="20" placeholder="13 chiffres" aria-describedby="matricule-error"
+                role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="matricule-options">
+              <ul class="matricule-options" id="matricule-options" role="listbox" aria-label="Matricules correspondants" hidden></ul>
+            </div>
+            <button class="primary-button" type="submit">Voir mes notes</button>
+          </div>
+          <p class="field-error" id="matricule-error" role="alert" hidden></p>
+        </form>
+        <div id="my-result-shown" hidden>
+          <p class="result-owner secondary">
+            <span>Matricule <b id="result-matricule"></b> · session <span class="nowrap" id="result-session"></span></span>
+            <button class="link-button" type="button" id="change-matricule">Changer de matricule</button>
+          </p>
+          <div class="verdict" id="my-result-verdict" tabindex="-1">
+            <svg class="icon" aria-hidden="true"><use id="verdict-icon" href="#i-check-circle"/></svg>
+            <div>
+              <p class="big" id="verdict-title"></p>
+              <p class="secondary" id="my-result-detail"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Landing page only: between the matricule search and the section choice -->
+      <div class="or-separator" id="or-separator" hidden><span>ou</span></div>
+
+      <!-- Step 1: or choose a section to see its results -->
+      <section class="card choice-intro" id="step-choice">
+        <h2>Voir les résultats pour :</h2>
+        <div class="choices" id="choices"></div>
+        <p class="secondary landing-note" id="no-section" hidden>Aucune des sections suivies ici ne figure dans cette session : choisissez une autre session, ou ouvrez la vue détaillée.</p>
+      </section>
+
+      <!-- Step 2: once a section is chosen -->
+      <div class="landing" id="step-section" hidden>
+
+        <section class="card">
+          <h2>Votre section en chiffres</h2>
+          <div class="heroes">
+            <div class="hero">
+              <span class="hero-value" id="hero-present"></span>
+              <span class="secondary">des élèves présents à tous les examens ont obtenu le diplôme<span class="count" id="hero-present-count"></span></span>
+            </div>
+            <div class="hero muted">
+              <span class="hero-value" id="hero-all"></span>
+              <span class="secondary">des candidats inscrits<span class="footnote-mark">*</span> ont obtenu le diplôme<span class="count" id="hero-all-count"></span></span>
+            </div>
+          </div>
+          <!-- Footnote of "candidats inscrits": how many of them were absent or have a 0 -->
+          <p class="secondary small landing-note" id="absent-note"><span class="footnote-mark">*</span> <span id="absent-line"></span></p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div>
+              <h2 id="subjects-title">Réussite par matière</h2>
+              <p class="secondary small" id="subjects-subtitle">Notes sur 20 des examens présentés cette session, avec la part notée 10/20 ou plus.</p>
+            </div>
+            <div class="subjects-legend">
+              <span id="legend-you" hidden><span class="legend-key"><i class="key-you pass"></i><i class="key-you fail"></i></span>Votre note</span>
+              <span><span class="legend-key"><i class="key-mean"></i></span>Moyenne des élèves présents</span>
+              <span><span class="legend-key"><i class="key-pass-line"></i></span>Seuil de réussite 10/20</span>
+            </div>
+          </div>
+          <div class="bars" id="bars"></div>
+        </section>
+
+        <section class="card">
+          <h2>Évolution du taux de réussite</h2>
+          <p class="secondary small">Part des candidats inscrits qui ont obtenu le diplôme.</p>
+          <div class="trend" id="trend"></div>
+          <p class="secondary small landing-note" id="trend-note" hidden></p>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+
+<template id="card-template">
+  <section class="card">
+    <header class="card-head">
+      <div><h2 class="card-title" data-role="title"></h2><p data-role="subtitle"></p></div>
+      <div class="card-actions">
+        <button class="icon-button" type="button" aria-expanded="false" aria-label="À propos de ce panneau" title="À propos de ce panneau" data-role="info-toggle" hidden><svg class="icon"><use href="#i-info"/></svg></button>
+        <button class="icon-button" type="button" aria-pressed="false" data-role="table-toggle"></button>
+      </div>
+    </header>
+    <p class="card-info" data-role="info" hidden></p>
+    <div data-role="body"></div>
+    <p class="card-note" data-role="note"></p>
+  </section>
+</template>
+
+<script>
+'use strict';
+
+/* ---------- Constants ---------- */
+
+// One results file per session, in data/<id>/ next to this page. Newest first: the first is the default.
+const SESSIONS = [
+  { id: '2026-2027-1', label: '2026-2027/1' },
+  { id: '2025-2026-2', label: '2025-2026/2' },
+  { id: '2025-2026-1', label: '2025-2026/1' },
+  { id: '2024-2025-2', label: '2024-2025/2' },
+  { id: '2023-2024-2', label: '2023-2024/2' },
+];
+const requestedSession = new URLSearchParams(location.hash.slice(1)).get('session');
+const currentSession = SESSIONS.find(session => session.id === requestedSession) || SESSIONS[0];
+const dataUrl = session => `data/${session.id}/resultats_extraits.csv`;
+// Sections this explorer focuses on: selected by default and listed first in the section filter
+const FOCUS_SECTIONS = ['Assistant en maintenance PC-réseaux', 'Cuisinier de collectivité'];
+const PASSED = 'Réussite';
+const NOT_PRESENT = 'Ne présente pas';
+const DEFAULT_PASS_MARK = 10;
+const MATRICULE_LENGTH = 13;
+// General courses (not tied to a trade), hidden by the "Afficher les cours généraux" switch
+const GENERAL_COURSE_PATTERNS = [
+  /^Français$/,
+  /^Mathématique$/,
+  /^Formation (scientifique|social et économique|historique et géographique)$/,
+  /^Langue moderne/,        // Langue moderne I - Anglais, ... (4h), Pas de choix
+  /^LM/,                    // LM2 Anglais, LM+2h Anglais, ...
+];
+// Subjects listed separately in the notification but graded as one exam (same grade for nearly every candidate)
+// exam: name in the detailed view; label: short name in the student view
+const MERGED_EXAMS = [
+  { section: 'Assistant en maintenance PC-réseaux', exam: 'Laboratoire + T.P. et méthodes', label: 'Pratique',
+    subjects: ['Laboratoire', 'T.P. et méthodes'] },
+  { section: 'Assistant en maintenance PC-réseaux', exam: 'Structure des ordinateurs + Télécommunication et réseaux', label: 'Théorie',
+    subjects: ["Structure des ordinateurs et systèmes d'exploitation", 'Télécommunication et réseaux'] },
+  { section: 'Cuisinier de collectivité', exam: 'Connaissance des matières + matériel + économat + hygiène', label: 'Théorie',
+    // "Connaisnce des matières": spelling of the 2023-2024/2 notification
+    subjects: ['Connaissance des matières', 'Connaisnce des matières', 'Connaissance du matériel', 'Economat-Gestion des stocks',
+      'Hygiène-Sécurité du travail-législation'] },
+  { section: 'Cuisinier de collectivité', exam: 'T.P.M. service + Cuisine de collectivité', label: 'Pratique',
+    subjects: ['T.P.M. service', 'T.P.M. Cuisine de collectivité'] },
+];
+// Sections offered in the student view, in this order: key used in the URL (#section=...) and short name on the buttons
+const LANDING_SECTIONS = [
+  { name: 'Cuisinier de collectivité', key: 'cuisine', short: 'Cuisine' },
+  { name: 'Assistant en maintenance PC-réseaux', key: 'ampcr', short: 'AMPCR' },
+];
+// Above this number of sections the pill switch of the student view no longer fits the header row
+const MAX_PILL_SECTIONS = 3;
+// Spellings of the notifications, corrected in the student view only
+const DISPLAY_NAMES = {
+  'Formation social et économique': 'Formation sociale et économique',
+  'Connaisnce des matières': 'Connaissance des matières',
+};
+// Matricule typed before switching session, put back in the field after the page reloads
+const CARRIED_MATRICULE_KEY = 'explorer-carried-matricule';
+const SAT_TYPES = ['Inscrit', 'Inscrit oral', 'Inscrit écrit'];
+const TYPE_ORDER = ['Inscrit', 'Inscrit oral', 'Inscrit écrit', 'Dispensé', 'Dispensé HJ', 'Ne présente pas'];
+const PAGE_SIZE = 25;
+
+const PANELS = [
+  { id: 'overview', label: 'Vue d’ensemble', title: 'Vue d’ensemble', icon: 'dashboard' },
+  { id: 'timeline', label: 'Évolution', title: 'D’une session à l’autre', icon: 'trend' },
+  { id: 'histogram', label: 'Répartition des notes', title: 'Répartition des notes', icon: 'chart' },
+  { id: 'types', label: 'Types d’inscription', title: 'Types d’inscription', icon: 'tag' },
+  { id: 'sections', label: 'Sections', title: 'Sections', icon: 'layers' },
+  { id: 'subjects', label: 'Matières', title: 'Matières', icon: 'book' },
+  { id: 'heatmap', label: 'Section × matière', title: 'Matières communes à plusieurs sections', icon: 'grid' },
+  { id: 'candidates', label: 'Candidats', title: 'Candidats', icon: 'users' },
+];
+
+// denominator: which count the minimum group size applies to
+const METRICS = {
+  subjectPass: { label: 'Taux de réussite des matières', kind: 'rate', denominator: 'grades' },
+  diplomaRate: { label: 'Taux de diplômés', kind: 'rate', denominator: 'candidates' },
+  mean: { label: 'Note moyenne', kind: 'grade', denominator: 'grades' },
+  median: { label: 'Note médiane', kind: 'grade', denominator: 'grades' },
+  zeroShare: { label: 'Part des notes de 0', kind: 'rate', denominator: 'gradesWithZeros' },
+  count: { label: 'Notes comptées', kind: 'count', denominator: 'grades' },
+};
+const DENOMINATOR_LABELS = { grades: 'notes', candidates: 'candidats', gradesWithZeros: 'notes', cleanCount: 'candidats présents partout' };
+
+// Measures the timeline can plot; denominator: which count the minimum group size applies to
+const TIMELINE_MEASURES = {
+  diplomaRate: { label: 'Taux de diplômés', kind: 'rate', denominator: 'candidates' },
+  cleanRate: { label: 'Taux de diplômés, présents partout', kind: 'rate', denominator: 'cleanCount' },
+  absentShare: { label: 'Absences probables', kind: 'rate', denominator: 'candidates' },
+  subjectPass: { label: 'Matières réussies', kind: 'rate', denominator: 'grades' },
+  mean: { label: 'Note moyenne', kind: 'grade', denominator: 'grades' },
+  candidates: { label: 'Candidats', kind: 'count', denominator: 'candidates' },
+};
+// One line per section: categorical slots in their fixed order, so at most this many sections
+const SERIES_COLORS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)'];
+
+// Settings beyond the main filters (sections, subjects, decision, search)
+const ADVANCED_SETTINGS = ['showGeneral', 'excludeZeros', 'zeroCandidates', 'notPresent', 'types', 'passMark', 'metric', 'minGroup'];
+// Header button: label and hint for the view it switches to
+const VIEW_BUTTON = {
+  student: { text: 'Vue détaillée', hint: 'Afficher tous les filtres, graphiques et la liste des candidats.' },
+  advanced: { text: 'Vue simple', hint: 'Revenir aux chiffres de votre section et à votre résultat par matricule.' },
+};
+
+/* ---------- State ---------- */
+
+let dataset = null;
+// Every session's dataset by session label, for the timeline: null when its file could not be read
+const sessionDatasets = new Map();
+let otherSessionsLoading = false;
+let loadedSessionLabel = null;   // label of the session shown, e.g. "2026-2027/1"
+let state = defaultState();
+let viewMode = initialViewMode();   // 'student' (default) or 'advanced'
+// Student view: key of the chosen section (LANDING_SECTIONS), and the candidate whose result is shown
+const landing = { section: null, candidate: null };
+const expandedCandidates = new Set();
+const openInfoPanels = new Set();   // panels whose explanation is unfolded
+const multiSelects = {};
+
+// The focus sections present in the loaded session; all sections (null) when none is
+function defaultSections() {
+  if (!dataset) return null;
+  const present = FOCUS_SECTIONS.filter(name => dataset.sections.some(section => section.value === name));
+  return present.length ? new Set(present) : null;
+}
+
+// Equality of two selections, where null means everything
+function sameSelection(first, second) {
+  if (!first || !second) return first === second;
+  return first.size === second.size && [...first].every(value => second.has(value));
+}
+
+function defaultState() {
+  return {
+    sections: defaultSections(),   // null = all
+    subjects: null,          // null = all
+    decision: 'all',
+    types: new Set(SAT_TYPES),
+    passMark: DEFAULT_PASS_MARK,
+    minGroup: 5,
+    showGeneral: true,          // general courses (GENERAL_COURSE_PATTERNS)
+    excludeZeros: false,        // grade figures: drop 0 grades of exams sat
+    zeroCandidates: 'all',      // candidates with a 0 grade: all | exclude | only
+    notPresent: 'all',          // candidates with "Ne présente pas": all | exclude | only
+    search: '',
+    metric: 'subjectPass',
+    timelineMeasure: 'diplomaRate',
+    timelineSplit: false,       // timeline: one line per selected section
+    hiddenPanels: new Set(),
+    tableViews: new Set(),
+    sortKey: 'matricule',
+    sortDirection: 1,
+    page: 0,
+  };
+}
+
+/* ---------- Small helpers ---------- */
+
+function htmlEl(tag, options = {}, parent) {
+  const element = document.createElement(tag);
+  if (options.className) element.className = options.className;
+  if (options.text !== undefined) element.textContent = options.text;
+  for (const [name, value] of Object.entries(options.attrs || {})) element.setAttribute(name, value);
+  for (const [name, value] of Object.entries(options.style || {})) element.style.setProperty(name, value);
+  if (parent) parent.appendChild(element);
+  return element;
+}
+
+const SVG_NS = 'http://www.w3.org/2000/svg';
+function svgEl(tag, attrs = {}, parent) {
+  const element = document.createElementNS(SVG_NS, tag);
+  for (const [name, value] of Object.entries(attrs)) element.setAttribute(name, value);
+  if (parent) parent.appendChild(element);
+  return element;
+}
+
+// An icon from the sprite at the top of the body (decorative: the text next to it or an aria-label carries the meaning)
+function icon(name, className = 'icon', parent) {
+  const element = svgEl('svg', { class: className, 'aria-hidden': 'true', focusable: 'false' }, parent);
+  svgEl('use', { href: `#i-${name}` }, element);
+  return element;
+}
+
+// French number formats: "2 382", "13,9 %", "12,5"
+const numberFormat = new Intl.NumberFormat('fr');
+const oneDecimalFormat = new Intl.NumberFormat('fr', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const gradeFormat = new Intl.NumberFormat('fr', { maximumFractionDigits: 2 });
+const twoDecimalFormat = new Intl.NumberFormat('fr', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const formatCount = value => numberFormat.format(value);
+const formatPercent = value => value === null ? '–' : `${oneDecimalFormat.format(value * 100)}\u00a0%`;
+const formatTickPercent = value => `${Math.round(value * 100)}\u00a0%`;
+const formatGrade = value => value === null ? '–' : gradeFormat.format(value);
+// kind: 'rate', 'grade' or 'count' (see METRICS and TIMELINE_MEASURES)
+function formatByKind(kind, value) {
+  if (value === null || value === undefined) return '–';
+  if (kind === 'rate') return formatPercent(value);
+  if (kind === 'grade') return twoDecimalFormat.format(value);
+  return formatCount(value);
+}
+// French plural: 0 and 1 take the singular
+const plural = (count, singular, pluralForm) => Math.abs(count) < 2 ? singular : pluralForm;
+// "2026-2027/1" as shown to users: "2026-2027 · cycle 1"
+function sessionName(label) {
+  const match = label.match(/^(\d{4}-\d{4})\/([12])$/);
+  return match ? `${match[1]} · cycle ${match[2]}` : label;
+}
+const formatMetric = (metricKey, value) => formatByKind(METRICS[metricKey].kind, value);
+
+function median(values) {
+  if (!values.length) return null;
+  const sorted = [...values].sort((a, b) => a - b);
+  const middle = Math.floor(sorted.length / 2);
+  return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+}
+
+function niceTicks(maxValue, targetCount = 4, integerOnly = false) {
+  if (!(maxValue > 0)) return [0, 1];
+  const rawStep = maxValue / targetCount;
+  const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)));
+  let step = [1, 2, 2.5, 5, 10].map(multiplier => multiplier * magnitude).find(candidate => candidate >= rawStep);
+  if (integerOnly) step = Math.max(1, Math.round(step));
+  const top = Math.ceil(maxValue / step) * step;
+  const ticks = [];
+  for (let tick = 0; tick <= top + step / 1000; tick += step) ticks.push(Math.round(tick * 1000) / 1000);
+  return ticks;
+}
+
+const measureCanvas = document.createElement('canvas').getContext('2d');
+function textWidth(text, font = '14px system-ui, -apple-system, "Segoe UI", sans-serif') {
+  measureCanvas.font = font;
+  return measureCanvas.measureText(text).width;
+}
+
+function cssVar(name) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+}
+
+function hexToRgb(hex) {
+  const value = hex.replace('#', '');
+  return [0, 2, 4].map(offset => parseInt(value.slice(offset, offset + 2), 16));
+}
+function mixColors(fromHex, toHex, amount) {
+  const from = hexToRgb(fromHex);
+  const to = hexToRgb(toHex);
+  const mixed = from.map((channel, index) => Math.round(channel + (to[index] - channel) * Math.max(0, Math.min(1, amount))));
+  return `rgb(${mixed.join(',')})`;
+}
+
+// Lower case without accents, so "francais" matches "Français"
+function foldText(text) {
+  return text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
+
+function debounce(callback, delay) {
+  let timer = null;
+  return (...args) => { clearTimeout(timer); timer = setTimeout(() => callback(...args), delay); };
+}
+
+/* ---------- Tooltip (enhances, never gates: every value is also in the table views) ---------- */
+
+const tooltip = document.getElementById('tooltip');
+const tipData = new WeakMap();
+
+function setTip(element, tip) {
+  tipData.set(element, tip);
+  element.setAttribute('data-tip', '');
+  if (!element.hasAttribute('tabindex')) element.setAttribute('tabindex', '0');
+  element.setAttribute('aria-label', [tip.value, tip.label, ...(tip.lines || [])].filter(Boolean).join(', '));
+}
+
+function showTip(element, x, y) {
+  const tip = tipData.get(element);
+  if (!tip) return;
+  tooltip.replaceChildren();
+  const valueRow = htmlEl('div', { className: 'tip-value' }, tooltip);
+  if (tip.color) htmlEl('span', { className: 'tip-key', style: { 'border-color': tip.color } }, valueRow);
+  htmlEl('span', { text: tip.value }, valueRow);
+  if (tip.label) htmlEl('div', { className: 'tip-label', text: tip.label }, tooltip);
+  for (const line of tip.lines || []) htmlEl('div', { className: 'tip-line', text: line }, tooltip);
+  tooltip.hidden = false;
+  const box = tooltip.getBoundingClientRect();
+  const left = Math.min(window.innerWidth - box.width - 8, x + 14);
+  const top = y + 14 + box.height > window.innerHeight ? y - box.height - 10 : y + 14;
+  tooltip.style.left = `${Math.max(8, left)}px`;
+  tooltip.style.top = `${Math.max(8, top)}px`;
+}
+function hideTip() { tooltip.hidden = true; }
+
+document.addEventListener('pointermove', event => {
+  const target = event.target.closest ? event.target.closest('[data-tip]') : null;
+  if (target) showTip(target, event.clientX, event.clientY); else hideTip();
+});
+document.addEventListener('focusin', event => {
+  const target = event.target.closest ? event.target.closest('[data-tip]') : null;
+  if (!target) return;
+  const rect = target.getBoundingClientRect();
+  showTip(target, rect.left + Math.min(rect.width / 2, 120), rect.top);
+});
+document.addEventListener('focusout', hideTip);
+window.addEventListener('scroll', hideTip, { passive: true });
+
+/* ---------- Data loading ---------- */
+
+function parseCsv(text) {
+  const records = [];
+  let record = [];
+  let field = '';
+  let inQuotes = false;
+  const source = text.replace(/^\uFEFF/, '');
+  for (let index = 0; index < source.length; index++) {
+    const character = source[index];
+    if (inQuotes) {
+      if (character === '"') {
+        if (source[index + 1] === '"') { field += '"'; index++; } else inQuotes = false;
+      } else field += character;
+    } else if (character === '"') inQuotes = true;
+    else if (character === ',') { record.push(field); field = ''; }
+    else if (character === '\n' || character === '\r') {
+      if (character === '\r' && source[index + 1] === '\n') index++;
+      record.push(field); field = '';
+      records.push(record); record = [];
+    } else field += character;
+  }
+  if (field !== '' || record.length) { record.push(field); records.push(record); }
+  const header = records.shift() || [];
+  return records
+    .filter(values => values.length === header.length)
+    .map(values => Object.fromEntries(header.map((name, index) => [name, values[index]])));
+}
+
+function countBy(items, keyFn) {
+  const counts = new Map();
+  for (const item of items) counts.set(keyFn(item), (counts.get(keyFn(item)) || 0) + 1);
+  return counts;
+}
+
+// Replaces the subject rows of each MERGED_EXAMS entry with one exam row (mean grade, original rows kept in `parts`)
+function mergeExamRows(candidateRows, section) {
+  let mergedRows = candidateRows;
+  for (const merge of MERGED_EXAMS.filter(item => item.section === section)) {
+    const parts = mergedRows.filter(row => merge.subjects.includes(row.subject));
+    if (parts.length < 2) continue;
+    const grades = parts.map(row => row.note).filter(note => note !== null);
+    const examRow = {
+      ...parts[0],
+      subject: merge.exam,
+      note: grades.length ? grades.reduce((total, grade) => total + grade, 0) / grades.length : null,
+      parts,
+    };
+    const firstIndex = mergedRows.indexOf(parts[0]);
+    mergedRows = mergedRows.filter(row => !parts.includes(row));
+    mergedRows.splice(firstIndex, 0, examRow);
+  }
+  return mergedRows;
+}
+
+function buildDataset(records) {
+  const rows = records.map(record => ({
+    section: record.section,
+    matricule: record.matricule,
+    decision: record.decision,
+    subject: record.subject,
+    type: record.type,
+    // "Ne présente pas" is non-attendance, not a grade: the CSV stores 0, the explorer stores none
+    note: record.note === '' || record.type === NOT_PRESENT ? null : Number(record.note),
+    cycle: record.cycle_dispense,
+  }));
+  const candidateMap = new Map();
+  for (const row of rows) {
+    let candidate = candidateMap.get(row.matricule);
+    if (!candidate) {
+      candidate = { matricule: row.matricule, section: row.section, decision: row.decision, rows: [] };
+      candidateMap.set(row.matricule, candidate);
+    }
+    candidate.rows.push(row);
+  }
+  const candidates = [...candidateMap.values()];
+  for (const candidate of candidates) candidate.rows = mergeExamRows(candidate.rows, candidate.section);
+  rows.length = 0;
+  for (const candidate of candidates) rows.push(...candidate.rows);
+  for (const candidate of candidates) {
+    candidate.zeroCount = candidate.rows.filter(row => row.type.startsWith('Inscrit') && row.note === 0).length;
+    candidate.notPresentCount = candidate.rows.filter(row => row.type === NOT_PRESENT).length;
+    candidate.hasZero = candidate.zeroCount > 0;
+    candidate.notPresent = candidate.notPresentCount > 0;
+    // Combined rule of scripts/stats.py ("absent_probable")
+    candidate.absentProbable = candidate.hasZero || candidate.notPresent;
+  }
+  const sortedCounts = counts => [...counts.entries()].map(([value, count]) => ({ value, count }))
+    .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value, 'fr'));
+  const typeCounts = countBy(rows, row => row.type);
+  const types = [...typeCounts.keys()]
+    .sort((a, b) => (TYPE_ORDER.indexOf(a) + 1 || 99) - (TYPE_ORDER.indexOf(b) + 1 || 99))
+    .map(value => ({ value, count: typeCounts.get(value) }));
+  const sections = sortedCounts(countBy(candidates, candidate => candidate.section));
+  const generalSubjects = new Set(rows.map(row => row.subject)
+    .filter(subject => GENERAL_COURSE_PATTERNS.some(pattern => pattern.test(subject))));
+  return {
+    rows,
+    candidates,
+    candidateMap,
+    sections,
+    subjects: sortedCounts(countBy(rows, row => row.subject)),
+    generalSubjects,
+    decisions: sortedCounts(countBy(candidates, candidate => candidate.decision)),
+    types,
+    sortedCounts,
+  };
+}
+
+// Subjects taken in the selected sections, with their row counts there
+function availableSubjects() {
+  const rows = dataset.rows.filter(row =>
+    (!state.sections || state.sections.has(row.section)) &&
+    (state.showGeneral || !dataset.generalSubjects.has(row.subject)));
+  return dataset.sortedCounts(countBy(rows, row => row.subject));
+}
+
+let subjectOptionsKey = '';
+function refreshSubjectOptions() {
+  const options = availableSubjects();
+  const key = options.map(option => `${option.value}:${option.count}`).join('|');
+  if (state.subjects) {
+    // Drop selected subjects that are no longer offered; an empty selection falls back to all
+    const offered = new Set(options.map(option => option.value));
+    const kept = [...state.subjects].filter(subject => offered.has(subject));
+    const removedSome = kept.length < state.subjects.size;
+    if (removedSome) state.subjects = kept.length && kept.length < options.length ? new Set(kept) : null;
+  }
+  if (key === subjectOptionsKey) return;
+  subjectOptionsKey = key;
+  multiSelects.subjects = createMultiSelect('filter-subjects', 'subjects', 'Matières', options,
+    { nullMeansAll: true, iconName: 'book', words: { all: 'Toutes les matières', none: 'Aucune matière', noun: 'matières' } });
+}
+
+// Header: the session shown, highlighted when it is not the latest one
+function showSession(label) {
+  const isLatest = label === SESSIONS[0].label;
+  document.title = `Résultats du CESS – ${sessionName(label)}`;
+  document.getElementById('session-name').textContent = sessionName(label);
+  document.getElementById('other-sessions').classList.toggle('older', !isLatest);
+  document.getElementById('back-to-latest').hidden = isLatest;
+  for (const button of document.querySelectorAll('#session-menu button')) {
+    button.setAttribute('aria-current', String(button.dataset.session === SESSIONS.find(session => session.label === label)?.id));
+  }
+}
+
+// Second line of a session in the menu: when its results came out (cycle 1 in January, cycle 2 in June)
+function sessionNote(session) {
+  if (session === SESSIONS[0]) return 'la plus récente';
+  const match = session.label.match(/^\d{4}-(\d{4})\/([12])$/);
+  return match ? `${match[2] === '1' ? 'janvier' : 'juin'} ${match[1]}` : '';
+}
+
+function buildSessionMenu() {
+  const menu = document.getElementById('session-menu');
+  for (const session of SESSIONS) {
+    const button = htmlEl('button', { attrs: { type: 'button', 'data-session': session.id } }, menu);
+    htmlEl('span', { text: sessionName(session.label) }, button);
+    htmlEl('span', { className: 'secondary small', text: sessionNote(session) }, button);
+    button.addEventListener('click', () => pickSession(session.id));
+  }
+  document.getElementById('back-to-latest').addEventListener('click', () => pickSession(SESSIONS[0].id));
+  showSession(currentSession.label);
+}
+
+// Reload with the other session's file; filters that do not exist there are dropped by readHash
+function pickSession(sessionId) {
+  const menu = document.getElementById('other-sessions');
+  menu.open = false;
+  menu.querySelector('summary').focus();
+  if (sessionId === currentSession.id && loadedSessionLabel === currentSession.label) return;
+  // A result belongs to one session: it is not shown again, but its matricule stays in the field
+  if (landing.candidate) {
+    try { sessionStorage.setItem(CARRIED_MATRICULE_KEY, landing.candidate.matricule); } catch (error) { /* storage unavailable */ }
+  }
+  const params = new URLSearchParams(location.hash.slice(1));
+  params.set('session', sessionId);
+  history.replaceState(null, '', `#${params}`);
+  location.reload();
+}
+
+// Session menu: closes on outside click and Escape, arrow keys move between sessions
+const sessionMenu = document.getElementById('other-sessions');
+const sessionMenuButtons = () => [...document.querySelectorAll('#session-menu button')];
+sessionMenu.addEventListener('toggle', () => {
+  if (!sessionMenu.open) return;
+  const buttons = sessionMenuButtons();
+  (buttons.find(button => button.getAttribute('aria-current') === 'true') || buttons[0]).focus();
+});
+sessionMenu.addEventListener('keydown', event => {
+  if (!sessionMenu.open) return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    sessionMenu.open = false;
+    sessionMenu.querySelector('summary').focus();
+    return;
+  }
+  const step = { ArrowDown: 1, ArrowUp: -1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  const buttons = sessionMenuButtons();
+  const index = buttons.indexOf(document.activeElement);
+  buttons[(index + step + buttons.length) % buttons.length].focus();
+});
+document.addEventListener('click', event => {
+  if (sessionMenu.open && !sessionMenu.contains(event.target)) sessionMenu.open = false;
+});
+
+async function loadData() {
+  const url = dataUrl(currentSession);
+  try {
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    startExplorer(await response.text(), url);
+  } catch (error) {
+    showFilePicker(error);
+  }
+}
+
+function showFilePicker(error) {
+  const loader = document.getElementById('loader');
+  loader.replaceChildren();
+  htmlEl('p', { text: `Le fichier de données n’a pas pu être chargé (${error.message}).` }, loader);
+  htmlEl('p', { text: 'Rechargez la page, ou choisissez un fichier resultats_extraits.csv ici :' }, loader);
+  const input = htmlEl('input', { attrs: { type: 'file', accept: '.csv,text/csv' } }, loader);
+  input.addEventListener('change', async () => {
+    const file = input.files[0];
+    if (file) startExplorer(await file.text(), file.name);
+  });
+  document.getElementById('data-status').textContent = 'Aucune donnée chargée.';
+}
+
+function startExplorer(csvText, sourceName) {
+  const records = parseCsv(csvText);
+  if (!records.length || !('matricule' in records[0])) {
+    showFilePicker(new Error('le fichier ne ressemble pas à resultats_extraits.csv'));
+    return;
+  }
+  // A file chosen by hand may belong to another session than the one selected
+  if (records[0].session) showSession(records[0].session);
+  dataset = buildDataset(records);
+  const loadedLabel = records[0].session || currentSession.label;
+  sessionDatasets.set(loadedLabel, dataset);
+  loadedSessionLabel = loadedLabel;
+  const status = document.getElementById('data-status');
+  status.textContent = `${formatCount(dataset.candidates.length)} candidats · ${dataset.sections.length} sections · ${dataset.subjects.length} matières`;
+  status.title = `${formatCount(dataset.rows.length)} lignes candidat × matière, lues dans ${sourceName}`;
+  document.getElementById('loader').remove();
+  readHash();
+  applyViewMode();
+  buildLanding();
+  buildFilters();
+  buildCards();
+  renderAll();
+  loadOtherSessions(loadedLabel);
+}
+
+// The timeline needs every session: read the other files once the loaded session is on screen
+async function loadOtherSessions(loadedLabel) {
+  otherSessionsLoading = true;
+  await Promise.all(SESSIONS.filter(session => session.label !== loadedLabel).map(async session => {
+    try {
+      const response = await fetch(dataUrl(session), { cache: 'no-store' });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      sessionDatasets.set(session.label, buildDataset(parseCsv(await response.text())));
+    } catch (error) {
+      sessionDatasets.set(session.label, null);
+    }
+  }));
+  otherSessionsLoading = false;
+  renderAll();
+}
+
+/* ---------- Filtering ---------- */
+
+function summarize(gradedRows, gradedRowsWithZeros, candidateList) {
+  const grades = gradedRows.map(row => row.note);
+  const passes = grades.filter(grade => grade >= state.passMark).length;
+  const zeros = gradedRowsWithZeros.filter(row => row.note === 0).length;
+  const passedCandidates = candidateList.filter(candidate => candidate.decision === PASSED).length;
+  return {
+    candidates: candidateList.length,
+    passedCandidates,
+    grades: grades.length,
+    gradesWithZeros: gradedRowsWithZeros.length,
+    passes,
+    zeros,
+    diplomaRate: candidateList.length ? passedCandidates / candidateList.length : null,
+    subjectPass: grades.length ? passes / grades.length : null,
+    mean: grades.length ? grades.reduce((total, grade) => total + grade, 0) / grades.length : null,
+    median: median(grades),
+    zeroShare: gradedRowsWithZeros.length ? zeros / gradedRowsWithZeros.length : null,
+    count: grades.length,
+  };
+}
+
+// Candidates with no 0 grade and no missed exam, and how many of them passed (rule of scripts/stats.py)
+function attendanceFigures(candidateList) {
+  const clean = candidateList.filter(candidate => !candidate.absentProbable);
+  const passedClean = clean.filter(candidate => candidate.decision === PASSED).length;
+  const absentCount = candidateList.length - clean.length;
+  return {
+    cleanCount: clean.length,
+    passedClean,
+    cleanRate: clean.length ? passedClean / clean.length : null,
+    absentCount,
+    absentShare: candidateList.length ? absentCount / candidateList.length : null,
+  };
+}
+
+function matchesThreeWay(mode, hasTrait) {
+  return mode === 'all' || (mode === 'only' ? hasTrait : !hasTrait);
+}
+
+// The current filters applied to one session's data (the loaded session by default)
+function computeView(data = dataset) {
+  const search = state.search.trim();
+  const subjectFilter = state.subjects;
+  // Candidates matching every filter except the two whole-candidate ones (0 grade, not present)
+  const baseCandidates = data.candidates.filter(candidate =>
+    (!state.sections || state.sections.has(candidate.section)) &&
+    (state.decision === 'all' || candidate.decision === state.decision) &&
+    (!search || candidate.matricule.includes(search)) &&
+    (!subjectFilter || candidate.rows.some(row => subjectFilter.has(row.subject))));
+  const candidates = baseCandidates.filter(candidate =>
+    matchesThreeWay(state.zeroCandidates, candidate.hasZero) &&
+    matchesThreeWay(state.notPresent, candidate.notPresent));
+  const leftOutForZero = baseCandidates.filter(candidate => !matchesThreeWay(state.zeroCandidates, candidate.hasZero)).length;
+  const leftOutForNotPresent = baseCandidates.filter(candidate => !matchesThreeWay(state.notPresent, candidate.notPresent)).length;
+
+  const scopedRows = [];            // rows of the selected candidates and subjects, every type
+  const rowsByCandidate = new Map();
+  for (const candidate of candidates) {
+    const rows = candidate.rows.filter(row =>
+      (!subjectFilter || subjectFilter.has(row.subject)) &&
+      (state.showGeneral || !data.generalSubjects.has(row.subject)));
+    rowsByCandidate.set(candidate.matricule, rows);
+    scopedRows.push(...rows);
+  }
+  const typedRows = scopedRows.filter(row => state.types.has(row.type));
+  const gradedWithZeros = typedRows.filter(row => row.note !== null);
+  const graded = state.excludeZeros ? gradedWithZeros.filter(row => row.note > 0) : gradedWithZeros;
+  return {
+    candidates, scopedRows, rowsByCandidate, typedRows, gradedWithZeros, graded,
+    baseCandidateCount: baseCandidates.length, leftOutForZero, leftOutForNotPresent,
+    summary: summarize(graded, gradedWithZeros, candidates),
+  };
+}
+
+function isCounted(row) {
+  return state.types.has(row.type) && row.note !== null && !(state.excludeZeros && row.note === 0);
+}
+
+// Groups the counted rows by key; candidates come from the rows unless candidateKey is given.
+function groupSummaries(view, rowKey, candidateKey) {
+  const groups = new Map();
+  const groupFor = key => {
+    if (!groups.has(key)) groups.set(key, { graded: [], gradedWithZeros: [], candidates: new Map() });
+    return groups.get(key);
+  };
+  if (candidateKey) {
+    for (const candidate of view.candidates) groupFor(candidateKey(candidate)).candidates.set(candidate.matricule, candidate);
+  }
+  for (const row of view.typedRows) {
+    const group = groupFor(rowKey(row));
+    if (!candidateKey) group.candidates.set(row.matricule, dataset.candidateMap.get(row.matricule));
+    if (row.note === null) continue;
+    group.gradedWithZeros.push(row);
+    if (!(state.excludeZeros && row.note === 0)) group.graded.push(row);
+  }
+  return [...groups.entries()].map(([key, group]) =>
+    ({ key, ...summarize(group.graded, group.gradedWithZeros, [...group.candidates.values()]) }));
+}
+
+function qualifies(summary) {
+  return summary[METRICS[state.metric].denominator] >= state.minGroup && summary[state.metric] !== null;
+}
+
+function summaryTipLines(summary) {
+  return [
+    `${formatCount(summary.candidates)} candidats · taux de diplômés ${formatPercent(summary.diplomaRate)}`,
+    `${formatCount(summary.grades)} notes · ${formatPercent(summary.subjectPass)} à ${formatGrade(state.passMark)} ou plus`,
+    `Moyenne ${formatGrade(summary.mean)} · médiane ${formatGrade(summary.median)}`,
+    `Notes de 0 : ${formatCount(summary.zeros)} (${formatPercent(summary.zeroShare)})`,
+  ];
+}
+
+/* ---------- Filters UI ---------- */
+
+// pinned: values listed first, above a divider, with a "Cibler" button that selects only them
+// words: summary texts { all, none, noun, focus }, e.g. "Toutes les sections", "Aucune section", "sections", "Sections ciblées"
+function createMultiSelect(containerId, stateKey, caption, options, { nullMeansAll, iconName, pinned = [], words }) {
+  const pinnedValues = pinned.filter(value => options.some(option => option.value === value));
+  options = [...pinnedValues.map(value => options.find(option => option.value === value)),
+    ...options.filter(option => !pinnedValues.includes(option.value))];
+  const container = document.getElementById(containerId);
+  container.replaceChildren();
+  const details = htmlEl('details', { className: 'multi' }, container);
+  const summary = htmlEl('summary', {}, details);
+  const menu = htmlEl('div', { className: 'menu' }, details);
+  const top = htmlEl('div', { className: 'menu-top' }, menu);
+  const search = htmlEl('input', { className: 'field', attrs: { type: 'search', placeholder: 'Filtrer cette liste', 'aria-label': `Filtrer la liste : ${caption.toLowerCase()}` } }, top);
+  const focusButton = pinnedValues.length
+    ? htmlEl('button', { className: 'link-button', text: 'Cibler', attrs: { type: 'button', title: `Uniquement ${pinnedValues.join(' et ')}` } }, top)
+    : null;
+  const allButton = htmlEl('button', { className: 'link-button', text: 'Tout', attrs: { type: 'button' } }, top);
+  const noneButton = htmlEl('button', { className: 'link-button', text: 'Aucun', attrs: { type: 'button' } }, top);
+  const list = htmlEl('div', { className: 'options' }, menu);
+  const boxes = options.map(option => {
+    const isPinned = pinnedValues.includes(option.value);
+    const isLastPinned = option.value === pinnedValues[pinnedValues.length - 1] && options.length > pinnedValues.length;
+    const label = htmlEl('label', { className: `option${isPinned ? ' pinned' : ''}${isLastPinned ? ' pinned-last' : ''}` }, list);
+    const input = htmlEl('input', { attrs: { type: 'checkbox', value: option.value } }, label);
+    htmlEl('span', { className: 'name', text: option.value }, label);
+    htmlEl('span', { className: 'count', text: formatCount(option.count) }, label);
+    return { value: option.value, input, label };
+  });
+  const bottom = htmlEl('div', { className: 'menu-bottom' }, menu);
+  const doneButton = htmlEl('button', { text: 'Terminé', attrs: { type: 'button' } }, bottom);
+  doneButton.addEventListener('click', () => { details.open = false; });
+
+  function apply(selectedValues) {
+    state[stateKey] = nullMeansAll && selectedValues.length === options.length ? null : new Set(selectedValues);
+    state.page = 0;
+    refresh();
+    renderAll();
+  }
+  function refresh() {
+    const selected = state[stateKey];
+    for (const box of boxes) box.input.checked = !selected || selected.has(box.value);
+    const count = selected ? selected.size : options.length;
+    const isFocus = pinnedValues.length > 1 && sameSelection(selected, new Set(pinnedValues));
+    const text = count === options.length ? words.all : count === 0 ? words.none : count === 1 ? [...selected][0]
+      : isFocus ? `${words.focus} (${count})` : `${count} ${words.noun} sur ${options.length}`;
+    summary.replaceChildren();
+    icon(iconName, 'icon', summary);
+    htmlEl('span', { className: 'summary-text', text }, summary);
+    icon('chevron-down', 'icon chevron', summary);
+    summary.title = `${caption}: ${isFocus ? pinnedValues.join(', ') : text}`;
+    details.classList.toggle('active', nullMeansAll && Boolean(selected));
+  }
+  list.addEventListener('change', () => apply(boxes.filter(box => box.input.checked).map(box => box.value)));
+  if (focusButton) focusButton.addEventListener('click', () => apply(pinnedValues));
+  allButton.addEventListener('click', () => apply(options.map(option => option.value)));
+  noneButton.addEventListener('click', () => apply([]));
+  search.addEventListener('input', () => {
+    const query = foldText(search.value.trim());
+    for (const box of boxes) box.label.hidden = Boolean(query) && !foldText(box.value).includes(query);
+  });
+  details.addEventListener('toggle', () => {
+    if (!details.open) return;
+    for (const other of document.querySelectorAll('details.multi[open]')) if (other !== details) other.open = false;
+    // On touch screens, focusing would pop up the keyboard over the list
+    if (window.matchMedia('(pointer: fine)').matches) search.focus();
+  });
+  refresh();
+  return { refresh };
+}
+
+document.addEventListener('click', event => {
+  for (const details of document.querySelectorAll('details.multi[open]')) {
+    if (!details.contains(event.target)) details.open = false;
+  }
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') for (const details of document.querySelectorAll('details.multi[open]')) details.open = false;
+});
+
+function buildFilters() {
+  document.getElementById('filters').hidden = false;
+  multiSelects.sections = createMultiSelect('filter-sections', 'sections', 'Sections', dataset.sections,
+    { nullMeansAll: true, iconName: 'layers', pinned: FOCUS_SECTIONS,
+      words: { all: 'Toutes les sections', none: 'Aucune section', noun: 'sections', focus: 'Sections ciblées' } });
+  refreshSubjectOptions();
+
+  const generalToggle = document.getElementById('toggle-general');
+  const generalNames = [...dataset.generalSubjects].sort((a, b) => a.localeCompare(b, 'fr')).join(', ');
+  document.getElementById('general-label').title = `Cours généraux : ${generalNames || 'aucun'}`;
+  generalToggle.addEventListener('change', () => { state.showGeneral = generalToggle.checked; state.page = 0; renderAll(); });
+  multiSelects.types = createMultiSelect('filter-types', 'types', 'Types comptés', dataset.types,
+    { nullMeansAll: false, iconName: 'tag', words: { all: 'Tous les types comptés', none: 'Aucun type compté', noun: 'types comptés' } });
+
+  const decisionSelect = document.getElementById('filter-decision');
+  for (const decision of dataset.decisions) htmlEl('option', { text: decision.value, attrs: { value: decision.value } }, decisionSelect);
+  decisionSelect.addEventListener('change', () => { state.decision = decisionSelect.value; state.page = 0; renderAll(); });
+
+  const metricSelect = document.getElementById('filter-metric');
+  for (const [key, metric] of Object.entries(METRICS)) htmlEl('option', { text: metric.label, attrs: { value: key } }, metricSelect);
+  metricSelect.addEventListener('change', () => { state.metric = metricSelect.value; renderAll(); });
+
+  const passInput = document.getElementById('filter-pass');
+  passInput.addEventListener('input', debounce(() => {
+    const value = Number(passInput.value);
+    if (passInput.value !== '' && Number.isFinite(value) && value >= 0 && value <= 20) { state.passMark = value; renderAll(); }
+  }, 200));
+  const minInput = document.getElementById('filter-min');
+  minInput.addEventListener('input', debounce(() => {
+    const value = Math.round(Number(minInput.value));
+    if (Number.isFinite(value) && value >= 1) { state.minGroup = value; renderAll(); }
+  }, 200));
+  const searchInput = document.getElementById('filter-search');
+  searchInput.addEventListener('input', debounce(() => { state.search = searchInput.value; state.page = 0; renderAll(); }, 200));
+
+  const zerosToggle = document.getElementById('toggle-zeros');
+  zerosToggle.addEventListener('change', () => { state.excludeZeros = zerosToggle.checked; renderAll(); });
+  const zeroCandidatesSelect = document.getElementById('filter-zero-candidates');
+  zeroCandidatesSelect.addEventListener('change', () => { state.zeroCandidates = zeroCandidatesSelect.value; state.page = 0; renderAll(); });
+  const notPresentSelect = document.getElementById('filter-not-present');
+  notPresentSelect.addEventListener('change', () => { state.notPresent = notPresentSelect.value; state.page = 0; renderAll(); });
+
+  document.getElementById('panel-bar').hidden = false;
+  const panelToggles = document.getElementById('panel-toggles');
+  for (const panel of PANELS) {
+    const chip = htmlEl('button', { className: 'chip', attrs: { type: 'button', 'data-panel': panel.id, 'aria-pressed': 'true' } }, panelToggles);
+    icon(panel.icon, 'icon', chip);
+    chip.append(panel.label);
+    chip.addEventListener('click', () => {
+      if (state.hiddenPanels.has(panel.id)) state.hiddenPanels.delete(panel.id); else state.hiddenPanels.add(panel.id);
+      renderAll();
+    });
+  }
+
+  document.getElementById('reset').addEventListener('click', () => {
+    // Filters only: panel visibility, table views and the timeline's own settings are page layout, not filters
+    const { hiddenPanels, tableViews, timelineMeasure, timelineSplit } = state;
+    state = { ...defaultState(), hiddenPanels, tableViews, timelineMeasure, timelineSplit };
+    expandedCandidates.clear();
+    syncControls();
+    renderAll();
+  });
+  syncControls();
+}
+
+function syncControls() {
+  for (const multiSelect of Object.values(multiSelects)) multiSelect.refresh();
+  document.getElementById('filter-decision').value = state.decision;
+  document.getElementById('filter-metric').value = state.metric;
+  document.getElementById('filter-pass').value = state.passMark;
+  document.getElementById('filter-min').value = state.minGroup;
+  document.getElementById('filter-search').value = state.search;
+  document.getElementById('toggle-general').checked = state.showGeneral;
+  // With candidates who have a 0 left out, no 0 grade remains: the switch has no effect
+  const zerosToggle = document.getElementById('toggle-zeros');
+  const zerosRedundant = state.zeroCandidates === 'exclude';
+  zerosToggle.checked = state.excludeZeros;
+  zerosToggle.disabled = zerosRedundant;
+  document.getElementById('zeros-label').title = zerosRedundant
+    ? 'Sans effet : les candidats avec une note de 0 sont déjà exclus.'
+    : 'Garde tous les candidats, mais retire les notes de 0 de l’histogramme, des moyennes et des taux de réussite.';
+  document.getElementById('filter-zero-candidates').value = state.zeroCandidates;
+  document.getElementById('filter-not-present').value = state.notPresent;
+  for (const chip of document.querySelectorAll('#panel-toggles .chip')) chip.setAttribute('aria-pressed', String(!state.hiddenPanels.has(chip.dataset.panel)));
+}
+
+/* ---------- URL hash (shareable filter state) ---------- */
+
+// addHistoryEntry: a step the Back button should undo (choosing a section in the student view)
+function writeHash(addHistoryEntry = false) {
+  const params = new URLSearchParams();
+  const defaults = defaultState();
+  if (currentSession !== SESSIONS[0]) params.set('session', currentSession.id);
+  if (viewMode === 'advanced') params.set('view', 'advanced');
+  if (landing.section) params.set('section', landing.section);
+  // The default is the focus sections, so "all sections" needs its own value
+  if (!sameSelection(state.sections, defaults.sections)) params.set('sections', state.sections ? [...state.sections].join('~') : 'all');
+  if (state.subjects) params.set('subjects', [...state.subjects].join('~'));
+  if (state.decision !== 'all') params.set('decision', state.decision);
+  if ([...state.types].sort().join('~') !== [...defaults.types].sort().join('~')) params.set('types', [...state.types].join('~'));
+  if (state.passMark !== defaults.passMark) params.set('pass', state.passMark);
+  if (state.minGroup !== defaults.minGroup) params.set('min', state.minGroup);
+  if (!state.showGeneral) params.set('general', 'off');
+  if (state.excludeZeros) params.set('zeros', 'off');
+  if (state.zeroCandidates !== 'all') params.set('zeroCandidates', state.zeroCandidates);
+  if (state.notPresent !== 'all') params.set('notPresent', state.notPresent);
+  if (state.search) params.set('q', state.search);
+  if (state.metric !== defaults.metric) params.set('metric', state.metric);
+  if (state.timelineMeasure !== defaults.timelineMeasure) params.set('trend', state.timelineMeasure);
+  if (state.timelineSplit) params.set('split', 'sections');
+  if (state.hiddenPanels.size) params.set('hide', [...state.hiddenPanels].join('~'));
+  if (state.tableViews.size) params.set('tables', [...state.tableViews].join('~'));
+  const hash = params.toString();
+  const url = hash ? `#${hash}` : location.pathname + location.search;
+  if (addHistoryEntry) history.pushState(null, '', url); else history.replaceState(null, '', url);
+}
+
+// The student view's section named in the URL, if it is offered in this session
+function readLandingSection() {
+  const key = new URLSearchParams(location.hash.slice(1)).get('section');
+  return landingSections().some(section => section.key === key) ? key : null;
+}
+
+function readHash() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  landing.section = readLandingSection();
+  const known = (key, allowed) => {
+    if (!params.has(key)) return null;
+    const values = params.get(key).split('~').filter(value => allowed.includes(value));
+    return new Set(values);
+  };
+  const sectionNames = dataset.sections.map(item => item.value);
+  const subjectNames = dataset.subjects.map(item => item.value);
+  state.sections = !params.has('sections') ? defaultSections()
+    : params.get('sections') === 'all' ? null : known('sections', sectionNames);
+  state.subjects = known('subjects', subjectNames);
+  const types = known('types', dataset.types.map(item => item.value));
+  if (types) state.types = types;
+  if (dataset.decisions.some(item => item.value === params.get('decision'))) state.decision = params.get('decision');
+  const passMark = Number(params.get('pass'));
+  if (params.has('pass') && passMark >= 0 && passMark <= 20) state.passMark = passMark;
+  const minGroup = Math.round(Number(params.get('min')));
+  if (params.has('min') && minGroup >= 1) state.minGroup = minGroup;
+  state.showGeneral = params.get('general') !== 'off';
+  state.excludeZeros = params.get('zeros') === 'off';
+  const threeWay = ['all', 'exclude', 'only'];
+  if (threeWay.includes(params.get('zeroCandidates'))) state.zeroCandidates = params.get('zeroCandidates');
+  if (threeWay.includes(params.get('notPresent'))) state.notPresent = params.get('notPresent');
+  state.search = params.get('q') || '';
+  if (params.get('metric') in METRICS) state.metric = params.get('metric');
+  if (params.get('trend') in TIMELINE_MEASURES) state.timelineMeasure = params.get('trend');
+  state.timelineSplit = params.get('split') === 'sections';
+  const panelIds = PANELS.map(panel => panel.id);
+  state.hiddenPanels = known('hide', panelIds) || new Set();
+  state.tableViews = known('tables', panelIds) || new Set();
+}
+
+/* ---------- Student view / detailed view ---------- */
+
+// The view named in the URL, else the last one chosen on this browser, else the student view
+function initialViewMode() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  if (params.get('view') === 'advanced') return 'advanced';
+  // A link to a section of the student view is meant for the student view
+  if (params.has('section')) return 'student';
+  try { if (localStorage.getItem('explorer-view') === 'advanced') return 'advanced'; } catch (error) { /* storage unavailable */ }
+  return 'student';
+}
+
+function applyViewMode() {
+  document.body.dataset.view = viewMode;
+  const button = VIEW_BUTTON[viewMode];
+  document.getElementById('view-toggle-text').textContent = button.text;
+  document.getElementById('view-toggle').title = button.hint;
+  // The label is hidden on phones: the button keeps its name
+  document.getElementById('view-toggle').setAttribute('aria-label', button.text);
+}
+
+function setViewMode(mode) {
+  if (mode === viewMode) return;
+  viewMode = mode;
+  try { localStorage.setItem('explorer-view', mode); } catch (error) { /* storage unavailable */ }
+  applyViewMode();
+  renderAll();
+  window.scrollTo(0, 0);
+}
+
+function isPanelHidden(panelId) {
+  return state.hiddenPanels.has(panelId);
+}
+
+document.getElementById('view-toggle').addEventListener('click', () => {
+  setViewMode(viewMode === 'student' ? 'advanced' : 'student');
+});
+applyViewMode();
+
+/* ---------- Student view: the figures of one section, and one candidate's result found by matricule ---------- */
+
+// Spaces, dots and dashes typed or pasted with the matricule are ignored
+function normalizeMatricule(text) {
+  return text.replace(/[\s.\-]/g, '');
+}
+
+// The sections of LANDING_SECTIONS present in the loaded session
+function landingSections() {
+  return LANDING_SECTIONS.filter(section => dataset.sections.some(item => item.value === section.name));
+}
+const landingSection = () => landingSections().find(section => section.key === landing.section) || null;
+const displayName = name => DISPLAY_NAMES[name] || name;
+// Short name of a merged exam (MERGED_EXAMS), else the subject name as corrected for display
+function subjectLabel(sectionName, subject) {
+  return MERGED_EXAMS.find(merge => merge.section === sectionName && merge.exam === subject)?.label || displayName(subject);
+}
+const meanFormat = new Intl.NumberFormat('fr', { maximumFractionDigits: 1 });
+
+function buildLanding() {
+  document.getElementById('landing').hidden = false;
+  const sections = landingSections();
+  const choices = document.getElementById('choices');
+  for (const section of sections) {
+    const button = htmlEl('button', { className: 'choice', attrs: { type: 'button' } }, choices);
+    htmlEl('span', { className: 'short', text: section.short }, button);
+    htmlEl('span', { className: 'long', text: section.name }, button);
+    button.addEventListener('click', () => chooseSection(section.key));
+  }
+  document.getElementById('no-section').hidden = sections.length > 0;
+  buildSectionPicker(sections);
+  const input = document.getElementById('matricule');
+  document.getElementById('matricule-form').addEventListener('submit', submitMatricule);
+  input.addEventListener('input', () => {
+    showMatriculeError('');
+    renderMatriculeSuggestions();
+  });
+  input.addEventListener('focus', renderMatriculeSuggestions);
+  input.addEventListener('blur', () => setSuggestionsOpen(false));
+  input.addEventListener('keydown', handleSuggestionKeys);
+  document.getElementById('change-matricule').addEventListener('click', changeMatricule);
+  // The Back button undoes a section choice
+  window.addEventListener('popstate', () => {
+    landing.section = readLandingSection();
+    clearResult();
+    renderAll();
+  });
+  let carried = null;
+  try {
+    carried = sessionStorage.getItem(CARRIED_MATRICULE_KEY);
+    sessionStorage.removeItem(CARRIED_MATRICULE_KEY);
+  } catch (error) { /* storage unavailable */ }
+  if (carried) {
+    input.value = carried;
+    showMatriculeError('La session a changé : cliquez sur « Voir mes notes » pour voir votre résultat de cette session.', false);
+  }
+}
+
+// Pill switch for a few sections, a drop-down when there are more
+function buildSectionPicker(sections) {
+  const picker = document.getElementById('section-picker');
+  if (sections.length > MAX_PILL_SECTIONS) {
+    const select = htmlEl('select', { className: 'field section-select', attrs: { 'aria-label': 'Section' } }, picker);
+    for (const section of sections) select.add(new Option(`${section.short} – ${section.name}`, section.key));
+    select.addEventListener('change', () => chooseSection(select.value));
+    return;
+  }
+  picker.classList.add('section-switch');
+  picker.setAttribute('role', 'group');
+  picker.setAttribute('aria-label', 'Section');
+  for (const section of sections) {
+    const button = htmlEl('button', { text: section.short, attrs: { type: 'button', 'data-section': section.key, title: section.name } }, picker);
+    button.addEventListener('click', () => chooseSection(section.key));
+  }
+}
+
+function chooseSection(sectionKey) {
+  if (sectionKey === landing.section) return;
+  // The personal result belongs to one section: switching section clears it
+  clearResult();
+  landing.section = sectionKey;
+  writeHash(true);
+  renderAll();
+}
+
+// fieldInvalid is false for messages that are not about the typed matricule
+function showMatriculeError(message, fieldInvalid = Boolean(message)) {
+  const error = document.getElementById('matricule-error');
+  error.textContent = message;
+  error.hidden = !message;
+  document.getElementById('matricule').setAttribute('aria-invalid', String(fieldInvalid));
+}
+
+function clearResult() {
+  landing.candidate = null;
+  showMatriculeError('');
+}
+
+/* Matricule suggestions: a listbox under the field (ARIA combobox pattern, focus stays in the field) */
+
+const MAX_MATRICULE_SUGGESTIONS = 6;
+const suggestions = { matricules: [], active: -1 };
+
+// Matricules that start with the digits typed so far: in the chosen section,
+// or, on the landing page (no section yet), in every section offered, each with its section
+function renderMatriculeSuggestions() {
+  const typed = normalizeMatricule(document.getElementById('matricule').value);
+  const chosen = landingSection();
+  const sectionsSearched = chosen ? [chosen] : landingSections();
+  const shortNames = new Map(sectionsSearched.map(section => [section.name, section.short]));
+  const matches = /^\d+$/.test(typed)
+    ? dataset.candidates.filter(candidate => shortNames.has(candidate.section) && candidate.matricule.startsWith(typed))
+      .sort((first, second) => first.matricule.localeCompare(second.matricule))
+    : [];
+  // Nothing left to pick once the whole matricule is typed
+  const shown = matches.length === 1 && matches[0].matricule === typed ? [] : matches.slice(0, MAX_MATRICULE_SUGGESTIONS);
+  suggestions.matricules = shown.map(candidate => candidate.matricule);
+  suggestions.active = -1;
+  const list = document.getElementById('matricule-options');
+  list.replaceChildren();
+  shown.forEach(({ matricule, section }, index) => {
+    const option = htmlEl('li', { attrs: { role: 'option', id: `matricule-option-${index}`, 'aria-selected': 'false' } }, list);
+    htmlEl('b', { text: matricule.slice(0, typed.length) }, option);
+    option.append(matricule.slice(typed.length));
+    if (!chosen) htmlEl('span', { className: 'option-section', text: shortNames.get(section) }, option);
+    // Keeps the focus in the field, so the list does not close before the click
+    option.addEventListener('mousedown', event => event.preventDefault());
+    option.addEventListener('click', () => pickMatricule(matricule));
+  });
+  const others = matches.length - shown.length;
+  if (shown.length && others) {
+    htmlEl('li', { className: 'more', text: `et ${formatCount(others)} ${plural(others, 'autre', 'autres')} : continuez à taper`, attrs: { 'aria-hidden': 'true' } }, list);
+  }
+  setSuggestionsOpen(shown.length > 0);
+}
+
+function setSuggestionsOpen(open) {
+  const input = document.getElementById('matricule');
+  document.getElementById('matricule-options').hidden = !open;
+  input.setAttribute('aria-expanded', String(open));
+  if (!open) {
+    suggestions.active = -1;
+    input.removeAttribute('aria-activedescendant');
+  }
+}
+
+function setActiveSuggestion(index) {
+  suggestions.active = index;
+  const options = document.querySelectorAll('#matricule-options [role="option"]');
+  options.forEach((option, optionIndex) => option.setAttribute('aria-selected', String(optionIndex === index)));
+  document.getElementById('matricule').setAttribute('aria-activedescendant', options[index].id);
+}
+
+// Arrow keys move in the list, Enter picks the highlighted matricule, Escape closes the list
+function handleSuggestionKeys(event) {
+  const open = !document.getElementById('matricule-options').hidden;
+  const count = suggestions.matricules.length;
+  if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+    event.preventDefault();
+    if (!open) { renderMatriculeSuggestions(); return; }
+    const step = event.key === 'ArrowDown' ? 1 : -1;
+    const start = suggestions.active === -1 ? (step === 1 ? -1 : count) : suggestions.active;
+    setActiveSuggestion((start + step + count) % count);
+  } else if (event.key === 'Enter' && open && suggestions.active >= 0) {
+    event.preventDefault();
+    pickMatricule(suggestions.matricules[suggestions.active]);
+  } else if (event.key === 'Escape' && open) {
+    event.preventDefault();
+    setSuggestionsOpen(false);
+  }
+}
+
+function pickMatricule(matricule) {
+  document.getElementById('matricule').value = matricule;
+  setSuggestionsOpen(false);
+  document.getElementById('matricule-form').requestSubmit();
+}
+
+function submitMatricule(event) {
+  event.preventDefault();
+  setSuggestionsOpen(false);
+  const matricule = normalizeMatricule(document.getElementById('matricule').value);
+  if (!matricule) return showMatriculeError('Entrez votre matricule.');
+  if (!/^\d+$/.test(matricule)) return showMatriculeError('Le matricule ne contient que des chiffres.');
+  if (matricule.length !== MATRICULE_LENGTH) {
+    return showMatriculeError(`Le matricule compte ${MATRICULE_LENGTH} chiffres (vous en avez entré ${matricule.length}).`);
+  }
+  // Searched in the whole session: the filters of the detailed view do not apply here
+  const candidate = dataset.candidateMap.get(matricule);
+  if (!candidate) return showMatriculeError(notFoundMessage(matricule));
+  const candidateSection = landingSections().find(section => section.name === candidate.section);
+  if (!candidateSection) {
+    return showMatriculeError(`Ce matricule est inscrit en section « ${candidate.section} », qui n’est pas présentée ici : ` +
+      'son résultat se trouve dans la vue détaillée (recherche par matricule).');
+  }
+  showMatriculeError('');
+  // A matricule of the other section: that section is shown, with the result
+  if (candidateSection.key !== landing.section) {
+    landing.section = candidateSection.key;
+    writeHash(true);
+  }
+  landing.candidate = candidate;
+  renderAll();
+  // Bring the result into view for keyboard and screen-reader users
+  document.getElementById('my-result-verdict').focus();
+}
+
+// No such matricule in this session: say which other sessions have it, if any
+function notFoundMessage(matricule) {
+  const section = landingSection();
+  const message = section
+    ? `Aucun résultat pour ce matricule en section ${section.short}, session ${sessionName(loadedSessionLabel)}.`
+    : `Aucun résultat pour ce matricule dans la session ${sessionName(loadedSessionLabel)}.`;
+  const foundIn = SESSIONS.filter(session => session.label !== loadedSessionLabel && sessionDatasets.get(session.label)?.candidateMap.has(matricule));
+  if (!foundIn.length) return `${message} ${section ? 'Vérifiez le numéro, la section et la session.' : 'Vérifiez le numéro et la session.'}`;
+  return `${message} Il figure dans ${plural(foundIn.length, 'la session', 'les sessions')} ${foundIn.map(session => sessionName(session.label)).join(', ')} : ` +
+    `${plural(foundIn.length, 'choisissez-la', 'choisissez-en une')} dans le menu des sessions, en haut de la page.`;
+}
+
+function changeMatricule() {
+  clearResult();
+  renderAll();
+  const input = document.getElementById('matricule');
+  input.select();
+  input.focus();
+}
+
+function renderLanding() {
+  const section = landingSection();
+  const picker = document.getElementById('section-picker');
+  picker.hidden = !section;
+  for (const button of picker.querySelectorAll('button')) button.setAttribute('aria-pressed', String(button.dataset.section === landing.section));
+  const select = picker.querySelector('select');
+  if (select && section) select.value = section.key;
+  document.getElementById('step-choice').hidden = Boolean(section);
+  document.getElementById('step-section').hidden = !section;
+  // On the landing page the matricule leads straight to the student's section and result
+  document.getElementById('my-result').hidden = !landingSections().length;
+  document.getElementById('or-separator').hidden = Boolean(section) || !landingSections().length;
+  document.getElementById('matricule-intro').textContent = section
+    ? 'Entrez votre matricule pour voir votre résultat et placer vos notes à côté de celles de la section.'
+    : 'Entrez votre matricule pour voir votre résultat et vos notes dans votre section.';
+  if (!section) return;
+  const candidates = dataset.candidates.filter(candidate => candidate.section === section.name);
+  const attendance = attendanceFigures(candidates);
+  renderLandingResult(attendance);
+  renderLandingFigures(candidates, attendance);
+  renderLandingSubjects(section, candidates);
+  renderLandingTrend(section);
+}
+
+// The candidate's decision, compared with the students of the section present at every exam
+function renderLandingResult({ cleanCount, passedClean }) {
+  const candidate = landing.candidate;
+  document.getElementById('matricule-form').hidden = Boolean(candidate);
+  document.getElementById('my-result-shown').hidden = !candidate;
+  if (!candidate) return;
+  const passed = candidate.decision === PASSED;
+  const passedSubjects = candidate.rows.filter(row => row.note !== null && row.note >= DEFAULT_PASS_MARK).length;
+  document.getElementById('result-matricule').textContent = candidate.matricule;
+  document.getElementById('result-session').textContent = sessionName(loadedSessionLabel);
+  document.getElementById('my-result-verdict').className = `verdict ${passed ? 'pass' : 'fail'}`;
+  document.getElementById('verdict-icon').setAttribute('href', passed ? '#i-check-circle' : '#i-x-circle');
+  document.getElementById('verdict-title').textContent = passed ? 'Diplôme obtenu' : 'Diplôme non obtenu cette session';
+  let detail;
+  if (passed) detail = `Réussite, comme ${formatCount(passedClean)} des ${formatCount(cleanCount)} élèves présents à tous les examens.`;
+  else if (candidate.absentProbable) detail = 'Ajournement, avec au moins une absence ou une note de 0.';
+  else detail = `Ajournement, comme ${formatCount(cleanCount - passedClean)} des ${formatCount(cleanCount)} élèves présents à tous les examens.`;
+  if (!passed && passedSubjects) {
+    detail += ` ${passedSubjects} ${plural(passedSubjects, 'matière réussie', 'matières réussies')} sur ${candidate.rows.length} : ` +
+      `${plural(passedSubjects, 'elle reste acquise', 'elles restent acquises')} pour les prochaines sessions.`;
+  }
+  document.getElementById('my-result-detail').textContent = detail;
+}
+
+// Diploma rate among the students present at every exam next to the rate among all candidates
+function renderLandingFigures(candidates, { cleanCount, passedClean, absentCount }) {
+  const passedCount = candidates.filter(candidate => candidate.decision === PASSED).length;
+  const share = (count, total) => formatPercent(total ? count / total : null);
+  document.getElementById('hero-present').textContent = share(passedClean, cleanCount);
+  document.getElementById('hero-present-count').textContent = `${formatCount(passedClean)} sur ${formatCount(cleanCount)}`;
+  document.getElementById('hero-all').textContent = share(passedCount, candidates.length);
+  document.getElementById('hero-all-count').textContent = `${formatCount(passedCount)} sur ${formatCount(candidates.length)}`;
+  document.getElementById('absent-line').textContent =
+    `${formatCount(absentCount)} ${plural(absentCount, 'candidat', 'candidats')} sur ${formatCount(candidates.length)} (${share(absentCount, candidates.length)}) ` +
+    `${plural(absentCount, 'était absent', 'étaient absents')} à au moins un examen ou ${plural(absentCount, 'a', 'ont')} une note de 0.`;
+}
+
+// Per subject of the section: share of the exams sat this session graded 10 or more,
+// and mean grade of the candidates present at every exam (exemptions included)
+function landingSubjectFigures(section, candidates) {
+  const subjects = new Map();
+  for (const candidate of candidates) {
+    for (const row of candidate.rows) {
+      if (!subjects.has(row.subject)) {
+        subjects.set(row.subject, {
+          subject: row.subject, label: subjectLabel(section.name, row.subject), general: dataset.generalSubjects.has(row.subject),
+          sat: 0, passes: 0, presentGrades: [], parts: new Set(),
+        });
+      }
+      const figures = subjects.get(row.subject);
+      for (const part of row.parts || []) figures.parts.add(displayName(part.subject));
+      if (row.note === null) continue;
+      if (SAT_TYPES.includes(row.type)) {
+        figures.sat++;
+        if (row.note >= DEFAULT_PASS_MARK) figures.passes++;
+      }
+      if (!candidate.absentProbable) figures.presentGrades.push(row.note);
+    }
+  }
+  return [...subjects.values()]
+    // Left out: subjects nobody sat this session, e.g. a course of a single candidate who did not show up
+    .filter(figures => figures.sat > 0)
+    .map(figures => ({
+      ...figures,
+      rate: figures.passes / figures.sat,
+      mean: figures.presentGrades.length ? figures.presentGrades.reduce((total, grade) => total + grade, 0) / figures.presentGrades.length : null,
+    }))
+    .sort((first, second) => second.rate - first.rate);
+}
+
+function renderLandingSubjects(section, candidates) {
+  const compare = Boolean(landing.candidate);
+  document.getElementById('subjects-title').textContent = compare ? 'Vos notes et la section' : 'Réussite par matière';
+  document.getElementById('subjects-subtitle').hidden = compare;
+  document.getElementById('legend-you').hidden = !compare;
+  const bars = document.getElementById('bars');
+  bars.replaceChildren();
+  const subjects = landingSubjectFigures(section, candidates);
+  // Trade exams first, then the general courses under their own heading
+  for (const group of [{ title: 'Cours du métier', general: false }, { title: 'Cours généraux', general: true }]) {
+    const members = subjects.filter(figures => figures.general === group.general);
+    if (!members.length) continue;
+    htmlEl('div', { className: 'bar-group', text: group.title }, bars);
+    for (const figures of members) {
+      const candidateRow = compare ? landing.candidate.rows.find(row => row.subject === figures.subject) : null;
+      bars.appendChild(landingSubjectRow(figures, compare, candidateRow));
+    }
+  }
+}
+
+// One bar row on the 0-20 scale: the mean of the students present and the pass mark, plus (result shown) the student's grade
+function landingSubjectRow(figures, compare, candidateRow) {
+  const row = htmlEl('div', { className: 'bar-row' });
+  const nameCell = htmlEl('span', { className: 'name', text: figures.label }, row);
+  // One exam graded once, listed as several subjects in the notification
+  if (figures.parts.size) htmlEl('span', { className: 'parts', text: [...figures.parts].join(' · ') }, nameCell);
+  const track = htmlEl('span', { className: 'track' }, row);
+  const value = htmlEl('span', { className: 'value' }, row);
+  const rateText = formatTickPercent(figures.rate);
+  const meanText = figures.mean === null ? '–' : meanFormat.format(figures.mean);
+  const lines = [
+    `${rateText} des examens présentés notés ${DEFAULT_PASS_MARK}/20 ou plus (${formatCount(figures.passes)} sur ${formatCount(figures.sat)})`,
+    `Moyenne des élèves présents à tous les examens : ${meanText}/20`,
+  ];
+  htmlEl('span', { className: 'pass-line' }, track);
+  // Positions on the 0-20 scale: 5 % per point
+  if (figures.mean !== null) htmlEl('span', { className: 'mean-mark', style: { left: `${figures.mean * 5}%` } }, track);
+  if (!compare) {
+    htmlEl('b', { text: `moy. ${meanText}` }, value);
+    value.append(` · ${rateText}`);
+    setTip(row, { value: `Moyenne : ${meanText}/20`, label: figures.label, lines });
+    return row;
+  }
+  const grade = candidateRow ? candidateRow.note : null;
+  let status = null;
+  if (candidateRow?.type === NOT_PRESENT) status = 'Absent à cet examen';
+  else if (candidateRow?.type.startsWith('Dispensé')) status = 'Dispense : réussie lors d’une session précédente';
+  else if (grade === null) status = 'Pas de note';
+  if (status) htmlEl('span', { className: 'parts', text: status }, nameCell);
+  const gradeText = grade === null ? '–' : `${formatGrade(grade)}/20`;
+  if (grade !== null) {
+    htmlEl('span', { className: `you-dot ${grade >= DEFAULT_PASS_MARK ? 'pass' : 'fail'}`, style: { left: `${grade * 5}%` } }, track);
+  }
+  htmlEl('b', { text: gradeText }, value);
+  value.append(` · moy. ${meanText}`);
+  setTip(row, { value: `Votre note : ${gradeText}`, label: figures.label, lines: status ? [status, ...lines] : lines });
+  return row;
+}
+
+// The section's diploma rate in every session, oldest on the left; the session shown is highlighted
+function renderLandingTrend(section) {
+  const trend = document.getElementById('trend');
+  trend.replaceChildren();
+  const points = [...SESSIONS].reverse().map(session => {
+    const candidates = (sessionDatasets.get(session.label)?.candidates || []).filter(candidate => candidate.section === section.name);
+    const passed = candidates.filter(candidate => candidate.decision === PASSED).length;
+    return candidates.length ? { session, passed, total: candidates.length, rate: passed / candidates.length } : null;
+  }).filter(Boolean);
+  const highest = Math.max(...points.map(point => point.rate), 0);
+  for (const point of points) {
+    const column = htmlEl('div', { className: `col${point.session.label === loadedSessionLabel ? ' current' : ''}` }, trend);
+    const plot = htmlEl('div', { className: 'plot' }, column);
+    htmlEl('span', { text: formatPercent(point.rate) }, plot);
+    htmlEl('span', { className: 'stick', style: { height: `${highest ? (point.rate / highest) * 75 : 0}%` } }, plot);
+    // "2026-2027/1" written "2026-27" over "cycle 1"
+    const match = point.session.label.match(/^(\d{4})-\d{2}(\d{2})\/([12])$/);
+    const label = htmlEl('div', { className: 'label', text: match ? `${match[1]}-${match[2]}` : point.session.label }, column);
+    if (match) htmlEl('span', { text: `cycle ${match[3]}` }, label);
+    setTip(column, {
+      value: formatPercent(point.rate),
+      label: `Session ${sessionName(point.session.label)}`,
+      lines: [`${formatCount(point.passed)} ${plural(point.passed, 'diplômé', 'diplômés')} sur ${formatCount(point.total)} ${plural(point.total, 'candidat', 'candidats')}`],
+    });
+  }
+  const note = document.getElementById('trend-note');
+  note.hidden = !otherSessionsLoading;
+  note.textContent = 'Chargement des autres sessions…';
+}
+
+/* ---------- Cards ---------- */
+
+const cards = {};
+
+function buildCards() {
+  const main = document.getElementById('main');
+  const template = document.getElementById('card-template');
+  let pair = null;
+  for (const panel of PANELS) {
+    const card = template.content.firstElementChild.cloneNode(true);
+    card.id = `panel-${panel.id}`;
+    card.classList.add('advanced-only');
+    const title = card.querySelector('[data-role="title"]');
+    icon(panel.icon, 'icon', title);
+    title.append(panel.title);
+    const toggle = card.querySelector('[data-role="table-toggle"]');
+    const infoToggle = card.querySelector('[data-role="info-toggle"]');
+    const info = card.querySelector('[data-role="info"]');
+    infoToggle.addEventListener('click', () => {
+      if (openInfoPanels.has(panel.id)) openInfoPanels.delete(panel.id); else openInfoPanels.add(panel.id);
+      infoToggle.setAttribute('aria-expanded', String(openInfoPanels.has(panel.id)));
+      info.hidden = !openInfoPanels.has(panel.id);
+    });
+    if (panel.id === 'candidates') toggle.remove();
+    else toggle.addEventListener('click', () => {
+      if (state.tableViews.has(panel.id)) state.tableViews.delete(panel.id); else state.tableViews.add(panel.id);
+      renderAll();
+    });
+    cards[panel.id] = {
+      element: card,
+      subtitle: card.querySelector('[data-role="subtitle"]'),
+      body: card.querySelector('[data-role="body"]'),
+      note: card.querySelector('[data-role="note"]'),
+      info,
+      infoToggle,
+      toggle,
+    };
+    // The grade distribution and the registration types are both short: they share a row
+    if (panel.id === 'histogram') {
+      pair = htmlEl('div', { className: 'two-col advanced-only' }, main);
+      pair.appendChild(card);
+    } else if (panel.id === 'types' && pair) {
+      pair.appendChild(card);
+    } else {
+      main.appendChild(card);
+    }
+  }
+}
+
+// note: short remark always shown; info: longer explanation, unfolded with the info button
+// controls: optional settings of the panel itself, drawn above the chart or table
+function renderCard(panelId, { subtitle, note, info, chart, table, empty, controls }) {
+  const card = cards[panelId];
+  card.element.hidden = isPanelHidden(panelId);
+  if (card.element.hidden) return;
+  const showTable = state.tableViews.has(panelId);
+  if (card.toggle.isConnected) {
+    const label = showTable ? 'Afficher le graphique' : 'Afficher le tableau';
+    card.toggle.setAttribute('aria-pressed', String(showTable));
+    card.toggle.setAttribute('aria-label', label);
+    card.toggle.title = label;
+    card.toggle.replaceChildren(icon(showTable ? 'bars' : 'table'));
+  }
+  card.subtitle.textContent = subtitle || '';
+  card.note.textContent = note || '';
+  card.info.textContent = info || '';
+  card.infoToggle.hidden = !info;
+  card.infoToggle.setAttribute('aria-expanded', String(Boolean(info) && openInfoPanels.has(panelId)));
+  card.info.hidden = !info || !openInfoPanels.has(panelId);
+  card.body.replaceChildren();
+  if (controls) controls(card.body);
+  if (empty) { htmlEl('p', { className: 'empty-state', text: empty }, card.body); return; }
+  if (showTable && table) renderDataTable(card.body, table.columns, table.rows);
+  else chart(card.body);
+}
+
+function renderDataTable(container, columns, rows) {
+  const scroll = htmlEl('div', { className: 'table-scroll' }, container);
+  const table = htmlEl('table', { className: 'data' }, scroll);
+  const headRow = htmlEl('tr', {}, htmlEl('thead', {}, table));
+  for (const column of columns) htmlEl('th', { className: column.numeric ? 'num' : '', text: column.label, attrs: { scope: 'col' } }, headRow);
+  const body = htmlEl('tbody', {}, table);
+  for (const row of rows) {
+    const tableRow = htmlEl('tr', {}, body);
+    row.forEach((cell, index) => htmlEl('td', { className: columns[index].numeric ? 'num' : '', text: cell }, tableRow));
+  }
+}
+
+/* ---------- Horizontal bar chart (HTML) ---------- */
+
+function renderHBars(container, items, { scaleMax, tickFormat, reference, integerTicks }) {
+  const ticks = scaleMax === undefined ? niceTicks(Math.max(...items.map(item => item.value), 0), 4, integerTicks)
+    : niceTicks(scaleMax, 4);
+  const top = ticks[ticks.length - 1];
+  const longestLabel = Math.max(...items.map(item => textWidth(item.label)), 60);
+  const chart = htmlEl('div', { className: `hbars${reference ? ' has-ref' : ''}`, style: { '--label-w': `${Math.min(280, Math.ceil(longestLabel) + 10)}px` } }, container);
+  const overlay = htmlEl('div', { className: 'hbar-overlay' }, chart);
+  for (const tick of ticks) htmlEl('div', { className: `gridline${tick === 0 ? ' baseline' : ''}`, style: { left: `${(tick / top) * 100}%` } }, overlay);
+  if (reference && reference.value !== null) {
+    const line = htmlEl('div', { className: 'refline', style: { left: `${(reference.value / top) * 100}%` } }, overlay);
+    htmlEl('span', { text: reference.label }, line);
+  }
+  for (const item of items) {
+    const row = htmlEl('div', { className: 'hbar-row' }, chart);
+    htmlEl('div', { className: 'hbar-label', text: item.label, attrs: { title: item.label } }, row);
+    const track = htmlEl('div', { className: 'hbar-track' }, row);
+    const plot = htmlEl('div', { className: 'hbar-plot' }, track);
+    htmlEl('div', { className: 'hbar-spacer' }, track);
+    const percent = Math.max(0, (item.value / top) * 100);
+    htmlEl('div', { className: 'hbar', style: { width: `${percent}%`, background: item.color, 'min-width': item.value > 0 ? '2px' : '0' } }, plot);
+    htmlEl('span', { className: 'hbar-value', text: item.valueText, style: { left: `calc(${percent}% + 6px)` } }, plot);
+    setTip(row, { value: item.valueText, label: item.label, lines: item.tipLines, color: item.color });
+  }
+  const axis = htmlEl('div', { className: 'hbar-axis' }, chart);
+  for (const tick of ticks) htmlEl('span', { text: tickFormat(tick), style: { left: `${(tick / top) * 100}%` } }, axis);
+}
+
+/* ---------- Panels ---------- */
+
+function renderOverview(view) {
+  const summary = view.summary;
+  const candidates = view.candidates;
+  const countWhere = predicate => candidates.filter(predicate).length;
+  const share = count => formatPercent(summary.candidates ? count / summary.candidates : null);
+  const zeroCount = countWhere(candidate => candidate.hasZero);
+  const notPresentCount = countWhere(candidate => candidate.notPresent);
+  const bothCount = countWhere(candidate => candidate.hasZero && candidate.notPresent);
+  const failed = candidate => candidate.decision !== PASSED;
+  // Each failed candidate goes in one part: not present takes precedence over a 0 grade
+  const failedNotPresent = countWhere(candidate => failed(candidate) && candidate.notPresent);
+  const failedZero = countWhere(candidate => failed(candidate) && !candidate.notPresent && candidate.hasZero);
+  const failedOther = countWhere(candidate => failed(candidate) && !candidate.absentProbable);
+  const { cleanCount, passedClean, cleanRate } = attendanceFigures(candidates);
+  const parts = [
+    { label: 'Réussite', count: summary.passedCandidates, fill: 'var(--pass)' },
+    { label: 'Ajournement', count: failedOther, fill: 'var(--fail)' },
+    { label: 'Ajournement, avec une note de 0', count: failedZero, fill: 'var(--absent)' },
+    { label: 'Ajournement, absent à un examen', count: failedNotPresent, fill: 'var(--not-present)' },
+  ];
+  const tiles = [
+    { icon: 'user-check', label: 'Taux de diplômés, présents partout', value: formatPercent(cleanRate), detail: `${formatCount(passedClean)} sur ${formatCount(cleanCount)} sans 0 ni absence` },
+    { icon: 'ban', label: 'Avec une note de 0', value: formatCount(zeroCount), detail: `${share(zeroCount)} des candidats` },
+    { icon: 'user-x', label: 'Absents à un examen', value: formatCount(notPresentCount), detail: `${share(notPresentCount)} · dont ${formatCount(bothCount)} avec aussi un 0` },
+    { icon: 'tag', label: 'Notes comptées', value: formatCount(summary.grades), detail: `types : ${[...state.types].join(', ') || 'aucun'}` },
+    { icon: 'sigma', label: 'Note moyenne', value: formatGrade(summary.mean), detail: `médiane ${formatGrade(summary.median)}` },
+    { icon: 'percent', label: 'Matières réussies', value: formatPercent(summary.subjectPass), detail: `${formatCount(summary.passes)} notes sur ${formatCount(summary.grades)} ≥ ${formatGrade(state.passMark)}` },
+  ];
+  renderCard('overview', {
+    subtitle: 'Décisions du jury pour les candidats filtrés.',
+    info: '« Avec une note de 0 » : au moins un 0 à un examen présenté cette session, souvent une absence non encodée. « Absents à un examen » : au moins un « Ne présente pas ». Dans la barre, un candidat ajourné dans les deux cas est compté comme absent.',
+    empty: view.candidates.length ? null : 'Aucun candidat ne correspond à ces filtres.',
+    table: {
+      columns: [{ label: 'Indicateur' }, { label: 'Valeur', numeric: true }, { label: 'Détail' }],
+      rows: [
+        ['Candidats', formatCount(summary.candidates), `sur ${formatCount(dataset.candidates.length)}`],
+        ['Taux de diplômés', formatPercent(summary.diplomaRate), `${formatCount(summary.passedCandidates)} sur ${formatCount(summary.candidates)}`],
+        ...parts.map(part => [part.label, formatCount(part.count), share(part.count)]),
+        ...tiles.map(tile => [tile.label, tile.value, tile.detail]),
+      ],
+    },
+    chart: body => {
+      const hero = htmlEl('div', { className: 'hero' }, body);
+      htmlEl('span', { className: 'hero-value', text: formatPercent(summary.diplomaRate) }, hero);
+      htmlEl('span', { className: 'secondary', text: `ont obtenu le diplôme (${formatCount(summary.passedCandidates)} sur ${formatCount(summary.candidates)})` }, hero);
+      const tileGrid = htmlEl('div', { className: 'tiles' }, body);
+      for (const tile of tiles) {
+        const element = htmlEl('div', { className: 'tile' }, tileGrid);
+        const label = htmlEl('div', { className: 'label' }, element);
+        icon(tile.icon, 'icon', label);
+        label.append(tile.label);
+        htmlEl('div', { className: 'value', text: tile.value }, element);
+        htmlEl('div', { className: 'detail', text: tile.detail }, element);
+      }
+      const bar = htmlEl('div', { className: 'segbar', attrs: { role: 'group', 'aria-label': 'Décisions du jury' } }, body);
+      for (const part of parts) {
+        if (!part.count) continue;
+        const partShare = part.count / summary.candidates;
+        const element = htmlEl('div', { className: 'part', style: { 'flex-grow': String(part.count), 'flex-basis': '0', background: part.fill } }, bar);
+        setTip(element, { value: formatCount(part.count), label: part.label, lines: [formatPercent(partShare)], color: part.fill });
+      }
+      const legend = htmlEl('div', { className: 'legend' }, body);
+      for (const part of parts) {
+        const item = htmlEl('span', {}, legend);
+        htmlEl('span', { className: 'key', style: { background: part.fill } }, item);
+        item.append(`${part.label} `);
+        htmlEl('b', { text: formatCount(part.count) }, item);
+        item.append(` · ${share(part.count)}`);
+      }
+    },
+  });
+}
+
+/* ---------- Timeline (every session, current filters) ---------- */
+
+// Sessions as consecutive slots: cycle 1 (results in December-January) then cycle 2 (June) of each school year
+function sessionSlot(label) {
+  const match = label.match(/^(\d{4})-\d{4}\/([12])$/);
+  return match ? Number(match[1]) * 2 + Number(match[2]) - 1 : null;
+}
+function slotLabel(slot) {
+  const startYear = Math.floor(slot / 2);
+  return `${startYear}-${startYear + 1}/${(slot % 2) + 1}`;
+}
+
+// Summary and attendance figures for the candidates and grades of one section (null: all of them)
+function sectionFigures(sessionView, section) {
+  const inSection = item => section === null || item.section === section;
+  const candidates = sessionView.candidates.filter(inSection);
+  return {
+    ...summarize(sessionView.graded.filter(inSection), sessionView.gradedWithZeros.filter(inSection), candidates),
+    ...attendanceFigures(candidates),
+  };
+}
+
+// The sections drawn as separate lines: focus sections first (so they keep the first colours), then A to Z
+function timelineSections() {
+  if (!state.sections || state.sections.size < 2 || state.sections.size > SERIES_COLORS.length) return null;
+  const selected = [...state.sections];
+  return [...FOCUS_SECTIONS.filter(section => state.sections.has(section)),
+    ...selected.filter(section => !FOCUS_SECTIONS.includes(section)).sort((a, b) => a.localeCompare(b, 'fr'))];
+}
+
+function renderTimeline(view) {
+  const measureKey = state.timelineMeasure;
+  const measure = TIMELINE_MEASURES[measureKey];
+  const format = value => formatByKind(measure.kind, value);
+  const splitSections = timelineSections();
+  const split = state.timelineSplit && splitSections !== null;
+  const seriesList = split
+    ? splitSections.map((section, index) => ({ name: section, section, color: SERIES_COLORS[index] }))
+    : [{ name: 'Tous les candidats filtrés', section: null, color: 'var(--series-1)' }];
+
+  // Every slot from the first to the last session, including sessions with no results file
+  const knownSlots = SESSIONS.map(session => sessionSlot(session.label)).filter(slot => slot !== null);
+  const firstSlot = Math.min(...knownSlots);
+  const lastSlot = Math.max(...knownSlots);
+  const currentLabel = [...sessionDatasets.entries()].find(([, data]) => data === dataset)?.[0];
+  const slots = [];
+  for (let slot = firstSlot; slot <= lastSlot; slot++) {
+    const label = slotLabel(slot);
+    const data = sessionDatasets.get(label);
+    const status = data ? 'ok' : !SESSIONS.some(session => session.label === label) ? 'missing'
+      : data === null ? 'failed' : 'loading';
+    const entry = { slot, label, status, current: label === currentLabel, figures: null, overall: null };
+    if (data) {
+      const sessionView = data === dataset ? view : computeView(data);
+      entry.overall = sectionFigures(sessionView, null);
+      entry.figures = seriesList.map(series => series.section === null ? entry.overall : sectionFigures(sessionView, series.section));
+    }
+    slots.push(entry);
+  }
+  // A point needs enough candidates or grades behind it (the "Min. group size" setting)
+  const pointValue = figures => figures && figures[measure.denominator] >= state.minGroup ? figures[measureKey] : null;
+  const loadedSlots = slots.filter(entry => entry.status === 'ok');
+  const hasPoint = loadedSlots.some(entry => entry.figures.some(figures => pointValue(figures) !== null));
+
+  const missingLabels = slots.filter(entry => entry.status === 'missing').map(entry => entry.label);
+  const failedLabels = slots.filter(entry => entry.status === 'failed').map(entry => entry.label);
+  const notes = [];
+  if (missingLabels.length) notes.push(`Pas de fichier de résultats pour ${missingLabels.map(sessionName).join(', ')}.`);
+  if (failedLabels.length) notes.push(`Impossible de lire ${failedLabels.map(sessionName).join(', ')} (ouvrez la page via un serveur web local).`);
+  if (otherSessionsLoading) notes.push('Chargement des autres sessions…');
+  notes.push(`Les points avec moins de ${state.minGroup} ${DENOMINATOR_LABELS[measure.denominator]} sont omis.`);
+
+  const figureColumns = [
+    { label: 'Candidats', numeric: true }, { label: 'Taux de diplômés', numeric: true }, { label: 'Taux de diplômés, présents partout', numeric: true },
+    { label: 'Absences probables', numeric: true }, { label: 'Matières réussies', numeric: true }, { label: 'Note moyenne', numeric: true },
+  ];
+  const figureCells = figures => [formatCount(figures.candidates), formatPercent(figures.diplomaRate), formatPercent(figures.cleanRate),
+    formatPercent(figures.absentShare), formatPercent(figures.subjectPass), formatByKind('grade', figures.mean)];
+
+  renderCard('timeline', {
+    subtitle: `${measure.label} à chaque session d’examen, avec les filtres actuels.`,
+    info: 'Chaque point applique les filtres ci-dessus aux résultats de cette session. Les sections et matières sont reconnues par leur nom : ' +
+      'une section ou une matière absente d’une session n’y donne pas de point. Les résultats du cycle 1 paraissent en décembre–janvier, ceux du cycle 2 en juin. ' +
+      '« Absences probables » : candidats avec au moins une note de 0 ou un « Ne présente pas ».',
+    note: notes.join(' '),
+    empty: hasPoint ? null : otherSessionsLoading ? 'Chargement des autres sessions…' : 'Aucune session n’a assez de données pour ces filtres.',
+    controls: body => {
+      const row = htmlEl('div', { className: 'card-controls' }, body);
+      const measureControl = htmlEl('label', { className: 'control' }, row);
+      htmlEl('span', { className: 'caption', text: 'Afficher' }, measureControl);
+      const measureSelect = htmlEl('select', { className: 'field', attrs: { 'aria-label': 'Mesure affichée sur l’évolution' } }, measureControl);
+      for (const [key, item] of Object.entries(TIMELINE_MEASURES)) {
+        const option = htmlEl('option', { text: item.label, attrs: { value: key } }, measureSelect);
+        option.selected = key === measureKey;
+      }
+      measureSelect.addEventListener('change', () => { state.timelineMeasure = measureSelect.value; renderAll(); });
+      const splitLabel = htmlEl('label', { className: 'switch' }, row);
+      const splitBox = htmlEl('input', { attrs: { type: 'checkbox' } }, splitLabel);
+      splitLabel.append('Une ligne par section');
+      splitBox.checked = split;
+      splitBox.disabled = splitSections === null;
+      splitLabel.title = splitSections === null
+        ? `Sélectionnez entre 2 et ${SERIES_COLORS.length} sections dans le filtre des sections pour les comparer.`
+        : 'Tracer chaque section sélectionnée sur sa propre ligne.';
+      splitBox.addEventListener('change', () => { state.timelineSplit = splitBox.checked; renderAll(); });
+    },
+    table: {
+      columns: [{ label: 'Session' }, ...(split ? [{ label: 'Section' }] : []), ...figureColumns],
+      rows: loadedSlots.flatMap(entry => split
+        ? [...seriesList.map((series, index) => [sessionName(entry.label), series.name, ...figureCells(entry.figures[index])]),
+          [sessionName(entry.label), 'Toutes les sections sélectionnées', ...figureCells(entry.overall)]]
+        : [[sessionName(entry.label), ...figureCells(entry.overall)]]),
+    },
+    chart: body => {
+      const width = Math.max(260, body.clientWidth);
+      const height = 280;
+      const margin = { top: 24, right: 12, bottom: 44, left: 48 };
+      const plotWidth = width - margin.left - margin.right;
+      const plotHeight = height - margin.top - margin.bottom;
+      const band = plotWidth / slots.length;
+      const xFor = index => margin.left + band * (index + 0.5);
+      const values = loadedSlots.flatMap(entry => [...entry.figures, ...(split ? [entry.overall] : [])].map(pointValue)).filter(value => value !== null);
+      let ticks = niceTicks(Math.max(...values, 0), 4, measure.kind === 'count');
+      if (measure.kind === 'rate' && ticks[ticks.length - 1] > 1) ticks = [0, 0.25, 0.5, 0.75, 1];
+      const top = ticks[ticks.length - 1];
+      const yFor = value => margin.top + plotHeight - (value / top) * plotHeight;
+      const tickFormat = measure.kind === 'rate' ? formatTickPercent : tick => formatCount(tick);
+      const svg = svgEl('svg', { width, height, role: 'img', 'aria-label': `${measure.label} par session d’examen` }, body);
+
+      slots.forEach((entry, index) => {
+        if (entry.current) svgEl('rect', { class: 'slot-band', x: margin.left + band * index, y: margin.top, width: band, height: plotHeight, rx: 6 }, svg);
+      });
+      for (const tick of ticks) {
+        svgEl('line', { class: tick === 0 ? 'baseline' : 'gridline', x1: margin.left, x2: width - margin.right, y1: yFor(tick), y2: yFor(tick) }, svg);
+        svgEl('text', { x: margin.left - 6, y: yFor(tick) + 4, 'text-anchor': 'end' }, svg).textContent = tickFormat(tick);
+      }
+      // Session names on two lines; shortened when the slots are narrow
+      const narrow = band < 64;
+      slots.forEach((entry, index) => {
+        const startYear = Math.floor(entry.slot / 2);
+        const yearText = narrow ? `${String(startYear).slice(2)}-${String(startYear + 1).slice(2)}` : `${startYear}-${String(startYear + 1).slice(2)}`;
+        const cycleText = entry.status === 'missing' ? (narrow ? 'aucun' : 'pas de fichier') : narrow ? `/${(entry.slot % 2) + 1}` : `cycle ${(entry.slot % 2) + 1}`;
+        const className = entry.current ? 'tick-current' : entry.status === 'ok' ? '' : 'tick-missing';
+        const text = svgEl('text', { x: xFor(index), y: height - 24, 'text-anchor': 'middle', class: className }, svg);
+        svgEl('tspan', { x: xFor(index), dy: 0 }, text).textContent = yearText;
+        svgEl('tspan', { x: xFor(index), dy: 15 }, text).textContent = cycleText;
+      });
+
+      // Hover layer: one target per session, each followed by its crosshair (shown by CSS on hover or focus)
+      slots.forEach((entry, index) => {
+        const hit = svgEl('rect', { class: 'hit', x: margin.left + band * index, y: margin.top, width: band, height: plotHeight }, svg);
+        svgEl('line', { class: 'crosshair', x1: xFor(index), x2: xFor(index), y1: margin.top, y2: margin.top + plotHeight }, svg);
+        if (entry.status !== 'ok') {
+          const reason = { missing: 'Pas de fichier de résultats pour cette session', failed: 'Le fichier de résultats n’a pas pu être lu', loading: 'Chargement…' }[entry.status];
+          setTip(hit, { value: sessionName(entry.label), label: reason });
+        } else if (split) {
+          setTip(hit, {
+            value: sessionName(entry.label), label: measure.label,
+            lines: [...seriesList.map((series, seriesIndex) => `${series.name} : ${format(pointValue(entry.figures[seriesIndex]))} (${formatCount(entry.figures[seriesIndex].candidates)} candidats)`),
+              `Toutes les sections sélectionnées : ${format(pointValue(entry.overall))}`],
+          });
+        } else {
+          const figures = entry.overall;
+          setTip(hit, {
+            value: format(pointValue(figures)), label: `${measure.label} · ${sessionName(entry.label)}`, color: 'var(--series-1)',
+            lines: [
+              `${formatCount(figures.candidates)} candidats · ${formatCount(figures.passedCandidates)} diplômés (${formatPercent(figures.diplomaRate)})`,
+              `Présents partout : ${formatCount(figures.passedClean)} diplômés sur ${formatCount(figures.cleanCount)} (${formatPercent(figures.cleanRate)})`,
+              `Absences probables : ${formatCount(figures.absentCount)} (${formatPercent(figures.absentShare)})`,
+              `Matières réussies ${formatPercent(figures.subjectPass)} · note moyenne ${formatByKind('grade', figures.mean)}`,
+            ],
+          });
+        }
+      });
+
+      // Lines break where a session has no point; markers mark every point, even an isolated one
+      const drawSeries = (valueAt, className, color) => {
+        let path = '';
+        let penDown = false;
+        slots.forEach((entry, index) => {
+          const value = entry.status === 'ok' ? valueAt(entry) : null;
+          if (value === null) { penDown = false; return; }
+          path += `${penDown ? 'L' : 'M'}${xFor(index)},${yFor(value)}`;
+          penDown = true;
+        });
+        if (path) svgEl('path', { class: className, d: path, ...(color ? { stroke: color } : {}) }, svg);
+      };
+      if (split) drawSeries(entry => pointValue(entry.overall), 'overall-line');
+      seriesList.forEach((series, seriesIndex) => drawSeries(entry => pointValue(entry.figures[seriesIndex]), 'series-line', series.color));
+      seriesList.forEach((series, seriesIndex) => {
+        slots.forEach((entry, index) => {
+          const value = entry.status === 'ok' ? pointValue(entry.figures[seriesIndex]) : null;
+          if (value !== null) svgEl('circle', { class: 'marker', cx: xFor(index), cy: yFor(value), r: 4.5, fill: series.color }, svg);
+        });
+      });
+      // One line: its latest value is labelled; several lines: the legend, tooltip and table carry the values
+      if (!split) {
+        const lastIndex = slots.map((entry, index) => entry.status === 'ok' && pointValue(entry.overall) !== null ? index : -1).filter(index => index >= 0).pop();
+        if (lastIndex !== undefined) {
+          const value = pointValue(slots[lastIndex].overall);
+          const labelText = format(value);
+          const nearEdge = xFor(lastIndex) + textWidth(labelText, '600 12px system-ui') / 2 > width;
+          svgEl('text', { class: 'value-label', x: nearEdge ? width : xFor(lastIndex), y: yFor(value) - 10, 'text-anchor': nearEdge ? 'end' : 'middle' }, svg).textContent = labelText;
+        }
+      }
+
+      const legend = htmlEl('div', { className: 'legend' }, body);
+      if (split) {
+        for (const series of seriesList) {
+          const item = htmlEl('span', {}, legend);
+          htmlEl('span', { className: 'series-key', style: { background: series.color } }, item);
+          item.append(series.name);
+        }
+        const overallItem = htmlEl('span', {}, legend);
+        htmlEl('span', { className: 'line-key' }, overallItem);
+        overallItem.append('Toutes les sections sélectionnées');
+      }
+      if (currentLabel) {
+        const currentItem = htmlEl('span', {}, legend);
+        htmlEl('span', { className: 'key', style: { background: 'var(--wash)', outline: '1px solid var(--border)' } }, currentItem);
+        currentItem.append(`Session affichée dans les autres panneaux (${sessionName(currentLabel)})`);
+      }
+    },
+  });
+}
+
+function renderHistogram(view) {
+  const bins = Array.from({ length: 21 }, (_, grade) => ({ grade, count: 0, passes: 0 }));
+  for (const row of view.graded) {
+    const bin = bins[Math.max(0, Math.min(20, Math.floor(row.note)))];
+    bin.count++;
+    if (row.note >= state.passMark) bin.passes++;
+  }
+  const total = view.graded.length;
+  const binLabel = bin => bin.grade === 20 ? '20' : `de ${bin.grade} à moins de ${bin.grade + 1}`;
+  const binFill = bin => bin.grade === 0 && !state.excludeZeros ? 'var(--absent)' : bin.grade >= state.passMark ? 'var(--pass)' : 'var(--fail)';
+  renderCard('histogram', {
+    subtitle: `${formatCount(total)} ${plural(total, 'note comptée', 'notes comptées')}, par note entière sur 20.`,
+    info: (state.excludeZeros ? 'Les notes de 0 sont exclues. '
+      : 'Beaucoup de notes de 0 sont des absences non encodées ; l’option « Exclure les notes de 0 » ci-dessus les retire. ') +
+      '« Ne présente pas » n’a pas de note et n’apparaît jamais ici.',
+    empty: total ? null : 'Aucune note ne correspond à ces filtres.',
+    table: {
+      columns: [{ label: 'Note' }, { label: 'Notes', numeric: true }, { label: 'Part', numeric: true }, { label: `${formatGrade(state.passMark)} ou plus`, numeric: true }],
+      rows: bins.map(bin => [binLabel(bin), formatCount(bin.count), formatPercent(total ? bin.count / total : null), formatCount(bin.passes)]),
+    },
+    chart: body => {
+      const width = Math.max(240, body.clientWidth);
+      const height = 274;
+      // Top margin holds two rows: the pass mark label, then the value label of the tallest column
+      const passLabelY = 12;
+      const margin = { top: 40, right: 8, bottom: 26, left: 40 };
+      const plotWidth = width - margin.left - margin.right;
+      const plotHeight = height - margin.top - margin.bottom;
+      const ticks = niceTicks(Math.max(...bins.map(bin => bin.count)), 4, true);
+      const top = ticks[ticks.length - 1];
+      const band = plotWidth / bins.length;
+      const columnWidth = Math.min(24, band * 0.72);
+      const yFor = value => margin.top + plotHeight - (value / top) * plotHeight;
+      const svg = svgEl('svg', { width, height, role: 'img', 'aria-label': 'Histogramme des notes' }, body);
+      for (const tick of ticks) {
+        svgEl('line', { class: tick === 0 ? 'baseline' : 'gridline', x1: margin.left, x2: width - margin.right, y1: yFor(tick), y2: yFor(tick) }, svg);
+        svgEl('text', { x: margin.left - 6, y: yFor(tick) + 4, 'text-anchor': 'end' }, svg).textContent = formatCount(tick);
+      }
+      const tallest = bins.reduce((best, bin) => bin.count > best.count ? bin : best, bins[0]);
+      const labelEvery = band < 22 ? 2 : 1;
+      bins.forEach((bin, index) => {
+        const x = margin.left + index * band;
+        const columnX = x + (band - columnWidth) / 2;
+        const columnHeight = (bin.count / top) * plotHeight;
+        const hit = svgEl('rect', { class: 'hit', x, y: margin.top, width: band, height: plotHeight }, svg);
+        if (columnHeight > 0) {
+          const radius = Math.min(4, columnHeight, columnWidth / 2);
+          const baseY = margin.top + plotHeight;
+          const topY = baseY - columnHeight;
+          svgEl('path', {
+            class: 'column', fill: binFill(bin),
+            d: `M${columnX},${baseY}V${topY + radius}Q${columnX},${topY} ${columnX + radius},${topY}H${columnX + columnWidth - radius}Q${columnX + columnWidth},${topY} ${columnX + columnWidth},${topY + radius}V${baseY}Z`,
+          }, svg);
+        }
+        setTip(hit, {
+          value: formatCount(bin.count), label: `Note ${binLabel(bin)}`, color: binFill(bin),
+          lines: [`${formatPercent(total ? bin.count / total : null)} des notes comptées`, `${formatCount(bin.passes)} au seuil de réussite ou plus`],
+        });
+        if (index % labelEvery === 0) svgEl('text', { x: x + band / 2, y: height - 8, 'text-anchor': 'middle' }, svg).textContent = String(bin.grade);
+        if (bin === tallest && bin.count > 0) {
+          svgEl('text', { class: 'value-label', x: x + band / 2, y: yFor(bin.count) - 6, 'text-anchor': 'middle' }, svg).textContent = formatCount(bin.count);
+        }
+      });
+      const passX = margin.left + (Math.min(state.passMark, 20.999) / 21) * plotWidth;
+      svgEl('line', { class: 'refline', x1: passX, x2: passX, y1: passLabelY - 9, y2: margin.top + plotHeight }, svg);
+      // Near the right edge the label goes to the left of the line so it is not cut off
+      const labelOnLeft = passX > width - margin.right - 90;
+      const passLabel = svgEl('text', { x: labelOnLeft ? passX - 5 : passX + 5, y: passLabelY, 'text-anchor': labelOnLeft ? 'end' : 'start' }, svg);
+      passLabel.textContent = `Seuil de réussite ${formatGrade(state.passMark)}`;
+      const legend = htmlEl('div', { className: 'legend' }, body);
+      const entries = [['var(--fail)', `Moins de ${formatGrade(state.passMark)}`], ['var(--pass)', `${formatGrade(state.passMark)} ou plus`]];
+      if (!state.excludeZeros) entries.unshift(['var(--absent)', 'Note de 0 (souvent une absence non encodée)']);
+      for (const [fill, text] of entries) {
+        const item = htmlEl('span', {}, legend);
+        htmlEl('span', { className: 'key', style: { background: fill } }, item);
+        item.append(text);
+      }
+    },
+  });
+}
+
+function renderGroupPanel(panelId, view, groups, groupName) {
+  const metricKey = state.metric;
+  const metric = METRICS[metricKey];
+  const shown = groups.filter(qualifies).sort((a, b) => b[metricKey] - a[metricKey] || a.key.localeCompare(b.key, 'fr'));
+  const hiddenCount = groups.length - shown.length;
+  const overall = view.summary[metricKey];
+  const scaleMax = metric.kind === 'rate' ? 1 : metric.kind === 'grade' ? 20 : undefined;
+  const tickFormat = metric.kind === 'rate' ? formatTickPercent : tick => formatCount(tick);
+  const isSection = groupName === 'section';
+  renderCard(panelId, {
+    subtitle: `${metric.label} par ${groupName}, du plus élevé au plus bas.`,
+    note: hiddenCount ? `${hiddenCount} ${isSection ? plural(hiddenCount, 'section masquée', 'sections masquées') : plural(hiddenCount, 'matière masquée', 'matières masquées')} : ` +
+      `moins de ${state.minGroup} ${DENOMINATOR_LABELS[metric.denominator]}, ou aucune valeur.` : '',
+    empty: shown.length ? null : `Aucune ${groupName} n’atteint la taille minimale de groupe (${state.minGroup}).`,
+    table: {
+      columns: [{ label: isSection ? 'Section' : 'Matière' }, { label: metric.label, numeric: true }, { label: 'Candidats', numeric: true },
+        { label: 'Notes', numeric: true }, { label: 'Taux de réussite des matières', numeric: true }, { label: 'Moyenne', numeric: true }, { label: 'Médiane', numeric: true },
+        { label: 'Notes de 0', numeric: true }, { label: 'Taux de diplômés', numeric: true }],
+      rows: shown.map(group => [group.key, formatMetric(metricKey, group[metricKey]), formatCount(group.candidates), formatCount(group.grades),
+        formatPercent(group.subjectPass), formatGrade(group.mean), formatGrade(group.median), formatCount(group.zeros), formatPercent(group.diplomaRate)]),
+    },
+    chart: body => renderHBars(body, shown.map(group => ({
+      label: group.key,
+      value: group[metricKey],
+      valueText: formatMetric(metricKey, group[metricKey]),
+      color: 'var(--series-1)',
+      tipLines: summaryTipLines(group),
+    })), {
+      scaleMax, tickFormat, integerTicks: metric.kind === 'count',
+      reference: metric.kind === 'count' ? null : { value: overall, label: `Ensemble filtré : ${formatMetric(metricKey, overall)}` },
+    }),
+  });
+}
+
+function renderHeatmap(view) {
+  const metricKey = state.metric;
+  const metric = METRICS[metricKey];
+  const cells = groupSummaries(view, row => `${row.subject}\u0000${row.section}`).filter(qualifies)
+    .map(cell => { const [subject, section] = cell.key.split('\u0000'); return { ...cell, subject, section }; });
+  const sectionsBySubject = new Map();
+  for (const cell of cells) sectionsBySubject.set(cell.subject, (sectionsBySubject.get(cell.subject) || 0) + 1);
+  const sharedCells = cells.filter(cell => sectionsBySubject.get(cell.subject) >= 2);
+  const subjectOrder = dataset.subjects.map(item => item.value).filter(subject => sharedCells.some(cell => cell.subject === subject));
+  const sectionOrder = dataset.sections.map(item => item.value).filter(section => sharedCells.some(cell => cell.section === section));
+  const cellMap = new Map(sharedCells.map(cell => [`${cell.subject}\u0000${cell.section}`, cell]));
+  const maxValue = Math.max(...sharedCells.map(cell => cell[metricKey]), 0);
+
+  const colorFor = value => {
+    if (metric.kind === 'grade') {
+      const mid = cssVar('--div-mid');
+      if (value >= state.passMark) return mixColors(mid, cssVar('--div-pos'), state.passMark >= 20 ? 1 : (value - state.passMark) / (20 - state.passMark));
+      return mixColors(mid, cssVar('--div-neg'), state.passMark <= 0 ? 1 : (state.passMark - value) / state.passMark);
+    }
+    const scaleTop = metric.kind === 'rate' ? 1 : maxValue || 1;
+    return mixColors(cssVar('--seq-lo'), cssVar('--seq-hi'), value / scaleTop);
+  };
+
+  renderCard('heatmap', {
+    subtitle: `${metric.label} pour chaque matière enseignée dans au moins deux sections (cases d’au moins ${state.minGroup} ${DENOMINATOR_LABELS[metric.denominator]}).`,
+    note: metric.kind === 'grade' ? `Rouge sous le seuil de réussite (${formatGrade(state.passMark)}), gris au seuil, bleu au-dessus.` : '',
+    empty: sharedCells.length ? null : 'Aucune matière n’atteint la taille minimale de groupe dans deux sections ou plus. Diminuez la taille minimale ou élargissez les filtres.',
+    table: {
+      columns: [{ label: 'Matière' }, { label: 'Section' }, { label: metric.label, numeric: true }, { label: 'Candidats', numeric: true }, { label: 'Notes', numeric: true }],
+      rows: subjectOrder.flatMap(subject => sectionOrder.filter(section => cellMap.has(`${subject}\u0000${section}`)).map(section => {
+        const cell = cellMap.get(`${subject}\u0000${section}`);
+        return [subject, section, formatMetric(metricKey, cell[metricKey]), formatCount(cell.candidates), formatCount(cell.grades)];
+      })),
+    },
+    chart: body => {
+      const scroll = htmlEl('div', { className: 'heat-scroll' }, body);
+      const table = htmlEl('table', { className: 'heat' }, scroll);
+      const headRow = htmlEl('tr', {}, htmlEl('thead', {}, table));
+      htmlEl('th', {}, headRow);
+      for (const section of sectionOrder) htmlEl('div', { text: section, attrs: { title: section } }, htmlEl('th', { attrs: { scope: 'col' } }, headRow));
+      const tableBody = htmlEl('tbody', {}, table);
+      for (const subject of subjectOrder) {
+        const row = htmlEl('tr', {}, tableBody);
+        htmlEl('th', { text: subject, attrs: { scope: 'row', title: subject } }, row);
+        for (const section of sectionOrder) {
+          const cell = cellMap.get(`${subject}\u0000${section}`);
+          if (!cell) { htmlEl('td', { className: 'empty' }, row); continue; }
+          const fill = colorFor(cell[metricKey]);
+          const element = htmlEl('td', { className: 'cell', style: { background: fill } }, row);
+          setTip(element, { value: formatMetric(metricKey, cell[metricKey]), label: `${subject} · ${section}`, lines: summaryTipLines(cell), color: fill });
+        }
+      }
+      const legend = htmlEl('div', { className: 'scale-legend' }, body);
+      if (metric.kind === 'grade') {
+        htmlEl('span', { text: '0' }, legend);
+        htmlEl('span', { className: 'scale-bar', style: { background: `linear-gradient(to right, ${cssVar('--div-neg')}, ${cssVar('--div-mid')} ${(state.passMark / 20) * 100}%, ${cssVar('--div-pos')})` } }, legend);
+        htmlEl('span', { text: `20 · milieu au seuil de réussite (${formatGrade(state.passMark)})` }, legend);
+      } else {
+        htmlEl('span', { text: '0' }, legend);
+        htmlEl('span', { className: 'scale-bar', style: { background: `linear-gradient(to right, ${cssVar('--seq-lo')}, ${cssVar('--seq-hi')})` } }, legend);
+        htmlEl('span', { text: metric.kind === 'rate' ? formatTickPercent(1) : formatCount(maxValue) }, legend);
+      }
+      const emptyKey = htmlEl('span', {}, legend);
+      htmlEl('span', { className: 'key', style: { background: 'var(--empty-cell)', display: 'inline-block', width: '10px', height: '10px', 'border-radius': '3px', 'margin-right': '6px' } }, emptyKey);
+      emptyKey.append('pas de données ou sous la taille minimale de groupe');
+    },
+  });
+}
+
+function renderTypes(view) {
+  const counts = countBy(view.scopedRows, row => row.type);
+  const graded = countBy(view.scopedRows.filter(row => row.note !== null), row => row.type);
+  const items = dataset.types.map(type => ({ type: type.value, count: counts.get(type.value) || 0, graded: graded.get(type.value) || 0, counted: state.types.has(type.value) }));
+  renderCard('types', {
+    subtitle: 'Lignes des candidats et matières filtrés. Les types en bleu alimentent les chiffres sur les notes.',
+    info: 'Les notes « Dispensé » ont été obtenues lors d’une session précédente. « Ne présente pas » est traité comme une absence de note (le CSV l’enregistre comme 0) et n’alimente donc jamais les chiffres sur les notes.',
+    empty: view.scopedRows.length ? null : 'Aucune ligne ne correspond à ces filtres.',
+    table: {
+      columns: [{ label: 'Type' }, { label: 'Lignes', numeric: true }, { label: 'Avec une note', numeric: true }, { label: 'Compté dans les chiffres sur les notes' }],
+      rows: items.map(item => [item.type, formatCount(item.count), formatCount(item.graded), item.counted ? 'Oui' : 'Non']),
+    },
+    chart: body => {
+      renderHBars(body, items.map(item => ({
+        label: item.type,
+        value: item.count,
+        valueText: formatCount(item.count),
+        color: item.counted ? 'var(--series-1)' : 'var(--muted-fill)',
+        tipLines: [`${formatCount(item.graded)} avec une note`, item.counted ? 'Compté dans les chiffres sur les notes' : 'Non compté (voir « Types comptés »)'],
+      })), { tickFormat: tick => formatCount(tick), integerTicks: true });
+      const legend = htmlEl('div', { className: 'legend' }, body);
+      for (const [fill, text] of [['var(--series-1)', 'Compté'], ['var(--muted-fill)', 'Non compté']]) {
+        const item = htmlEl('span', {}, legend);
+        htmlEl('span', { className: 'key', style: { background: fill } }, item);
+        item.append(text);
+      }
+    },
+  });
+}
+
+function renderCandidates(view) {
+  const rows = view.candidates.map(candidate => {
+    const scoped = view.rowsByCandidate.get(candidate.matricule) || [];
+    const counted = scoped.filter(isCounted).map(row => row.note);
+    return {
+      candidate,
+      scoped,
+      subjects: scoped.length,
+      mean: counted.length ? counted.reduce((total, grade) => total + grade, 0) / counted.length : null,
+      zeros: scoped.filter(row => row.type.startsWith('Inscrit') && row.note === 0).length,
+      notPresent: scoped.filter(row => row.type === NOT_PRESENT).length,
+    };
+  });
+  const sortValue = {
+    matricule: row => row.candidate.matricule,
+    section: row => row.candidate.section,
+    decision: row => row.candidate.decision,
+    subjects: row => row.subjects,
+    mean: row => row.mean === null ? -1 : row.mean,
+    zeros: row => row.zeros,
+    notPresent: row => row.notPresent,
+  }[state.sortKey];
+  rows.sort((a, b) => {
+    const first = sortValue(a);
+    const second = sortValue(b);
+    const order = typeof first === 'string' ? first.localeCompare(second, 'fr') : first - second;
+    return order * state.sortDirection || a.candidate.matricule.localeCompare(b.candidate.matricule);
+  });
+  const pageCount = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
+  state.page = Math.min(state.page, pageCount - 1);
+  const pageRows = rows.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
+
+  renderCard('candidates', {
+    subtitle: 'Cliquez sur un candidat pour voir ses matières et ses notes. Les notes non comptées dans les chiffres sont en gris.',
+    empty: rows.length ? null : 'Aucun candidat ne correspond à ces filtres.',
+    chart: body => {
+      const columns = [
+        { key: 'matricule', label: 'Matricule' }, { key: 'section', label: 'Section' }, { key: 'decision', label: 'Décision' },
+        { key: 'subjects', label: 'Matières', numeric: true }, { key: 'mean', label: 'Note moyenne', short: 'Moyenne', numeric: true },
+        { key: 'zeros', label: 'Notes de 0', short: 'Zéros', numeric: true }, { key: 'notPresent', label: 'Absences', numeric: true },
+      ];
+      // On narrow screens the table becomes a list without headers: sorting moves to this menu
+      const sortControl = htmlEl('label', { className: 'control sort-control' }, body);
+      htmlEl('span', { className: 'caption', text: 'Trier par' }, sortControl);
+      const sortSelect = htmlEl('select', { className: 'field' }, sortControl);
+      for (const column of columns) {
+        for (const direction of [1, -1]) {
+          const order = column.numeric ? (direction > 0 ? 'croissant' : 'décroissant') : (direction > 0 ? 'A à Z' : 'Z à A');
+          const option = htmlEl('option', { text: `${column.label}, ${order}`, attrs: { value: `${column.key}:${direction}` } }, sortSelect);
+          option.selected = state.sortKey === column.key && state.sortDirection === direction;
+        }
+      }
+      sortSelect.addEventListener('change', () => {
+        const [key, direction] = sortSelect.value.split(':');
+        state.sortKey = key;
+        state.sortDirection = Number(direction);
+        renderAll();
+      });
+      const scroll = htmlEl('div', { className: 'table-scroll' }, body);
+      const table = htmlEl('table', { className: 'data candidate-table' }, scroll);
+      const headRow = htmlEl('tr', {}, htmlEl('thead', {}, table));
+      for (const column of columns) {
+        const sorted = state.sortKey === column.key;
+        const header = htmlEl('th', { className: column.numeric ? 'num' : '', attrs: { scope: 'col', 'aria-sort': sorted ? (state.sortDirection > 0 ? 'ascending' : 'descending') : 'none' } }, headRow);
+        const button = htmlEl('button', { text: column.label, attrs: { type: 'button' } }, header);
+        icon(sorted && state.sortDirection < 0 ? 'chevron-down' : 'chevron-up', 'icon', button);
+        button.addEventListener('click', () => {
+          if (state.sortKey === column.key) state.sortDirection *= -1; else { state.sortKey = column.key; state.sortDirection = 1; }
+          renderAll();
+        });
+      }
+      const tableBody = htmlEl('tbody', {}, table);
+      for (const row of pageRows) {
+        const candidate = row.candidate;
+        const expanded = expandedCandidates.has(candidate.matricule);
+        const tableRow = htmlEl('tr', { className: 'candidate', attrs: { tabindex: '0', 'aria-expanded': String(expanded) } }, tableBody);
+        const matriculeCell = htmlEl('td', { className: 'c-matricule' }, tableRow);
+        icon('chevron-right', 'icon expander', matriculeCell);
+        matriculeCell.append(candidate.matricule);
+        htmlEl('td', { className: 'c-section', text: candidate.section }, tableRow);
+        const decisionCell = htmlEl('td', { className: 'c-decision' }, tableRow);
+        const candidatePassed = candidate.decision === PASSED;
+        const badge = htmlEl('span', { className: `badge ${candidatePassed ? 'pass' : 'fail'}` }, decisionCell);
+        icon(candidatePassed ? 'check-circle' : 'x-circle', 'icon', badge);
+        badge.append(candidate.decision);
+        const stats = [['subjects', formatCount(row.subjects)], ['mean', formatGrade(row.mean)], ['zeros', formatCount(row.zeros)], ['notPresent', formatCount(row.notPresent)]];
+        for (const [key, value] of stats) {
+          const column = columns.find(item => item.key === key);
+          htmlEl('td', { className: 'num c-stat', text: value, attrs: { 'data-label': column.short || column.label } }, tableRow);
+        }
+        const toggle = () => {
+          if (expanded) expandedCandidates.delete(candidate.matricule); else expandedCandidates.add(candidate.matricule);
+          renderAll();
+        };
+        tableRow.addEventListener('click', toggle);
+        tableRow.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); toggle(); } });
+        if (expanded) {
+          const detailCell = htmlEl('td', { attrs: { colspan: String(columns.length) } }, htmlEl('tr', { className: 'detail' }, tableBody));
+          const detail = htmlEl('table', { className: 'data subject-table' }, detailCell);
+          const detailHead = htmlEl('tr', {}, htmlEl('thead', {}, detail));
+          for (const label of ['Matière', 'Type', 'Note', 'Résultat', 'Cycle / dispense']) htmlEl('th', { text: label, className: label === 'Note' ? 'num' : '' }, detailHead);
+          const detailBody = htmlEl('tbody', {}, detail);
+          for (const subjectRow of row.scoped) {
+            const line = htmlEl('tr', { className: isCounted(subjectRow) ? '' : 'not-counted' }, detailBody);
+            const partGrades = (subjectRow.parts || []).map(part => part.note === null ? '–' : formatGrade(part.note));
+            const gradesDiffer = new Set(partGrades).size > 1;
+            htmlEl('td', { className: 'd-subject', text: gradesDiffer ? `${subjectRow.subject} (moyenne de ${partGrades.join(' et ')})` : subjectRow.subject }, line);
+            htmlEl('td', { className: 'd-type', text: subjectRow.type }, line);
+            htmlEl('td', { className: 'num d-grade', text: subjectRow.note === null ? '–' : `${formatGrade(subjectRow.note)}/20` }, line);
+            const resultCell = htmlEl('td', { className: 'd-result' }, line);
+            if (subjectRow.note !== null) {
+              const passedSubject = subjectRow.note >= state.passMark;
+              const result = htmlEl('span', { className: `result ${passedSubject ? 'pass' : 'fail'}` }, resultCell);
+              icon(passedSubject ? 'check-circle' : 'x-circle', 'icon', result);
+              result.append(passedSubject ? 'Réussie' : 'Sous le seuil');
+            }
+            htmlEl('td', { className: 'd-cycle', text: subjectRow.cycle }, line);
+          }
+        }
+      }
+      const pager = htmlEl('div', { className: 'pager' }, body);
+      const first = rows.length ? state.page * PAGE_SIZE + 1 : 0;
+      htmlEl('span', { className: 'page-info', text: `${formatCount(first)}–${formatCount(Math.min(rows.length, (state.page + 1) * PAGE_SIZE))} sur ${formatCount(rows.length)}` }, pager);
+      const previous = htmlEl('button', { attrs: { type: 'button', 'aria-label': 'Page précédente', title: 'Page précédente' } }, pager);
+      icon('chevron-left', 'icon', previous);
+      const next = htmlEl('button', { attrs: { type: 'button', 'aria-label': 'Page suivante', title: 'Page suivante' } }, pager);
+      icon('chevron-right', 'icon', next);
+      previous.disabled = state.page === 0;
+      next.disabled = state.page >= pageCount - 1;
+      previous.addEventListener('click', () => { state.page--; renderAll(); });
+      next.addEventListener('click', () => { state.page++; renderAll(); });
+    },
+  });
+}
+
+/* ---------- Render loop ---------- */
+
+function renderSummaryLine(view) {
+  const parts = [`${formatCount(view.candidates.length)} ${plural(view.candidates.length, 'candidat', 'candidats')} sur ${formatCount(dataset.candidates.length)}`,
+    `${formatCount(view.graded.length)} ${plural(view.graded.length, 'note comptée', 'notes comptées')}`];
+  if (!state.showGeneral) parts.push('cours généraux masqués');
+  if (state.excludeZeros) parts.push('notes de 0 exclues');
+  const threeWayText = { exclude: 'exclus', only: 'uniquement eux' };
+  if (state.zeroCandidates !== 'all') parts.push(`candidats avec une note de 0 : ${threeWayText[state.zeroCandidates]}`);
+  if (state.notPresent !== 'all') parts.push(`candidats absents à un examen : ${threeWayText[state.notPresent]}`);
+  document.getElementById('summary-line').textContent = parts.join(' · ');
+  document.getElementById('reset').hidden = !hasActiveFilters();
+}
+
+// True when any filter or setting differs from its default (panel layout is not a filter)
+function hasActiveFilters() {
+  const defaults = defaultState();
+  return Boolean(state.subjects || state.search.trim()) || !sameSelection(state.sections, defaults.sections) ||
+    state.decision !== defaults.decision || !sameSelection(state.types, defaults.types) ||
+    ADVANCED_SETTINGS.filter(key => key !== 'types').some(key => state[key] !== defaults[key]);
+}
+
+// Settings that easily skew the figures without the user noticing
+function renderFilterWarnings(view) {
+  const warnings = [];
+  const exempted = view.graded.filter(row => row.type.startsWith('Dispensé')).length;
+  if (exempted) {
+    warnings.push(`${formatCount(exempted)} des ${formatCount(view.graded.length)} notes comptées sont des dispenses (Dispensé) : ` +
+      'des notes obtenues lors d’une session précédente, en général 10 ou plus. Décochez-les dans « Types comptés » pour ne voir que les examens présentés cette session.');
+  }
+  if (view.leftOutForZero && state.zeroCandidates === 'exclude') {
+    warnings.push(`${formatCount(view.leftOutForZero)} candidats sur ${formatCount(view.baseCandidateCount)} sont exclus parce qu’ils ont un 0 dans au moins une matière, ` +
+      'leurs autres notes sont donc exclues aussi. Pour ne retirer que les notes de 0, réglez « Avec une note de 0 » sur Inclure et cochez « Exclure les notes de 0 ».');
+  }
+  if (view.leftOutForNotPresent && state.notPresent === 'exclude') {
+    warnings.push(`${formatCount(view.leftOutForNotPresent)} candidats sur ${formatCount(view.baseCandidateCount)} sont exclus parce qu’ils ont été absents à au moins un examen, ` +
+      'leurs autres notes sont donc exclues aussi.');
+  }
+  const list = document.getElementById('filter-warnings');
+  list.replaceChildren(...warnings.map(text => htmlEl('li', { text })));
+  list.hidden = !warnings.length;
+}
+
+function renderAll() {
+  if (!dataset) return;
+  hideTip();
+  // The student view needs none of the panels: they are drawn when the detailed view is shown
+  if (viewMode === 'student') renderLanding(); else renderDashboard();
+  writeHash();
+}
+
+function renderDashboard() {
+  refreshSubjectOptions();
+  const view = computeView();
+  renderSummaryLine(view);
+  renderFilterWarnings(view);
+  for (const panel of PANELS) cards[panel.id].element.hidden = isPanelHidden(panel.id);
+  renderOverview(view);
+  renderTimeline(view);
+  renderHistogram(view);
+  renderGroupPanel('sections', view, groupSummaries(view, row => row.section, candidate => candidate.section), 'section');
+  renderGroupPanel('subjects', view, groupSummaries(view, row => row.subject), 'matière');
+  renderHeatmap(view);
+  renderTypes(view);
+  renderCandidates(view);
+  syncControls();
+}
+
+let lastWidth = window.innerWidth;
+window.addEventListener('resize', debounce(() => {
+  if (window.innerWidth === lastWidth) return;
+  lastWidth = window.innerWidth;
+  renderAll();
+}, 150));
+
+/* ---------- Theme ---------- */
+
+const themeButton = document.getElementById('theme-toggle');
+const THEMES = ['auto', 'light', 'dark'];
+function applyTheme(theme) {
+  if (theme === 'auto') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = theme;
+  themeButton.replaceChildren(icon({ auto: 'monitor', light: 'sun', dark: 'moon' }[theme]));
+  const themeName = { auto: 'automatique', light: 'clair', dark: 'sombre' }[theme];
+  themeButton.title = `Thème : ${themeName} (cliquer pour changer)`;
+  themeButton.setAttribute('aria-label', `Thème : ${themeName}`);
+  try { localStorage.setItem('explorer-theme', theme); } catch (error) { /* storage unavailable */ }
+  renderAll();   // heatmap colours are computed from the theme variables
+}
+themeButton.addEventListener('click', () => {
+  const current = document.documentElement.dataset.theme || 'auto';
+  applyTheme(THEMES[(THEMES.indexOf(current) + 1) % THEMES.length]);
+});
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => renderAll());
+try { const saved = localStorage.getItem('explorer-theme'); if (THEMES.includes(saved)) applyTheme(saved); } catch (error) { /* storage unavailable */ }
+
+buildSessionMenu();
+loadData();
+</script>
+</body>
+</html>

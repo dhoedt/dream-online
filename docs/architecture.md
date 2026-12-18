@@ -4,7 +4,7 @@ How the site is built: pages, shared code, build and deploy.
 
 ## Pages
 
-- Pages are Nunjucks templates (`.njk`). Each one extends `_includes/layouts/base.njk` and fills its `main` block, plus `after_main` for the footer and scripts.
+- Pages are Nunjucks templates (`.njk`). Each one extends `_includes/layouts/base.njk` and fills its `main` block, plus `after_main` for the footer and scripts. The exam results page is the one exception (Exam results).
 - A page's URL follows its path: `lessons/subnet.njk` becomes `lessons/subnet/` (`lessons/subnet/index.html`).
 - The home page (`index.njk`) lists the content in four tabs: Exercices, Leçons, Flashcards, Ressources. The active tab is kept in the URL hash (`#lessons`), so it survives the back button.
   - Leçons and Exercices are generated from the `lessons` and `exercises` collections: the pages tagged `lesson` or `exercise`, sorted by `order`.
@@ -26,6 +26,15 @@ From a page's front matter (`title`, `tags`, `order`), `_data/eleventyComputed.j
 After the prefix, the title's first letter is lowercased, unless the title starts with 2 capitals, like an acronym ("OSI").
 
 `rootPrefix` is `../` once per folder between the page and the site root (`../../` for `lessons/subnet/`). Links between pages start with it, so they stay relative.
+
+### Exam results
+
+`exam-results/index.njk` is an interactive explorer of the CESS P exam results, at `exam-results/` (D10). It is unlisted: it has no tag, so no home page tab links to it, and it carries `<meta name="robots" content="noindex">`.
+
+- It is a full HTML document with its own inline CSS and script. It does not extend the layout and does not load `css/style.css`: the shared style sets `body`, `main`, `h1` and form controls, which would break its design. It has no back link.
+- It fetches one CSV per session, `exam-results/data/<session>/resultats_extraits.csv`, by a path relative to the page. The `SESSIONS` list at the top of its script names the sessions, newest first; the first is the default. If a fetch fails, the page offers to pick the CSV file by hand.
+- The CSVs hold each candidate's registration number (matricule) with their grades, and are published as they are.
+- The page is a copy of `explorer.html` from the `dyl-exam-results` project, with 4 edits: the data path (`data/<session>/` instead of `data/out/<session>/`), the `noindex` tag, a load error message without the local server instructions, and subject bars that always use the 0–20 scale. On that scale each subject shows the mean of the students present and the 10/20 line, with their legend, even when no matricule is entered; a matricule adds the student's grade.
 
 ### Flashcards
 
@@ -66,10 +75,10 @@ The study screen shows one card at a time, with its origin above it:
 
 | File | Used by | Holds |
 |---|---|---|
-| `css/style.css` | every page | the whole style |
+| `css/style.css` | every page except the exam results | the whole style |
 | `js/common.js` | exercises | hint/answer panels (one open at a time), feedback line, wrong-field marking |
 | `js/subnet.js` | subnet lesson and exercise | subnet calculations and their rendering |
-| `_includes/layouts/base.njk` | every page | the head and the back link |
+| `_includes/layouts/base.njk` | every page except the exam results | the head and the back link |
 | `_includes/partials/` | the layout, the home page | the back link, one home page tab |
 | `_includes/icons/` | pages, through `{% icon "name" %}` | one SVG file per icon |
 
@@ -83,7 +92,7 @@ Eleventy (11ty) builds the site from `site/`, in the working tree. `npm run buil
 
 1. Pages are rendered with Nunjucks.
 2. Cache busting: the `asset_url` filter (`config/asset-url.js`) turns a path from the site root (`'js/common.js'`) into a path from the page, with `?v=<first 10 hex characters of the file's SHA-256>` appended. A file's version changes only when its content does. A missing file fails the build.
-3. Asset files are copied by extension (`css`, `js`, `png`, `jpg`, `svg`, `webp`, `ico`). Top-level `_`-prefixed folders (`_includes/`, `_data/`, `_flashcards/`) are not published.
+3. Asset files are copied by extension (`css`, `js`, `png`, `jpg`, `svg`, `webp`, `ico`, `csv`). Top-level `_`-prefixed folders (`_includes/`, `_data/`, `_flashcards/`) are not published.
 
 11ty does not empty its output folder, so a local `dist/` keeps files from earlier builds. A release on the server starts empty.
 

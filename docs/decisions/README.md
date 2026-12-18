@@ -14,3 +14,4 @@ D2 to D5 were recorded on 2026-11-14, after they were taken. Their original date
 | [D7](d007-eleventy-build.md) | Eleventy for the build | 2026-11-23 | 11ty builds the site with a shared layout, partials and a generated listing |
 | [D8](d008-flashcard-master-files.md) | Flashcards from master CSV files | 2026-11-23 | 2 master CSV files; `Matiere` files each card under an exam and a subject, listed with their order in `flashcards.json` |
 | [D9](d009-single-flashcard-page-with-settings.md) | One flashcard page with settings | 2026-11-25 | One page for all cards; a settings screen filters them by exam, subject and type, and sets shuffling; settings kept in `localStorage` |
+| [D10](d010-unlisted-exam-results-page.md) | Unlisted exam results page | 2026-12-18 | The CESS P results explorer at `exam-results/`: unlisted, its own design, per-session CSVs published with matricules |
