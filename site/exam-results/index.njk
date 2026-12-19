@@ -716,7 +716,7 @@ td.c-matricule { font-variant-numeric: tabular-nums; }
           <div class="card-head">
             <div>
               <h2 id="subjects-title">Réussite par matière</h2>
-              <p class="secondary small" id="subjects-subtitle">Notes sur 20 des examens présentés cette session, avec la part notée 10/20 ou plus.</p>
+              <p class="secondary small" id="subjects-subtitle">Notes sur 20 des examens présentés à cette session, avec la part notée 10/20 ou plus.</p>
             </div>
             <div class="subjects-legend">
               <span id="legend-you" hidden><span class="legend-key"><i class="key-you pass"></i><i class="key-you fail"></i></span>Votre note</span>
@@ -837,12 +837,12 @@ const METRICS = {
   zeroShare: { label: 'Part des notes de 0', kind: 'rate', denominator: 'gradesWithZeros' },
   count: { label: 'Notes comptées', kind: 'count', denominator: 'grades' },
 };
-const DENOMINATOR_LABELS = { grades: 'notes', candidates: 'candidats', gradesWithZeros: 'notes', cleanCount: 'candidats présents partout' };
+const DENOMINATOR_LABELS = { grades: 'notes', candidates: 'candidats', gradesWithZeros: 'notes', cleanCount: 'candidats présents à tous les examens' };
 
 // Measures the timeline can plot; denominator: which count the minimum group size applies to
 const TIMELINE_MEASURES = {
   diplomaRate: { label: 'Taux de diplômés', kind: 'rate', denominator: 'candidates' },
-  cleanRate: { label: 'Taux de diplômés, présents partout', kind: 'rate', denominator: 'cleanCount' },
+  cleanRate: { label: 'Taux de diplômés (présents à tous les examens)', kind: 'rate', denominator: 'cleanCount' },
   absentShare: { label: 'Absences probables', kind: 'rate', denominator: 'candidates' },
   subjectPass: { label: 'Matières réussies', kind: 'rate', denominator: 'grades' },
   mean: { label: 'Note moyenne', kind: 'grade', denominator: 'grades' },
@@ -1983,7 +1983,7 @@ function renderLandingResult({ cleanCount, passedClean }) {
   document.getElementById('result-session').textContent = sessionName(loadedSessionLabel);
   document.getElementById('my-result-verdict').className = `verdict ${passed ? 'pass' : 'fail'}`;
   document.getElementById('verdict-icon').setAttribute('href', passed ? '#i-check-circle' : '#i-x-circle');
-  document.getElementById('verdict-title').textContent = passed ? 'Diplôme obtenu' : 'Diplôme non obtenu cette session';
+  document.getElementById('verdict-title').textContent = passed ? 'Diplôme obtenu' : 'Diplôme non obtenu à cette session';
   let detail;
   if (passed) detail = `Réussite, comme ${formatCount(passedClean)} des ${formatCount(cleanCount)} élèves présents à tous les examens.`;
   else if (candidate.absentProbable) detail = 'Ajournement, avec au moins une absence ou une note de 0.';
@@ -2005,7 +2005,7 @@ function renderLandingFigures(candidates, { cleanCount, passedClean, absentCount
   document.getElementById('hero-all-count').textContent = `${formatCount(passedCount)} sur ${formatCount(candidates.length)}`;
   document.getElementById('absent-line').textContent =
     `${formatCount(absentCount)} ${plural(absentCount, 'candidat', 'candidats')} sur ${formatCount(candidates.length)} (${share(absentCount, candidates.length)}) ` +
-    `${plural(absentCount, 'était absent', 'étaient absents')} à au moins un examen ou ${plural(absentCount, 'a', 'ont')} une note de 0.`;
+    `${plural(absentCount, 'a été absent', 'ont été absents')} à au moins un examen ou ${plural(absentCount, 'a', 'ont')} obtenu un 0.`;
 }
 
 // Per subject of the section: share of the exams sat this session graded 10 or more,
@@ -2270,7 +2270,7 @@ function renderOverview(view) {
     { label: 'Ajournement, absent à un examen', count: failedNotPresent, fill: 'var(--not-present)' },
   ];
   const tiles = [
-    { icon: 'user-check', label: 'Taux de diplômés, présents partout', value: formatPercent(cleanRate), detail: `${formatCount(passedClean)} sur ${formatCount(cleanCount)} sans 0 ni absence` },
+    { icon: 'user-check', label: 'Taux de diplômés (présents à tous les examens)', value: formatPercent(cleanRate), detail: `${formatCount(passedClean)} sur ${formatCount(cleanCount)} sans 0 ni absence` },
     { icon: 'ban', label: 'Avec une note de 0', value: formatCount(zeroCount), detail: `${share(zeroCount)} des candidats` },
     { icon: 'user-x', label: 'Absents à un examen', value: formatCount(notPresentCount), detail: `${share(notPresentCount)} · dont ${formatCount(bothCount)} avec aussi un 0` },
     { icon: 'tag', label: 'Notes comptées', value: formatCount(summary.grades), detail: `types : ${[...state.types].join(', ') || 'aucun'}` },
@@ -2279,7 +2279,7 @@ function renderOverview(view) {
   ];
   renderCard('overview', {
     subtitle: 'Décisions du jury pour les candidats filtrés.',
-    info: '« Avec une note de 0 » : au moins un 0 à un examen présenté cette session, souvent une absence non encodée. « Absents à un examen » : au moins un « Ne présente pas ». Dans la barre, un candidat ajourné dans les deux cas est compté comme absent.',
+    info: '« Avec une note de 0 » : au moins un 0 à un examen présenté à cette session, souvent une absence non encodée. « Absents à un examen » : au moins un « Ne présente pas ». Dans la barre, un candidat ajourné dans les deux cas est compté comme absent.',
     empty: view.candidates.length ? null : 'Aucun candidat ne correspond à ces filtres.',
     table: {
       columns: [{ label: 'Indicateur' }, { label: 'Valeur', numeric: true }, { label: 'Détail' }],
@@ -2395,7 +2395,7 @@ function renderTimeline(view) {
   notes.push(`Les points avec moins de ${state.minGroup} ${DENOMINATOR_LABELS[measure.denominator]} sont omis.`);
 
   const figureColumns = [
-    { label: 'Candidats', numeric: true }, { label: 'Taux de diplômés', numeric: true }, { label: 'Taux de diplômés, présents partout', numeric: true },
+    { label: 'Candidats', numeric: true }, { label: 'Taux de diplômés', numeric: true }, { label: 'Taux de diplômés (présents à tous les examens)', numeric: true },
     { label: 'Absences probables', numeric: true }, { label: 'Matières réussies', numeric: true }, { label: 'Note moyenne', numeric: true },
   ];
   const figureCells = figures => [formatCount(figures.candidates), formatPercent(figures.diplomaRate), formatPercent(figures.cleanRate),
@@ -2420,12 +2420,12 @@ function renderTimeline(view) {
       measureSelect.addEventListener('change', () => { state.timelineMeasure = measureSelect.value; renderAll(); });
       const splitLabel = htmlEl('label', { className: 'switch' }, row);
       const splitBox = htmlEl('input', { attrs: { type: 'checkbox' } }, splitLabel);
-      splitLabel.append('Une ligne par section');
+      splitLabel.append('Une courbe par section');
       splitBox.checked = split;
       splitBox.disabled = splitSections === null;
       splitLabel.title = splitSections === null
         ? `Sélectionnez entre 2 et ${SERIES_COLORS.length} sections dans le filtre des sections pour les comparer.`
-        : 'Tracer chaque section sélectionnée sur sa propre ligne.';
+        : 'Tracer une courbe par section sélectionnée.';
       splitBox.addEventListener('change', () => { state.timelineSplit = splitBox.checked; renderAll(); });
     },
     table: {
@@ -2489,7 +2489,7 @@ function renderTimeline(view) {
             value: format(pointValue(figures)), label: `${measure.label} · ${sessionName(entry.label)}`, color: 'var(--series-1)',
             lines: [
               `${formatCount(figures.candidates)} candidats · ${formatCount(figures.passedCandidates)} diplômés (${formatPercent(figures.diplomaRate)})`,
-              `Présents partout : ${formatCount(figures.passedClean)} diplômés sur ${formatCount(figures.cleanCount)} (${formatPercent(figures.cleanRate)})`,
+              `Présents à tous les examens : ${formatCount(figures.passedClean)} diplômés sur ${formatCount(figures.cleanCount)} (${formatPercent(figures.cleanRate)})`,
               `Absences probables : ${formatCount(figures.absentCount)} (${formatPercent(figures.absentShare)})`,
               `Matières réussies ${formatPercent(figures.subjectPass)} · note moyenne ${formatByKind('grade', figures.mean)}`,
             ],
@@ -2639,7 +2639,7 @@ function renderGroupPanel(panelId, view, groups, groupName) {
   const tickFormat = metric.kind === 'rate' ? formatTickPercent : tick => formatCount(tick);
   const isSection = groupName === 'section';
   renderCard(panelId, {
-    subtitle: `${metric.label} par ${groupName}, par ordre décroissant.`,
+    subtitle: `${metric.label} par ${groupName}, de la valeur la plus haute à la plus basse.`,
     note: hiddenCount ? `${hiddenCount} ${isSection ? plural(hiddenCount, 'section masquée', 'sections masquées') : plural(hiddenCount, 'matière masquée', 'matières masquées')} : ` +
       `moins de ${state.minGroup} ${DENOMINATOR_LABELS[metric.denominator]}, ou aucune valeur.` : '',
     empty: shown.length ? null : `Aucune ${groupName} n’atteint la taille minimale de groupe (${state.minGroup}).`,
@@ -2719,7 +2719,7 @@ function renderHeatmap(view) {
       if (metric.kind === 'grade') {
         htmlEl('span', { text: '0' }, legend);
         htmlEl('span', { className: 'scale-bar', style: { background: `linear-gradient(to right, ${cssVar('--div-neg')}, ${cssVar('--div-mid')} ${(state.passMark / 20) * 100}%, ${cssVar('--div-pos')})` } }, legend);
-        htmlEl('span', { text: `20 · milieu au seuil de réussite (${formatGrade(state.passMark)})` }, legend);
+        htmlEl('span', { text: `20 · milieu de l’échelle = seuil de réussite (${formatGrade(state.passMark)})` }, legend);
       } else {
         htmlEl('span', { text: '0' }, legend);
         htmlEl('span', { className: 'scale-bar', style: { background: `linear-gradient(to right, ${cssVar('--seq-lo')}, ${cssVar('--seq-hi')})` } }, legend);
@@ -2737,11 +2737,11 @@ function renderTypes(view) {
   const graded = countBy(view.scopedRows.filter(row => row.note !== null), row => row.type);
   const items = dataset.types.map(type => ({ type: type.value, count: counts.get(type.value) || 0, graded: graded.get(type.value) || 0, counted: state.types.has(type.value) }));
   renderCard('types', {
-    subtitle: 'Lignes des candidats et matières filtrés. Les types en bleu alimentent les chiffres sur les notes.',
-    info: 'Les notes « Dispensé » ont été obtenues lors d’une session précédente. « Ne présente pas » est traité comme une absence de note (le CSV l’enregistre comme 0) et n’alimente donc jamais les chiffres sur les notes.',
+    subtitle: 'Lignes des candidats et matières filtrés. Les types en bleu alimentent les statistiques des notes.',
+    info: 'Les notes « Dispensé » ont été obtenues lors d’une session précédente. « Ne présente pas » est traité comme une absence de note (le CSV l’enregistre comme 0) et n’alimente donc jamais les statistiques des notes.',
     empty: view.scopedRows.length ? null : 'Aucune ligne ne correspond à ces filtres.',
     table: {
-      columns: [{ label: 'Type' }, { label: 'Lignes', numeric: true }, { label: 'Avec une note', numeric: true }, { label: 'Compté dans les chiffres sur les notes' }],
+      columns: [{ label: 'Type' }, { label: 'Lignes', numeric: true }, { label: 'Avec une note', numeric: true }, { label: 'Compté dans les statistiques des notes' }],
       rows: items.map(item => [item.type, formatCount(item.count), formatCount(item.graded), item.counted ? 'Oui' : 'Non']),
     },
     chart: body => {
@@ -2750,7 +2750,7 @@ function renderTypes(view) {
         value: item.count,
         valueText: formatCount(item.count),
         color: item.counted ? 'var(--series-1)' : 'var(--muted-fill)',
-        tipLines: [`${formatCount(item.graded)} avec une note`, item.counted ? 'Compté dans les chiffres sur les notes' : 'Non compté (voir « Types comptés »)'],
+        tipLines: [`${formatCount(item.graded)} avec une note`, item.counted ? 'Compté dans les statistiques des notes' : 'Non compté (voir « Types comptés »)'],
       })), { tickFormat: tick => formatCount(tick), integerTicks: true });
       const legend = htmlEl('div', { className: 'legend' }, body);
       for (const [fill, text] of [['var(--series-1)', 'Compté'], ['var(--muted-fill)', 'Non compté']]) {
@@ -2795,7 +2795,7 @@ function renderCandidates(view) {
   const pageRows = rows.slice(state.page * PAGE_SIZE, (state.page + 1) * PAGE_SIZE);
 
   renderCard('candidates', {
-    subtitle: 'Cliquez sur un candidat pour voir ses matières et ses notes. Les notes non comptées dans les chiffres sont en gris.',
+    subtitle: 'Cliquez sur un candidat pour voir ses matières et ses notes. Les notes non comptées dans les statistiques sont en gris.',
     empty: rows.length ? null : 'Aucun candidat ne correspond à ces filtres.',
     chart: body => {
       const columns = [
@@ -2925,7 +2925,7 @@ function renderFilterWarnings(view) {
   const exempted = view.graded.filter(row => row.type.startsWith('Dispensé')).length;
   if (exempted) {
     warnings.push(`${formatCount(exempted)} des ${formatCount(view.graded.length)} notes comptées sont des dispenses (Dispensé) : ` +
-      'des notes obtenues lors d’une session précédente, en général 10 ou plus. Décochez-les dans « Types comptés » pour ne voir que les examens présentés cette session.');
+      'des notes obtenues lors d’une session précédente, en général 10 ou plus. Décochez-les dans « Types comptés » pour ne voir que les examens présentés à cette session.');
   }
   if (view.leftOutForZero && state.zeroCandidates === 'exclude') {
     warnings.push(`${formatCount(view.leftOutForZero)} candidats sur ${formatCount(view.baseCandidateCount)} sont exclus parce qu’ils ont un 0 dans au moins une matière ; ` +
