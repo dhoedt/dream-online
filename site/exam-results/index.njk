@@ -2639,7 +2639,7 @@ function renderGroupPanel(panelId, view, groups, groupName) {
   const tickFormat = metric.kind === 'rate' ? formatTickPercent : tick => formatCount(tick);
   const isSection = groupName === 'section';
   renderCard(panelId, {
-    subtitle: `${metric.label} par ${groupName}, du plus élevé au plus bas.`,
+    subtitle: `${metric.label} par ${groupName}, par ordre décroissant.`,
     note: hiddenCount ? `${hiddenCount} ${isSection ? plural(hiddenCount, 'section masquée', 'sections masquées') : plural(hiddenCount, 'matière masquée', 'matières masquées')} : ` +
       `moins de ${state.minGroup} ${DENOMINATOR_LABELS[metric.denominator]}, ou aucune valeur.` : '',
     empty: shown.length ? null : `Aucune ${groupName} n’atteint la taille minimale de groupe (${state.minGroup}).`,
@@ -2928,11 +2928,11 @@ function renderFilterWarnings(view) {
       'des notes obtenues lors d’une session précédente, en général 10 ou plus. Décochez-les dans « Types comptés » pour ne voir que les examens présentés cette session.');
   }
   if (view.leftOutForZero && state.zeroCandidates === 'exclude') {
-    warnings.push(`${formatCount(view.leftOutForZero)} candidats sur ${formatCount(view.baseCandidateCount)} sont exclus parce qu’ils ont un 0 dans au moins une matière, ` +
+    warnings.push(`${formatCount(view.leftOutForZero)} candidats sur ${formatCount(view.baseCandidateCount)} sont exclus parce qu’ils ont un 0 dans au moins une matière ; ` +
       'leurs autres notes sont donc exclues aussi. Pour ne retirer que les notes de 0, réglez « Avec une note de 0 » sur Inclure et cochez « Exclure les notes de 0 ».');
   }
   if (view.leftOutForNotPresent && state.notPresent === 'exclude') {
-    warnings.push(`${formatCount(view.leftOutForNotPresent)} candidats sur ${formatCount(view.baseCandidateCount)} sont exclus parce qu’ils ont été absents à au moins un examen, ` +
+    warnings.push(`${formatCount(view.leftOutForNotPresent)} candidats sur ${formatCount(view.baseCandidateCount)} sont exclus parce qu’ils ont été absents à au moins un examen ; ` +
       'leurs autres notes sont donc exclues aussi.');
   }
   const list = document.getElementById('filter-warnings');

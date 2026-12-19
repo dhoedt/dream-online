@@ -14,7 +14,7 @@ permalink: "flashcards/"
   <aside class="info-box warning">
     <p class="info-box-title">
       {% icon "info" %}
-      Vieilles cartes qui doivent être revues et corrigées !
+      Cartes anciennes, en cours de révision
     </p>
     <p>Les flashcards vont bientôt être revues en profondeur. D'ici là, certaines réponses peuvent contenir des erreurs. En cas de doute, vérifiez dans le cours.</p>
   </aside>
@@ -278,7 +278,7 @@ permalink: "flashcards/"
     elements['summary-text'].className = `feedback ${reviewCount === 0 ? 'is-correct' : ''}`;
     elements['review-again'].hidden = reviewCount === 0;
     elements['review-again'].textContent = reviewCount === 1
-      ? 'Revoir la carte à revoir'
+      ? 'Revoir la carte marquée « À revoir »'
       : `Revoir les ${reviewCount} cartes à revoir`;
     (reviewCount === 0 ? elements['restart-all'] : elements['review-again']).focus();
   }

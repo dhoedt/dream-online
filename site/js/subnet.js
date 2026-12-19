@@ -36,7 +36,7 @@ const QUESTIONS = [
     hint: `
       <ol>
         <li>Convertissez chaque octet de l'adresse séparément (ne tenez pas compte du <code>/n</code>).</li>
-        <li>Divisez l'octet par 2. Si la division est entière (pas de décimale), notez <strong>0</strong>&nbsp;; si elle ne l'est pas (résultat en <code>,5</code>), notez <strong>1</strong>.</li>
+        <li>Divisez l'octet par 2. Si le résultat est un nombre entier (pas de décimale), notez <strong>0</strong>&nbsp;; si elle ne l'est pas (résultat en <code>,5</code>), notez <strong>1</strong>.</li>
         <li>Recommencez avec le résultat, sans sa décimale (<code>6,5</code> devient <code>6</code>), jusqu'à la division <code>1 ÷ 2</code>.</li>
         <li>Lisez les bits notés du dernier au premier&nbsp;: ce sont les bits de l'octet, de gauche à droite.</li>
         <li>Chaque octet doit compter exactement 8 bits&nbsp;: complétez à gauche avec des 0 si nécessaire.</li>
@@ -51,7 +51,7 @@ const QUESTIONS = [
     ],
     hint: `
       <ol>
-        <li>Son masque de sous-réseau (subnet mask) <code>/n</code> indique le nombre de bits à 1 au début du masque&nbsp;: écrivez <code>n</code> bits à 1, puis complétez avec des 0 jusqu'à 32 bits.</li>
+        <li>Le préfixe <code>/n</code> indique le nombre de bits à 1 au début du masque&nbsp;: écrivez <code>n</code> bits à 1, puis complétez avec des 0 jusqu'à 32 bits.</li>
         <li>Découpez ces 32 bits en 4 octets (4 groupes de 8 bits).</li>
         <li>Convertissez chaque octet en décimal, avec la technique du tableau, en additionnant les poids des bits à 1&nbsp;:<br> <code>128, 64, 32, 16, 8, 4, 2, 1</code>.</li>
       </ol>`,
@@ -72,7 +72,7 @@ const QUESTIONS = [
     ],
     hint: `
       <ol>
-        <li>Comptez les bits réservés aux hôtes&nbsp;: <code>32 − n</code>, où <code>n</code> est la son masque de sous-réseau (subnet mask).</li>
+        <li>Comptez les bits réservés aux hôtes&nbsp;: <code>32 − n</code>, où <code>n</code> est la longueur du préfixe (le <code>/n</code>).</li>
         <li>Le sous-réseau contient <code>2<sup>(32 − n)</sup></code> adresses au total.</li>
         <li>Deux adresses ne peuvent pas être attribuées à une machine&nbsp;: l'adresse réseau (la première) et l'adresse de diffusion (la dernière). Retirez-les.</li>
       </ol>`,
@@ -269,7 +269,7 @@ function explainSubtractionBinaryConversion(octet) {
     <p>Exemple complet avec <code>${octet}</code>. On recopie le tableau&nbsp;:</p>
     ${renderWeightTable(octet, { revealedBitCount: 0 })}
     ${steps}
-    <p>Vérification&nbsp;: <code>${setWeights.join(' + ')} = ${octet}</code>.<br>Cette méthode donne directement les 8 bits, sans complément à gauche.</p>
+    <p>Vérification&nbsp;: <code>${setWeights.join(' + ')} = ${octet}</code>.<br>Cette méthode donne directement les 8 bits, sans avoir à compléter avec des 0 à gauche.</p>
     <p><code>${octet}</code> → <code><strong>${octetToBinary(octet)}</strong></code></p>
     </details>`;
 }
