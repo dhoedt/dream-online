@@ -12,6 +12,8 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # A normal deploy takes under a minute; the default limit is 6 hours.
+    timeout-minutes: 15
     steps:
       # The server restricts this key to running deploy.sh (forced command in authorized_keys),
       # so no remote command is passed here.
@@ -26,5 +28,8 @@ jobs:
           printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          # The keepalives end the job within 2 minutes when the server stops responding.
           ssh -T -i ~/.ssh/deploy_key -p "${DEPLOY_PORT:-22}" \
-            -o StrictHostKeyChecking=yes "$DEPLOY_TARGET"
+            -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=30 -o ServerAliveCountMax=4 \
+            "$DEPLOY_TARGET"
