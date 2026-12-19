@@ -135,7 +135,13 @@ body[data-view="student"] .wrap { max-width: 860px; }
 /* The main filters: four boxes of the same height, no outside captions */
 .filter-main { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; padding: 10px 0 8px; }
 .filter-item { min-width: 0; width: 100%; }
-.filter-row { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 0; border-top: 1px solid var(--grid); }
+/* The other filters: on the same columns as the main filters, a label in the first one, captions above the fields */
+.filter-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; align-items: end; padding: 10px 0; border-top: 1px solid var(--grid); }
+.filter-row > .row-label { width: auto; min-height: 40px; display: flex; align-items: center; }
+.filter-row > .control { display: flex; flex-direction: column; align-items: stretch; gap: 4px; min-width: 0; }
+.filter-row > .control > .caption { font-size: 12px; }
+.filter-row > .control > .field { width: 100%; }
+.filter-row > .switch { min-height: 40px; }
 .control { display: inline-flex; align-items: center; gap: 6px; }
 .control > span.caption { color: var(--ink-2); font-size: 13px; }
 .field, .multi > summary { border: 1px solid var(--border); background: var(--surface); border-radius: 10px; padding: 6px 10px; min-height: 40px; }
@@ -184,8 +190,9 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 32px; 
 
 /* Tablets: two filters per row */
 @media (max-width: 760px) {
-  .filter-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filter-main, .filter-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row-label { width: 100%; }
+  .filter-row > .row-label { grid-column: 1 / -1; min-height: 0; }
 }
 /* Phones and short screens: the filter bar scrolls away instead of covering the content */
 /* The advanced filters are too tall to stay on screen */
@@ -196,6 +203,11 @@ body[data-view="advanced"] .filters { position: static; }
 /* Phones: the list menus open as a sheet at the bottom of the screen */
 @media (max-width: 600px) {
   .wrap { padding: 0 12px; }
+  .filter-main, .filter-row { grid-template-columns: minmax(0, 1fr); }
+  /* Panel chips: two equal columns; a long name wraps inside its chip */
+  #panel-toggles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  #panel-toggles .chip { min-width: 0; border-radius: 10px; text-align: left; }
+  #panel-toggles .chip .icon { flex: none; }
   .page-title { padding-top: 16px; }
   h1 { font-size: 19px; }
   .multi .menu { position: fixed; left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-height: 75vh; box-shadow: 0 -4px 32px rgba(0, 0, 0, 0.25); }
@@ -208,7 +220,11 @@ body[data-view="advanced"] .filters { position: static; }
   .field, .multi > summary { min-height: 44px; }
   .icon-button { width: 44px; height: 44px; }
   .multi .option { min-height: 44px; }
-  .switch { min-height: 44px; }
+  .switch, .filter-row > .switch { min-height: 44px; }
+}
+/* Touch screens wide enough to keep the row label beside the fields: same height as the fields */
+@media (pointer: coarse) and (min-width: 761px) {
+  .filter-row > .row-label { min-height: 44px; }
 }
 
 /* Panel visibility: a separate strip, styled as chips so it never reads as a data filter */
@@ -617,11 +633,16 @@ td.c-matricule { font-variant-numeric: tabular-nums; }
     </div>
     <div class="filter-row" role="group" aria-labelledby="row-grades">
       <span class="row-label" id="row-grades">Notes</span>
-      <div id="filter-types"></div>
-      <label class="switch" id="zeros-label"><input type="checkbox" id="toggle-zeros"> Exclure les notes de 0</label>
+      <div class="control"><span class="caption">Types d’inscription</span>
+        <div id="filter-types"></div>
+      </div>
       <label class="control"><span class="caption">Seuil de réussite</span>
         <input class="field" id="filter-pass" type="number" min="0" max="20" step="0.5" value="10">
       </label>
+      <label class="switch" id="zeros-label"><input type="checkbox" id="toggle-zeros"> Exclure les notes de 0</label>
+    </div>
+    <div class="filter-row" role="group" aria-labelledby="row-groups">
+      <span class="row-label" id="row-groups">Groupes</span>
       <label class="control"><span class="caption">Comparer les groupes par</span>
         <select class="field" id="filter-metric"></select>
       </label>
@@ -837,12 +858,13 @@ const METRICS = {
   zeroShare: { label: 'Part des notes de 0', kind: 'rate', denominator: 'gradesWithZeros' },
   count: { label: 'Notes comptées', kind: 'count', denominator: 'grades' },
 };
-const DENOMINATOR_LABELS = { grades: 'notes', candidates: 'candidats', gradesWithZeros: 'notes', cleanCount: 'candidats présents à tous les examens' };
+const DENOMINATOR_LABELS = { grades: 'notes', candidates: 'candidats', gradesWithZeros: 'notes', cleanCount: 'candidats présents à tous les examens', optionCount: 'candidats avec des examens d’option' };
 
 // Measures the timeline can plot; denominator: which count the minimum group size applies to
 const TIMELINE_MEASURES = {
   diplomaRate: { label: 'Taux de diplômés', kind: 'rate', denominator: 'candidates' },
   cleanRate: { label: 'Taux de diplômés (présents à tous les examens)', kind: 'rate', denominator: 'cleanCount' },
+  optionRate: { label: 'Option réussie', kind: 'rate', denominator: 'optionCount' },
   absentShare: { label: 'Absences probables', kind: 'rate', denominator: 'candidates' },
   subjectPass: { label: 'Matières réussies', kind: 'rate', denominator: 'grades' },
   mean: { label: 'Note moyenne', kind: 'grade', denominator: 'grades' },
@@ -887,6 +909,11 @@ function sameSelection(first, second) {
   return first.size === second.size && [...first].every(value => second.has(value));
 }
 
+// The detailed view opens with the overview only; the other panels are shown from the panel bar
+function defaultHiddenPanels() {
+  return new Set(PANELS.map(panel => panel.id).filter(panelId => panelId !== 'overview'));
+}
+
 function defaultState() {
   return {
     sections: defaultSections(),   // null = all
@@ -903,7 +930,7 @@ function defaultState() {
     metric: 'subjectPass',
     timelineMeasure: 'diplomaRate',
     timelineSplit: false,       // timeline: one line per selected section
-    hiddenPanels: new Set(),
+    hiddenPanels: defaultHiddenPanels(),
     tableViews: new Set(),
     sortKey: 'matricule',
     sortDirection: 1,
@@ -1111,6 +1138,10 @@ function mergeExamRows(candidateRows, section) {
   return mergedRows;
 }
 
+function isGeneralCourse(subject) {
+  return GENERAL_COURSE_PATTERNS.some(pattern => pattern.test(subject));
+}
+
 function buildDataset(records) {
   const rows = records.map(record => ({
     section: record.section,
@@ -1142,6 +1173,12 @@ function buildDataset(records) {
     candidate.notPresent = candidate.notPresentCount > 0;
     // Combined rule of scripts/stats.py ("absent_probable")
     candidate.absentProbable = candidate.hasZero || candidate.notPresent;
+    // Option passed: every exam of the trade (not a general course) passed at this session or exempted from a previous one,
+    // whatever the diploma decision; null when the candidate has no option exam
+    const optionRows = candidate.rows.filter(row => !isGeneralCourse(row.subject));
+    candidate.optionPassed = optionRows.length
+      ? optionRows.every(row => row.type.startsWith('Dispensé') || (row.note !== null && row.note >= DEFAULT_PASS_MARK))
+      : null;
   }
   const sortedCounts = counts => [...counts.entries()].map(([value, count]) => ({ value, count }))
     .sort((a, b) => b.count - a.count || a.value.localeCompare(b.value, 'fr'));
@@ -1150,8 +1187,7 @@ function buildDataset(records) {
     .sort((a, b) => (TYPE_ORDER.indexOf(a) + 1 || 99) - (TYPE_ORDER.indexOf(b) + 1 || 99))
     .map(value => ({ value, count: typeCounts.get(value) }));
   const sections = sortedCounts(countBy(candidates, candidate => candidate.section));
-  const generalSubjects = new Set(rows.map(row => row.subject)
-    .filter(subject => GENERAL_COURSE_PATTERNS.some(pattern => pattern.test(subject))));
+  const generalSubjects = new Set(rows.map(row => row.subject).filter(isGeneralCourse));
   return {
     rows,
     candidates,
@@ -1357,7 +1393,12 @@ function attendanceFigures(candidateList) {
   const clean = candidateList.filter(candidate => !candidate.absentProbable);
   const passedClean = clean.filter(candidate => candidate.decision === PASSED).length;
   const absentCount = candidateList.length - clean.length;
+  const withOption = candidateList.filter(candidate => candidate.optionPassed !== null);
+  const optionPassedCount = withOption.filter(candidate => candidate.optionPassed).length;
   return {
+    optionCount: withOption.length,
+    optionPassedCount,
+    optionRate: withOption.length ? optionPassedCount / withOption.length : null,
     cleanCount: clean.length,
     passedClean,
     cleanRate: clean.length ? passedClean / clean.length : null,
@@ -1634,7 +1675,8 @@ function writeHash(addHistoryEntry = false) {
   if (state.metric !== defaults.metric) params.set('metric', state.metric);
   if (state.timelineMeasure !== defaults.timelineMeasure) params.set('trend', state.timelineMeasure);
   if (state.timelineSplit) params.set('split', 'sections');
-  if (state.hiddenPanels.size) params.set('hide', [...state.hiddenPanels].join('~'));
+  // The default hides panels, so "no panel hidden" needs its own value
+  if (!sameSelection(state.hiddenPanels, defaults.hiddenPanels)) params.set('hide', state.hiddenPanels.size ? [...state.hiddenPanels].join('~') : 'none');
   if (state.tableViews.size) params.set('tables', [...state.tableViews].join('~'));
   const hash = params.toString();
   const url = hash ? `#${hash}` : location.pathname + location.search;
@@ -1677,7 +1719,7 @@ function readHash() {
   if (params.get('trend') in TIMELINE_MEASURES) state.timelineMeasure = params.get('trend');
   state.timelineSplit = params.get('split') === 'sections';
   const panelIds = PANELS.map(panel => panel.id);
-  state.hiddenPanels = known('hide', panelIds) || new Set();
+  state.hiddenPanels = known('hide', panelIds) || defaultHiddenPanels();
   state.tableViews = known('tables', panelIds) || new Set();
 }
 
@@ -2199,11 +2241,19 @@ function renderCard(panelId, { subtitle, note, info, chart, table, empty, contro
   card.infoToggle.hidden = !info;
   card.infoToggle.setAttribute('aria-expanded', String(Boolean(info) && openInfoPanels.has(panelId)));
   card.info.hidden = !info || !openInfoPanels.has(panelId);
+  // The body keeps its height while it is rebuilt: a chart measuring its width would otherwise lay out
+  // a shorter page, and the browser would move the scroll position up
+  card.body.style.minHeight = `${card.body.offsetHeight}px`;
+  // A control of the panel that had focus (e.g. the timeline's measure menu) gets it back once rebuilt
+  const controlSelector = 'select, input, button';
+  const focusedIndex = [...card.body.querySelectorAll(controlSelector)].indexOf(document.activeElement);
   card.body.replaceChildren();
   if (controls) controls(card.body);
-  if (empty) { htmlEl('p', { className: 'empty-state', text: empty }, card.body); return; }
-  if (showTable && table) renderDataTable(card.body, table.columns, table.rows);
+  if (empty) htmlEl('p', { className: 'empty-state', text: empty }, card.body);
+  else if (showTable && table) renderDataTable(card.body, table.columns, table.rows);
   else chart(card.body);
+  card.body.style.minHeight = '';
+  if (focusedIndex >= 0) card.body.querySelectorAll(controlSelector)[focusedIndex]?.focus({ preventScroll: true });
 }
 
 function renderDataTable(container, columns, rows) {
@@ -2396,16 +2446,19 @@ function renderTimeline(view) {
 
   const figureColumns = [
     { label: 'Candidats', numeric: true }, { label: 'Taux de diplômés', numeric: true }, { label: 'Taux de diplômés (présents à tous les examens)', numeric: true },
-    { label: 'Absences probables', numeric: true }, { label: 'Matières réussies', numeric: true }, { label: 'Note moyenne', numeric: true },
+    { label: 'Option réussie', numeric: true }, { label: 'Absences probables', numeric: true }, { label: 'Matières réussies', numeric: true },
+    { label: 'Note moyenne', numeric: true },
   ];
   const figureCells = figures => [formatCount(figures.candidates), formatPercent(figures.diplomaRate), formatPercent(figures.cleanRate),
-    formatPercent(figures.absentShare), formatPercent(figures.subjectPass), formatByKind('grade', figures.mean)];
+    formatPercent(figures.optionRate), formatPercent(figures.absentShare), formatPercent(figures.subjectPass), formatByKind('grade', figures.mean)];
 
   renderCard('timeline', {
     subtitle: `${measure.label} à chaque session d’examen, avec les filtres actuels.`,
     info: 'Chaque point applique les filtres ci-dessus aux résultats de cette session. Les sections et matières sont reconnues par leur nom : ' +
       'une section ou une matière absente d’une session n’y donne pas de point. Les résultats du cycle 1 paraissent en décembre–janvier, ceux du cycle 2 en juin. ' +
-      '« Absences probables » : candidats avec au moins une note de 0 ou un « Ne présente pas ».',
+      '« Absences probables » : candidats avec au moins une note de 0 ou un « Ne présente pas ». ' +
+      `« Option réussie » : candidats qui ont réussi tous les examens de leur option (les cours généraux exclus), avec ${formatGrade(DEFAULT_PASS_MARK)}/20 ou plus ou une dispense, ` +
+      'qu’ils aient obtenu le diplôme ou non.',
     note: notes.join(' '),
     empty: hasPoint ? null : otherSessionsLoading ? 'Chargement des autres sessions…' : 'Aucune session n’a assez de données pour ces filtres.',
     controls: body => {
@@ -2490,6 +2543,7 @@ function renderTimeline(view) {
             lines: [
               `${formatCount(figures.candidates)} candidats · ${formatCount(figures.passedCandidates)} diplômés (${formatPercent(figures.diplomaRate)})`,
               `Présents à tous les examens : ${formatCount(figures.passedClean)} diplômés sur ${formatCount(figures.cleanCount)} (${formatPercent(figures.cleanRate)})`,
+              `Option réussie : ${formatCount(figures.optionPassedCount)} sur ${formatCount(figures.optionCount)} (${formatPercent(figures.optionRate)})`,
               `Absences probables : ${formatCount(figures.absentCount)} (${formatPercent(figures.absentShare)})`,
               `Matières réussies ${formatPercent(figures.subjectPass)} · note moyenne ${formatByKind('grade', figures.mean)}`,
             ],
