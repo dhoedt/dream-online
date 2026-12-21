@@ -125,7 +125,6 @@
 
       <!-- Personal result: on the landing page it leads to the student's section, then shows the result there -->
       <section class="card" id="my-result">
-        <h2>Votre résultat</h2>
         <form class="matricule-form" id="matricule-form" novalidate>
           <p class="secondary" style="margin-bottom: 12px;" id="matricule-intro"></p>
           <label for="matricule">Votre matricule</label>
@@ -169,10 +168,16 @@
       <div class="landing" id="step-section" hidden>
 
         <section class="card">
-          <h2>Votre section en chiffres</h2>
-          <div class="hero">
-            <span class="hero-value" id="hero-present"></span>
-            <span class="secondary">des candidats<span class="footnote-mark">*</span> ont obtenu le diplôme<span class="count" id="hero-present-count"></span></span>
+          <h2 id="figures-title">En chiffres</h2>
+          <div class="figures-row">
+            <div class="hero">
+              <span class="hero-value" id="hero-present"></span>
+              <span class="secondary">des candidats<span class="footnote-mark">*</span> ont obtenu le diplôme<span class="count" id="hero-present-count"></span></span>
+            </div>
+            <div class="side-figures">
+              <p><span class="side-value" id="figure-candidates"></span><span class="secondary">inscrits</span></p>
+              <p><span class="side-value" id="figure-absent"></span><span class="secondary">avec une absence ou un 0</span></p>
+            </div>
           </div>
           <!-- Footnote of "candidats": the rate counts only the candidates present at every exam;
                the diploma rate among all registered candidates, absentees included -->

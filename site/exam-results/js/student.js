@@ -240,7 +240,7 @@ function renderLanding() {
   if (!section) return;
   const figures = dataset.sectionFigures[section.name];
   renderLandingResult(figures);
-  renderLandingFigures(figures);
+  renderLandingFigures(section, figures);
   renderLandingSubjects(figures);
   renderLandingTrend(section);
 }
@@ -270,10 +270,13 @@ function renderLandingResult(figures) {
 
 // Diploma rate among the students present at every exam; the footnote says so
 // and gives the rate among all registered candidates, absentees included
-function renderLandingFigures(figures) {
+function renderLandingFigures(section, figures) {
   const share = (count, total) => formatPercent(total ? count / total : null);
+  document.getElementById('figures-title').textContent = `${section.name} en chiffres`;
   document.getElementById('hero-present').textContent = share(figures.satEveryExamPassed, figures.satEveryExam);
   document.getElementById('hero-present-count').textContent = `${formatCount(figures.satEveryExamPassed)} sur ${formatCount(figures.satEveryExam)}`;
+  document.getElementById('figure-candidates').textContent = formatCount(figures.candidates);
+  document.getElementById('figure-absent').textContent = formatCount(figures.absentOrZero);
   document.getElementById('absent-line').textContent =
     'Seuls les candidats présents à tous les examens sont comptés. ' +
     `Ce taux tombe à ${share(figures.passed, figures.candidates)} si on compte aussi ceux qui ont une absence ` +
