@@ -1,0 +1,28 @@
+section,candidats,reussite,ajournement,absent_ou_zero,taux_reussite_%,presents_tout,taux_reussite_presents_%,petit_groupe
+Assistant en maintenance PC-réseaux,363,97,266,146,26.7,217,44.7,False
+Cuisinier de collectivité,111,25,86,80,22.5,31,80.6,False
+Peintre décorateur,83,4,79,55,4.8,28,14.3,False
+Auxiliaire administratif d'accueil,29,8,21,18,27.6,11,72.7,False
+Boulanger - Pâtissier,18,1,17,17,5.6,1,100.0,False
+Restaurateur,15,1,14,12,6.7,3,33.3,False
+Electricien installateur en résidentiel,11,0,11,11,0.0,0,,False
+Coiffeur,9,7,2,1,77.8,8,87.5,False
+vendeur,9,1,8,5,11.1,4,25.0,False
+Mécanicien d'entretien,8,0,8,8,0.0,0,,False
+Menuisier d'intérieur et d'extérieur,5,0,5,5,0.0,0,,False
+Ouvrier qualifié en construction - gros œuvre,3,1,2,2,33.3,1,100.0,True
+Electricien installateur industriel,3,0,3,2,0.0,1,0.0,True
+Mécanicien d'entretien automobile,3,1,2,1,33.3,2,50.0,True
+Agent qualifié dans les métiers du cheval,2,1,1,1,50.0,1,100.0,True
+Boucher - Charcutier,2,1,1,0,50.0,2,50.0,True
+Aide-soignant/e,2,0,2,1,0.0,1,0.0,True
+Couvreur-Etancheur,2,1,1,1,50.0,1,100.0,True
+Métallier soudeur,2,0,2,2,0.0,0,,True
+Ebéniste,2,0,2,1,0.0,1,0.0,True
+Aide familiale,1,0,1,0,0.0,1,0.0,True
+Agent qualifié en confection,1,1,0,0,100.0,1,100.0,True
+Monteur en chauffage et sanitaire,1,1,0,0,100.0,1,100.0,True
+Plafonneur cimentier,1,0,1,1,0.0,0,,True
+Soins de beauté,1,1,0,0,100.0,1,100.0,True
+Tapissier - Garnisseur,1,0,1,1,0.0,0,,True
+TOTAL,688,152,536,371,22.1,317,47.9,False

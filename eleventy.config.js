@@ -4,7 +4,7 @@ import { createIconShortcode } from "./config/icon.js";
 const INPUT_DIR = "site";
 
 // Files with these extensions are copied as they are, keeping their path under site/.
-const PASSTHROUGH_EXTENSIONS = "{css,js,png,jpg,svg,webp,ico,csv}";
+const PASSTHROUGH_EXTENSIONS = "{css,js,png,jpg,svg,webp,ico,csv,json}";
 
 function byOrder(pages) {
   return pages.sort((first, second) => first.data.order - second.data.order);

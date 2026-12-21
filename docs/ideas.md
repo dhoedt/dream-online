@@ -8,7 +8,7 @@ Ideas that have not been evaluated yet. Template and lifecycle in `CONTRIBUTING.
 
 Describe the server's setup in an Ansible playbook, so the server can be rebuilt reproducibly.
 
-Today the server is set up by hand: packages, deploy user, the repository clone, the forced command in `authorized_keys` (D2), the nginx site configuration and TLS. None of it is in this repository. A playbook would make it reviewable and repeatable.
+Today the server is set up by hand: packages, deploy user, the repository clone, the forced command in `authorized_keys`, the nginx site configuration and TLS. None of it is in this repository. A playbook would make it reviewable and repeatable.
 
 **Options, in order of value:**
 
@@ -23,4 +23,4 @@ Ship the site as a Docker image (an nginx image with `dist/` inside) instead of 
 
 **Value:** the same image runs locally and on the server, and the nginx configuration lives in the repository. It would fit if the server starts hosting other Docker apps, behind a shared reverse proxy.
 
-**Constraints:** it adds an image registry (or a build on the server), a container runtime on the server, and a new deploy flow replacing D2. For one static site the current pipeline is simpler.
+**Constraints:** it adds an image registry (or a build on the server), a container runtime on the server, and a new deploy flow replacing the SSH forced command. For one static site the current pipeline is simpler.

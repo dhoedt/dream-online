@@ -14,13 +14,20 @@ site/                    the published site
 ├── flashcards.njk       the flashcards page: settings, then study
 ├── lessons/             one page per lesson (.njk)
 ├── exercises/           one page per exercise (.njk)
-├── exam-results/        unlisted CESS P results explorer: index.njk, data/<session>/resultats_extraits.csv
+├── exam-results/        unlisted CESS P results explorer: index.njk, explorer.css, js/, data/<session>.json
 ├── css/style.css        the shared stylesheet, used by every page except exam-results/
 ├── js/common.js         helpers shared by the exercises (panels, feedback, wrong fields)
 ├── js/<topic>.js        logic shared by the lesson and the exercise of one topic (subnet.js)
 ├── _includes/           layouts/, partials/ and icons/ (not published)
 ├── _data/               resources.json, build time and commit, flashcards, derived page data (not published)
 └── _flashcards/         the flashcard CSV files and flashcards.json (not published)
+data/exam-results/       raw exam results data (not published)
+├── notifications/       the official notifications: PDF and its text
+├── extracted/<session>/ the extraction output: resultats_extraits.csv
+├── scripts/             parse.py (extraction), results.py (cleaning), prepare.py (the page's data), stats.py (statistics)
+├── stats/<session>/     the statistics: candidats.csv, CSV tables and rapport_statistiques.md
+├── rules.json           how the results are cleaned and grouped: aliases, merged exams, heading corrections
+└── .venv/               virtual environment for the scripts, out of git
 eleventy.config.js       11ty config: input, output, filters, shortcodes, collections, copied files
 config/                  the code behind the config: asset_url, icon, page kinds, root prefix, CSV and flashcards
 package.json             Node version, 11ty dependency, npm scripts
@@ -28,9 +35,9 @@ deploy.sh                runs on the server: updates the clone, builds a release
 .github/workflows/       the deploy workflow
 docs/
 ├── architecture.md      pages, shared code, build and deploy
-├── decisions/           one file per decision
+├── decisions.md         what is chosen and why, one section per decision
 ├── roadmap.md           planned work, in order
-├── eleventy-migration.md the plan for the Eleventy migration
+├── exam-results/        the exam results project: architecture, updating, metrics, todos
 └── ideas.md             ideas not evaluated yet
 dist/                    build output, out of git
 _site/                   output of npm start, out of git
@@ -49,15 +56,15 @@ A new file in `docs/` needs a line in the Map section of `README.md`.
 
 | Level | Where | Meaning |
 |---|---|---|
-| Authoritative | `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `docs/architecture.md`, `docs/decisions/` | What is true now. Code follows these files. |
-| Supporting | `docs/roadmap.md`, `docs/eleventy-migration.md`, `docs/ideas.md` | Plans and ideas. Never a source of truth. |
+| Authoritative | `README.md`, `CONTRIBUTING.md`, `AGENTS.md`, `docs/architecture.md`, `docs/decisions.md`, and in `docs/exam-results/`: `architecture.md`, `updating.md` | What is true now. Code follows these files. |
+| Supporting | `docs/roadmap.md`, `docs/ideas.md`, and the plans of `docs/exam-results/` (`metrics.md`, `todos.md`) | Plans and ideas. Never a source of truth. |
 
 When code and docs disagree, fix one of them; do not leave both.
 
 ## Core rules
 
 1. **One owner per fact.** Each fact is stated in one file. Other files refer to it instead of repeating it.
-2. **Code never cites the docs.** No doc file names or IDs (`D2`) in code or comments. A comment explains the code on its own terms.
+2. **Code never cites the docs.** No doc file names in code or comments. A comment explains the code on its own terms.
 3. **Docs hold the present, not the history.** Rewrite the text to the current state; the history lives in git.
 4. **Reuse before adding.** Before writing a new helper or style, check `js/common.js`, the topic script and `css/style.css` for one that already does it.
 
@@ -92,12 +99,7 @@ Card text is plain text, plus `<br>`, `<b>…</b>` and `` `code` ``. The build r
 
 ### Updating the exam results
 
-The data comes from the separate `dyl-exam-results` project, which writes one `data/out/<session>/resultats_extraits.csv` per session.
-
-1. Copy each session's `resultats_extraits.csv` to `exam-results/data/<session>/`. Keep the file name and the session folder name (`2026-2027-1`).
-2. A new session also needs an entry at the top of the `SESSIONS` list in `exam-results/index.njk`, newest first.
-
-The page is a copy of that project's `explorer.html`. A change made there must be copied again, keeping the edits listed in `docs/architecture.md` (Exam results).
+The steps are in `docs/exam-results/` (Updating the data).
 
 ### Page conventions
 
@@ -116,9 +118,11 @@ The page is a copy of that project's `explorer.html`. A change made there must b
 
 ## Decisions
 
-- One file per decision in `docs/decisions/`, following the template below. IDs (`D1`, `D2`…) are stable: never renumber, never reuse.
-- `docs/decisions/README.md` lists every decision: ID, title, date, one-line summary.
-- A small change is rewritten in place. A reversed decision is deleted and replaced by a new one with a new number; its **Why** may name the old ID.
+- All decisions are in one file, `docs/decisions.md`: one section per decision, following the template below.
+- The decisions are safeguards. Check them before implementing a change, and when an idea would clash with one of them. Other docs do not cite them.
+- A decision records the current state, not its history: no dates, and no account of what it replaced.
+- The exam results project has no decisions: its choices and their reasons are in `docs/exam-results/architecture.md`.
+- A small change is rewritten in place. A reversed decision is deleted and replaced by a new one.
 
 ## Ideas and planned work
 
@@ -130,10 +134,10 @@ The page is a copy of that project's `explorer.html`. A change made there must b
 
 - **Language:** English for docs, code, identifiers and comments. French only in user-visible content.
 - **Sentences:** short, plain, active. One idea per sentence.
-- **Dates:** absolute (`2026-11-14`), never "yesterday" or "last week".
+- **Dates:** only when the date is part of the subject matter (the day an official notification was published, the month exam results come out). No date for when a doc was written, reviewed or checked, or when a figure was computed: the docs describe the current state. A date that stays is absolute (`2026-12-18`), never "yesterday" or "last week".
 - **Headings:** sentence case. One `#` title per file, followed by a one-line purpose.
 - **File names:** lowercase, kebab-case (`os-install.html`). A folder's index is `README.md`.
-- **References:** plain text (`D2`, `docs/architecture.md`, Deploy section). Links only in index files and to external sources.
+- **References:** plain text (`docs/architecture.md`, Deploy section). Links only in index files and to external sources.
 - **Unverified claims:** mark them as such ("unconfirmed").
 
 ## Templates
@@ -141,9 +145,7 @@ The page is a copy of that project's `explorer.html`. A change made there must b
 ### Decision
 
 ```markdown
-# D<n> — <Title>
-
-Taken on YYYY-MM-DD.
+## <Title>
 
 <The choice.>
 

@@ -1,0 +1,46 @@
+matiere,n_inscrits,n_manques,n_presentes,reussis_>=10,taux_reussite_%,moyenne,mediane,ecart_type,min,max,Q1,Q3,taux_reussite_avec0_%,moyenne_avec0,petit_groupe
+Formation scientifique,505,200,305,107,35.1,8.52,9.0,2.75,1.0,17.0,6.0,10.0,21.2,5.14,False
+Français,490,255,235,172,73.2,11.37,12.0,3.1,2.0,18.0,9.0,13.0,35.1,5.45,False
+Formation sociale et économique,439,147,292,229,78.4,12.09,12.0,3.53,1.0,19.0,10.0,15.0,52.2,8.04,False
+Mathématique,374,92,282,123,43.6,9.07,9.0,3.83,1.0,17.0,6.0,12.0,32.9,6.84,False
+Structure des ordinateurs + Télécommunication et réseaux,274,94,180,41,22.8,7.75,8.0,2.13,4.0,13.0,6.0,9.0,15.0,5.09,False
+Laboratoire + T.P. et méthodes,263,112,151,42,27.8,7.64,7.0,3.14,2.0,15.0,5.0,10.0,16.0,4.38,False
+Cours techniques + T.P. et méthodes (Peintre décorateur),67,40,27,9,33.3,9.22,7.0,4.86,3.0,18.0,5.5,12.0,13.4,3.72,False
+T.P.M. service + Cuisine de collectivité,60,44,16,13,81.2,11.25,12.0,3.7,2.0,16.0,11.0,13.25,21.7,3.0,False
+Connaissance des matières + matériel + économat + hygiène,48,22,26,10,38.5,9.19,8.0,2.93,5.0,16.0,7.0,10.75,20.8,4.98,False
+Langue moderne I - Anglais,19,14,5,2,40.0,9.4,8.0,3.65,6.0,15.0,7.0,11.0,10.5,2.47,False
+Langue moderne I - Anglais (4h),16,7,9,4,44.4,9.44,9.0,3.81,5.0,17.0,7.0,11.0,25.0,5.31,False
+Bureautique + Techniques commerciales + Techniques d'accueil,14,6,8,6,75.0,11.38,10.5,3.74,7.0,17.0,9.5,12.5,42.9,6.5,False
+T.P. boulangerie-pâtisserie,13,12,1,0,0.0,7.0,7.0,,7.0,7.0,7.0,7.0,0.0,0.54,True
+Technologie (Boulanger - Pâtissier),13,10,3,1,33.3,7.33,4.0,7.57,2.0,16.0,3.0,10.0,7.7,1.69,True
+Technologie du métier : salle + cuisine,8,6,2,1,50.0,11.0,11.0,5.66,7.0,15.0,9.0,13.0,12.5,2.75,True
+T.P. Cuisine + T.P. Salle,8,7,1,0,0.0,5.0,5.0,,5.0,5.0,5.0,5.0,0.0,0.62,True
+Dessin technique et technologique,5,4,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,20.0,3.2,True
+Langue moderne I - Néerlandais (4h),5,5,0,0,,,,,,,,,0.0,0.0,True
+Mécanique,5,4,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,20.0,3.2,True
+T.P. électricité,5,4,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,20.0,3.6,True
+"T.P. mécanique: MO, usinage, ajustage, CNC, FAO, maintenance, montage, démontage",5,4,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,20.0,3.6,True
+Langue moderne I - Néerlandais,4,2,2,1,50.0,9.0,9.0,2.83,7.0,11.0,8.0,10.0,25.0,4.5,True
+Cours techniques + T.P. et méthodes (Carreleur-chapiste),4,2,2,0,0.0,8.0,8.0,0.0,8.0,8.0,8.0,8.0,0.0,4.0,True
+Cours techniques + T.P. et méthodes (Maçon),3,2,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,33.3,5.33,True
+T.P. construction métalliques-soudages,3,2,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,33.3,6.0,True
+Dessin technique + Technique des constructions soudées + Technologie,3,2,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,33.3,4.33,True
+Electricité + T.P. électricité,3,2,1,1,100.0,14.0,14.0,,14.0,14.0,14.0,14.0,33.3,4.67,True
+Technologie sanitaire,2,2,0,0,,,,,,,,,0.0,0.0,True
+Electricité appliquée,2,2,0,0,,,,,,,,,0.0,0.0,True
+Technologie (Coiffeur),2,2,0,0,,,,,,,,,0.0,0.0,True
+Techniques de chauffage,2,2,0,0,,,,,,,,,0.0,0.0,True
+T. P. Coiffure,2,2,0,0,,,,,,,,,0.0,0.0,True
+T.P. boucherie-charcuterie,2,2,0,0,,,,,,,,,0.0,0.0,True
+T.P. Chauffage,2,2,0,0,,,,,,,,,0.0,0.0,True
+T.P. sanitaire,2,2,0,0,,,,,,,,,0.0,0.0,True
+Connaissance des styles,1,1,0,0,,,,,,,,,0.0,0.0,True
+Dessin technique,1,1,0,0,,,,,,,,,0.0,0.0,True
+Documents commerciaux + étalage + gestion informatique + secrétariat + vente + T.P.,1,1,0,0,,,,,,,,,0.0,0.0,True
+LM2 Anglais,1,0,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,100.0,13.0,True
+Organisation et législation du transport routier,1,0,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,100.0,13.0,True
+T.P. et méthodes (Ebéniste),1,1,0,0,,,,,,,,,0.0,0.0,True
+T.P. et méthodes (Conducteur poids lourds),1,0,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,100.0,13.0,True
+Technologie (Boucher - Charcutier),1,1,0,0,,,,,,,,,0.0,0.0,True
+Technologie du métier,1,0,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,100.0,13.0,True
+Technologie et connaissance des matériaux,1,1,0,0,,,,,,,,,0.0,0.0,True

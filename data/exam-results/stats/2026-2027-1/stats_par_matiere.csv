@@ -1,0 +1,56 @@
+matiere,n_inscrits,n_manques,n_presentes,reussis_>=10,taux_reussite_%,moyenne,mediane,ecart_type,min,max,Q1,Q3,taux_reussite_avec0_%,moyenne_avec0,petit_groupe
+Formation scientifique,588,202,386,167,43.3,9.09,9.0,2.89,1.0,17.0,7.0,11.0,28.4,5.96,False
+Français,549,231,318,143,45.0,8.01,7.0,5.02,1.0,19.0,4.0,13.0,26.0,4.64,False
+Formation sociale et économique,492,220,272,149,54.8,10.05,10.0,3.03,1.0,17.0,8.0,12.0,30.3,5.56,False
+Mathématique,359,93,266,81,30.5,7.47,7.0,4.29,1.0,19.0,4.0,10.0,22.6,5.53,False
+Laboratoire + T.P. et méthodes,273,133,140,66,47.1,9.19,9.0,2.61,4.0,16.0,7.0,11.0,24.2,4.71,False
+Structure des ordinateurs + Télécommunication et réseaux,268,99,169,42,24.9,7.18,7.0,3.02,2.0,14.0,5.0,9.0,15.7,4.53,False
+Cours techniques + T.P. et méthodes (Peintre décorateur),123,62,61,17,27.9,8.1,6.0,5.07,3.0,19.0,5.0,10.0,13.8,4.02,False
+T.P.M. service + Cuisine de collectivité,80,52,28,18,64.3,10.86,11.0,3.99,4.0,18.0,7.0,14.0,22.5,3.8,False
+Connaissance des matières + matériel + économat + hygiène,73,30,43,24,55.8,9.42,10.0,2.71,3.0,15.0,8.0,11.0,32.9,5.55,False
+Langue moderne I - Anglais,24,13,11,8,72.7,12.55,12.0,3.67,7.0,19.0,10.0,15.0,33.3,5.75,False
+Bureautique + Techniques commerciales + Techniques d'accueil,24,8,16,15,93.8,10.88,11.0,1.54,7.0,14.0,10.0,11.25,62.5,7.4,False
+T.P. Cuisine + T.P. Salle,15,13,2,2,100.0,14.0,14.0,1.41,13.0,15.0,13.5,14.5,13.3,1.87,True
+Technologie du métier : salle + cuisine,14,9,5,1,20.0,6.8,6.0,2.49,5.0,11.0,5.0,7.0,7.1,2.43,False
+Langue moderne I - Anglais (4h),13,3,10,8,80.0,12.1,13.0,4.72,2.0,18.0,11.0,15.0,61.5,9.31,False
+T.P. boulangerie-pâtisserie,7,7,0,0,,,,,,,,,0.0,0.0,True
+Langue moderne I - Néerlandais (4h),7,4,3,2,66.7,12.67,12.0,7.02,6.0,20.0,9.0,16.0,28.6,5.43,True
+Technologie,7,5,2,0,0.0,2.5,2.5,0.71,2.0,3.0,2.25,2.75,0.0,0.71,True
+Langue moderne I - Néerlandais,5,3,2,2,100.0,13.5,13.5,2.12,12.0,15.0,12.75,14.25,40.0,5.4,True
+Documents commerciaux + étalage + gestion informatique + secrétariat + vente + T.P.,4,2,2,2,100.0,16.5,16.5,0.71,16.0,17.0,16.25,16.75,50.0,8.25,True
+Electricité + T.P. électricité,3,3,0,0,,,,,,,,,0.0,0.0,True
+Cours techniques + T.P. et méthodes (Maçon),2,1,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,50.0,8.0,True
+Cours techniques,2,1,1,0,0.0,1.0,1.0,,1.0,1.0,1.0,1.0,0.0,0.5,True
+Dessin technique et technologique,2,2,0,0,,,,,,,,,0.0,0.0,True
+T.P. électricité,2,2,0,0,,,,,,,,,0.0,0.0,True
+Cours techniques + T.P. et méthodes (Carreleur-chapiste),2,0,2,2,100.0,15.0,15.0,1.41,14.0,16.0,14.5,15.5,100.0,15.0,True
+"T.P. mécanique: MO, usinage, ajustage, CNC, FAO, maintenance, montage, démontage",2,2,0,0,,,,,,,,,0.0,0.0,True
+Mécanique (Mécanicien d'entretien),2,2,0,0,,,,,,,,,0.0,0.0,True
+T.P. et méthodes (Menuisier d'intérieur et d'extérieur),2,2,0,0,,,,,,,,,0.0,0.0,True
+Langue moderne I - Allemand,1,1,0,0,,,,,,,,,0.0,0.0,True
+Dessin technique,1,1,0,0,,,,,,,,,0.0,0.0,True
+Connaissance des styles,1,1,0,0,,,,,,,,,0.0,0.0,True
+Anatomie de l'animal et interaction avec son environnement,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+Hygiène-Sécurité du travail-législation,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+"Electricité, électronique et schémas appliqués",1,0,1,1,100.0,14.0,14.0,,14.0,14.0,14.0,14.0,100.0,14.0,True
+Diététique et soins animaliers,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+Dessin technique - lecture de plans,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+Dessin technique + Technique des constructions soudées + Technologie,1,1,0,0,,,,,,,,,0.0,0.0,True
+Organisation des chantiers et devis-mètre,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+Mécanique (Mécanicien en cycles),1,0,1,1,100.0,14.0,14.0,,14.0,14.0,14.0,14.0,100.0,14.0,True
+T.P. et méthodes (Mécanicien en cycles),1,0,1,1,100.0,14.0,14.0,,14.0,14.0,14.0,14.0,100.0,14.0,True
+T.P. et méthodes (Ebéniste),1,1,0,0,,,,,,,,,0.0,0.0,True
+T.P. construction métalliques-soudages,1,1,0,0,,,,,,,,,0.0,0.0,True
+T.P. et méthodes (Carrossier),1,0,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,100.0,16.0,True
+"Technologie de l'automobile, électricité",1,0,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,100.0,16.0,True
+Technologie de la carrosserie,1,0,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,100.0,16.0,True
+Technologie des engins,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+T.P. soin de l'animal et de son environnement,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+Technologie des moteurs diesel,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+Technologie des systèmes hydrauliques et pneumatiques,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+Technologie des systèmes électriques,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+Technologie et connaissance des matériaux (Conducteur d’engins de chantier),1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+Technologie et connaissance des matériaux (Ebéniste),1,1,0,0,,,,,,,,,0.0,0.0,True
+Technologie et législation,1,0,1,1,100.0,14.0,14.0,,14.0,14.0,14.0,14.0,100.0,14.0,True
+Topographie,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True
+Utilisation et entretien des engins,1,0,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,100.0,18.0,True

@@ -1,0 +1,71 @@
+matiere,n_inscrits,n_manques,n_presentes,reussis_>=10,taux_reussite_%,moyenne,mediane,ecart_type,min,max,Q1,Q3,taux_reussite_avec0_%,moyenne_avec0,petit_groupe
+Formation scientifique,601,192,409,219,53.5,9.85,10.0,3.35,1.0,18.0,7.0,12.0,36.4,6.7,False
+Formation sociale et économique,567,185,382,266,69.6,11.15,11.5,3.25,2.0,18.0,9.0,13.0,46.9,7.51,False
+Français,557,163,394,272,69.0,11.02,11.0,3.4,2.0,18.0,9.0,13.0,48.8,7.8,False
+Mathématique,337,59,278,66,23.7,6.53,6.0,3.66,1.0,19.0,4.0,9.0,19.6,5.38,False
+Laboratoire + T.P. et méthodes,313,105,208,145,69.7,10.45,11.0,2.78,3.0,17.0,8.75,12.0,46.3,6.98,False
+Structure des ordinateurs + Télécommunication et réseaux,304,67,237,162,68.4,10.56,10.0,2.44,1.0,18.0,9.0,12.0,53.3,8.27,False
+T.P.M. service + Cuisine de collectivité,91,67,24,16,66.7,10.71,11.0,2.35,5.0,14.0,9.0,12.25,17.6,2.82,False
+Connaissance des matières + matériel + économat + hygiène,81,23,58,14,24.1,7.55,7.5,2.3,2.0,12.0,6.0,9.0,17.3,5.41,False
+Cahiers de charges + styles + dessin + hygiène + T.P.M. + technologie,75,46,29,4,13.8,4.94,3.67,3.98,1.0,16.0,2.0,7.0,5.3,1.95,False
+Bureautique + Techniques commerciales + Techniques d'accueil,24,14,10,10,100.0,12.8,12.0,2.01,11.0,17.0,11.33,13.83,41.7,6.58,False
+Langue moderne I - Anglais,16,10,6,2,33.3,9.17,8.0,5.42,2.0,16.0,6.25,13.5,12.5,3.44,False
+T.P. boulangerie-pâtisserie,13,13,0,0,,,,,,,,,0.0,0.0,True
+Technologie (Boulanger - Pâtissier),13,9,4,0,0.0,2.25,1.5,1.89,1.0,5.0,1.0,2.75,0.0,0.69,True
+Langue moderne I - Anglais (4h),11,6,5,4,80.0,11.8,12.0,2.86,8.0,16.0,11.0,12.0,36.4,5.36,False
+Electricité + laboratoire + schémas + T.P. + technologie,11,7,4,3,75.0,14.0,15.5,4.08,8.0,17.0,13.25,16.25,27.3,5.09,True
+T.P. électricité,8,8,0,0,,,,,,,,,0.0,0.0,True
+Langue moderne I - Néerlandais (4h),8,1,7,4,57.1,10.57,11.0,2.76,6.0,14.0,9.0,12.5,50.0,9.25,False
+Mécanique,8,8,0,0,,,,,,,,,0.0,0.0,True
+Dessin technique et technologique,8,8,0,0,,,,,,,,,0.0,0.0,True
+"T.P. mécanique: MO, usinage, ajustage, CNC, FAO, maintenance, montage, démontage",8,8,0,0,,,,,,,,,0.0,0.0,True
+Déontologie + Technologie de la cuisine-salle-sommellerie,7,4,3,0,0.0,5.33,6.0,3.06,2.0,8.0,4.0,7.0,0.0,2.29,True
+T.P.M. cuisine-salle,7,7,0,0,,,,,,,,,0.0,0.0,True
+Lecture de plans et études de travaux,4,3,1,0,0.0,7.0,7.0,,7.0,7.0,7.0,7.0,0.0,1.75,True
+Langue moderne I - Néerlandais,4,2,2,1,50.0,8.0,8.0,4.24,5.0,11.0,6.5,9.5,25.0,4.0,True
+Documents commerciaux + étalage + gestion informatique + secrétariat + vente + T.P.,4,3,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,25.0,4.5,True
+T.P. et méthodes (Menuisier d'intérieur et d'extérieur),4,4,0,0,,,,,,,,,0.0,0.0,True
+Technologie (Menuisier d'intérieur et d'extérieur),4,3,1,0,0.0,7.0,7.0,,7.0,7.0,7.0,7.0,0.0,1.75,True
+T.P. et méthodes (Ouvrier qualifié en construction - gros œuvre),3,1,2,2,100.0,16.0,16.0,1.41,15.0,17.0,15.5,16.5,66.7,10.67,True
+Dessin technique - lecture de plans (Ouvrier qualifié en construction - gros œuvre),3,1,2,2,100.0,16.0,16.0,1.41,15.0,17.0,15.5,16.5,66.7,10.67,True
+Technologie (Ouvrier qualifié en construction - gros œuvre),3,1,2,2,100.0,16.0,16.0,1.41,15.0,17.0,15.5,16.5,66.7,10.67,True
+Technologie - Connaissance et utilisation des materiaux - Dessin technique,2,0,2,1,50.0,6.5,6.5,6.36,2.0,11.0,4.25,8.75,50.0,6.5,True
+Technologie appliquée,2,1,1,1,100.0,12.0,12.0,,12.0,12.0,12.0,12.0,50.0,6.0,True
+T.P. et méthodes (Couvreur-Etancheur),2,1,1,1,100.0,17.0,17.0,,17.0,17.0,17.0,17.0,50.0,8.5,True
+Schémas électriques,2,1,1,1,100.0,12.0,12.0,,12.0,12.0,12.0,12.0,50.0,6.0,True
+Dessin technique + Technique des constructions soudées + Technologie,2,2,0,0,,,,,,,,,0.0,0.0,True
+Mécanique appliquée à l'automobile,2,0,2,1,50.0,11.5,11.5,4.95,8.0,15.0,9.75,13.25,50.0,11.5,True
+Laboratoire d’électricité,2,1,1,1,100.0,12.0,12.0,,12.0,12.0,12.0,12.0,50.0,6.0,True
+Electricité,2,1,1,1,100.0,12.0,12.0,,12.0,12.0,12.0,12.0,50.0,6.0,True
+T.P. électricité: montage-dépannage-maintenance,2,1,1,1,100.0,12.0,12.0,,12.0,12.0,12.0,12.0,50.0,6.0,True
+T.P. construction métalliques-soudages,2,2,0,0,,,,,,,,,0.0,0.0,True
+Technologie et législation de l'automobile,2,0,2,1,50.0,11.5,11.5,4.95,8.0,15.0,9.75,13.25,50.0,11.5,True
+TP Automobile,2,0,2,1,50.0,11.5,11.5,4.95,8.0,15.0,9.75,13.25,50.0,11.5,True
+Connaissance des styles,1,0,1,0,0.0,8.0,8.0,,8.0,8.0,8.0,8.0,0.0,8.0,True
+Connaissance de gestion,1,1,0,0,,,,,,,,,0.0,0.0,True
+"Cahiers de charges, métré, devis",1,1,0,0,,,,,,,,,0.0,0.0,True
+Nutrition-diététique,1,0,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,100.0,11.0,True
+Dessin technique - lecture de plans (Tapissier - Garnisseur),1,1,0,0,,,,,,,,,0.0,0.0,True
+"Connaissance des styles, décoration",1,1,0,0,,,,,,,,,0.0,0.0,True
+Dessin technique,1,0,1,0,0.0,8.0,8.0,,8.0,8.0,8.0,8.0,0.0,8.0,True
+Hygiène professionnelle - sécurité,1,1,0,0,,,,,,,,,0.0,0.0,True
+Hygiène et qualité de l'environnement,1,0,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,100.0,11.0,True
+Economie sociale et familiale,1,0,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,100.0,11.0,True
+Ethique et déontologie,1,0,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,100.0,11.0,True
+"Evolution du métier, technologie et communication professionnelle",1,0,1,1,100.0,19.0,19.0,,19.0,19.0,19.0,19.0,100.0,19.0,True
+Psychologie et communication,1,0,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,100.0,11.0,True
+Plafonnage (6 périodes),1,1,0,0,,,,,,,,,0.0,0.0,True
+T.P. et méthodes (Ebéniste),1,0,1,0,0.0,8.0,8.0,,8.0,8.0,8.0,8.0,0.0,8.0,True
+T.P. Art culinaire et diététique,1,0,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,100.0,11.0,True
+T.P. Elevage,1,1,0,0,,,,,,,,,0.0,0.0,True
+T.P. Equitation,1,1,0,0,,,,,,,,,0.0,0.0,True
+T.P. Hygiène - qualité de l'environnement,1,0,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,100.0,11.0,True
+T.P. Soins et ergonomie,1,0,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,100.0,11.0,True
+Soins,1,0,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,100.0,11.0,True
+T.P. boucherie-charcuterie,1,0,1,1,100.0,12.0,12.0,,12.0,12.0,12.0,12.0,100.0,12.0,True
+T. P. Coiffure,1,0,1,1,100.0,19.0,19.0,,19.0,19.0,19.0,19.0,100.0,19.0,True
+T.P.M.,1,1,0,0,,,,,,,,,0.0,0.0,True
+Technologie (Boucher - Charcutier),1,0,1,1,100.0,14.0,14.0,,14.0,14.0,14.0,14.0,100.0,14.0,True
+Technologie et connaissance des matériaux (Ebéniste),1,0,1,0,0.0,8.0,8.0,,8.0,8.0,8.0,8.0,0.0,8.0,True
+Technologie et connaissance des matériaux (Tapissier - Garnisseur),1,1,0,0,,,,,,,,,0.0,0.0,True
+Travaux pratiques,1,1,0,0,,,,,,,,,0.0,0.0,True

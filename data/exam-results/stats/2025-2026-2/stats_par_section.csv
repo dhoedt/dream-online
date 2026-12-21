@@ -1,0 +1,32 @@
+section,candidats,reussite,ajournement,absent_ou_zero,taux_reussite_%,presents_tout,taux_reussite_presents_%,petit_groupe
+Assistant en maintenance PC-réseaux,595,202,393,269,33.9,326,62.0,False
+Peintre décorateur,162,14,148,108,8.6,54,25.9,False
+Cuisinier de collectivité,99,14,85,76,14.1,23,60.9,False
+Auxiliaire administratif d'accueil,43,14,29,20,32.6,23,60.9,False
+Restaurateur,23,1,22,22,4.3,1,100.0,False
+vendeur,19,6,13,8,31.6,11,54.5,False
+Boulanger - Pâtissier,17,1,16,15,5.9,2,50.0,False
+Installateur électricien,13,1,12,12,7.7,1,100.0,False
+Coiffeur,10,5,5,5,50.0,5,100.0,False
+Carreleur-chapiste,7,1,6,4,14.3,3,33.3,False
+Mécanicien d'entretien,6,0,6,6,0.0,0,,False
+Aide familiale,5,2,3,3,40.0,2,100.0,False
+Soins de beauté,5,5,0,0,100.0,5,100.0,False
+Mécanicien d'entretien automobile,4,1,3,1,25.0,3,33.3,True
+Métallier soudeur,4,0,4,4,0.0,0,,True
+Maçon,4,2,2,1,50.0,3,66.7,True
+Boucher - Charcutier,3,0,3,2,0.0,1,0.0,True
+Plafonneur cimentier,3,0,3,3,0.0,0,,True
+Assistant en décoration,3,1,2,2,33.3,1,100.0,True
+Aide-soignant/e,2,2,0,0,100.0,2,100.0,True
+Menuisier d'intérieur et d'extérieur,2,1,1,1,50.0,1,100.0,True
+Monteur en chauffage et sanitaire,2,0,2,2,0.0,0,,True
+Ebéniste,1,0,1,1,0.0,0,,True
+Couvreur-Etancheur,1,1,0,0,100.0,1,100.0,True
+Conducteur poids lourds,1,1,0,0,100.0,1,100.0,True
+Arboriste : grimpeur-élagueur,1,0,1,1,0.0,0,,True
+Mécanicien en cycles,1,0,1,1,0.0,0,,True
+Fleuriste,1,1,0,0,100.0,1,100.0,True
+Puériculteur,1,1,0,0,100.0,1,100.0,True
+Tapissier - Garnisseur,1,0,1,1,0.0,0,,True
+TOTAL,1039,277,762,568,26.7,471,58.8,False

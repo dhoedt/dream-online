@@ -1,0 +1,15 @@
+,0
+n_inscrits,4327
+n_manques,1659
+n_presentes,2668
+reussis_>=10,1696
+taux_reussite_%,63.6
+moyenne,10.81
+mediane,11.0
+ecart_type,3.67
+min,1.0
+max,20.0
+Q1,8.0
+Q3,14.0
+taux_reussite_avec0_%,39.2
+moyenne_avec0,6.66

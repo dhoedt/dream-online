@@ -1,0 +1,689 @@
+matricule,section,decision,n_matieres,n_inscrit,n_dispense,n_ne_presente_pas,n_zero,absent_ou_zero,moyenne_session
+5420181000241,Auxiliaire administratif d'accueil,Ajournement,6,3,3,0,3,True,2.39
+5420181006090,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,3,True,0.0
+5420181007837,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,1,True,4.5
+5420181008698,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,2,True,5.62
+5420181010363,Assistant en maintenance PC-réseaux,Ajournement,6,2,2,2,0,True,12.5
+5420181010615,Auxiliaire administratif d'accueil,Ajournement,5,1,4,0,1,True,3.67
+5420181011568,Cuisinier de collectivité,Ajournement,5,3,0,2,3,True,0.0
+5420181016112,Menuisier d'intérieur et d'extérieur,Ajournement,6,4,2,0,1,True,6.75
+5420181016532,Cuisinier de collectivité,Ajournement,5,5,0,0,4,True,1.8
+5420191017192,Peintre décorateur,Ajournement,4,1,3,0,1,True,0.0
+5420191017932,Cuisinier de collectivité,Ajournement,5,5,0,0,3,True,4.4
+5420191018489,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,1,True,6.0
+5420191019998,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,10.5
+5420191022318,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,0,False,8.33
+5420191023865,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420191024961,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,1,True,4.75
+5420191025791,vendeur,Ajournement,5,5,0,0,0,False,10.0
+5420191025975,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,2,True,3.0
+5420191026507,Auxiliaire administratif d'accueil,Ajournement,5,2,3,0,0,False,8.5
+5420191027580,Assistant en maintenance PC-réseaux,Réussite,6,1,5,0,0,False,16.0
+5420191029232,Agent qualifié dans les métiers du cheval,Ajournement,6,4,2,0,2,True,4.0
+5420191029263,Electricien installateur en résidentiel,Ajournement,5,5,0,0,1,True,4.4
+5420191031525,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,1,True,0.0
+5420191033949,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,0,False,8.4
+5420191034182,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.33
+5420191034274,Peintre décorateur,Ajournement,5,3,2,0,3,True,0.0
+5420191035417,Cuisinier de collectivité,Ajournement,5,2,2,1,2,True,0.0
+5420191035844,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420191036629,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420191039224,Aide-soignant/e,Ajournement,12,3,9,0,3,True,0.0
+5420201039671,Auxiliaire administratif d'accueil,Réussite,5,1,4,0,0,False,13.33
+5420201039886,Auxiliaire administratif d'accueil,Ajournement,5,5,0,0,2,True,6.87
+5420201040448,Peintre décorateur,Ajournement,4,4,0,0,0,False,8.5
+5420201040653,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,0,False,10.67
+5420201040769,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,0,False,9.4
+5420201043661,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420201045238,Cuisinier de collectivité,Réussite,5,1,4,0,0,False,10.0
+5420201045573,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420201046075,Cuisinier de collectivité,Ajournement,5,1,4,0,1,True,0.0
+5420201048215,Peintre décorateur,Ajournement,4,4,0,0,0,False,7.75
+5420201048321,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,7.6
+5420201049267,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,2.8
+5420201049618,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,1.17
+5420201049748,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,3.17
+5420201049915,Cuisinier de collectivité,Ajournement,5,3,2,0,0,False,5.33
+5420201050065,Aide-soignant/e,Ajournement,12,3,9,0,0,False,9.67
+5420201052649,vendeur,Ajournement,5,4,1,0,4,True,0.0
+5420201052748,Assistant en maintenance PC-réseaux,Réussite,6,1,5,0,0,False,11.0
+5420211053940,Auxiliaire administratif d'accueil,Ajournement,5,2,3,0,0,False,9.0
+5420211055500,Cuisinier de collectivité,Réussite,5,1,4,0,0,False,12.0
+5420211055968,Peintre décorateur,Ajournement,5,3,2,0,3,True,0.0
+5420211056231,Electricien installateur en résidentiel,Ajournement,5,4,1,0,4,True,0.0
+5420211056477,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,11.5
+5420211056866,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,0,False,8.4
+5420211057467,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,2.0
+5420211057528,Restaurateur,Ajournement,6,6,0,0,6,True,0.0
+5420211057573,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420211058259,Restaurateur,Ajournement,6,6,0,0,6,True,0.0
+5420211058983,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,0,False,7.0
+5420211059577,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,3,True,0.0
+5420211059928,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420211059980,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,3,True,4.75
+5420211060146,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,2,True,2.67
+5420211060467,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,1,True,0.0
+5420211060689,Assistant en maintenance PC-réseaux,Réussite,6,2,4,0,0,False,11.88
+5420211060733,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,0,False,5.2
+5420211060870,Soins de beauté,Réussite,15,2,13,0,0,False,11.0
+5420211061105,Peintre décorateur,Ajournement,4,3,1,0,0,False,10.0
+5420211062447,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,9.4
+5420211075638,Boulanger - Pâtissier,Réussite,5,1,4,0,0,False,13.0
+5420211076734,Cuisinier de collectivité,Ajournement,5,3,2,0,2,True,1.0
+5420211076925,Cuisinier de collectivité,Ajournement,5,2,3,0,1,True,3.5
+5420211076970,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,0,False,9.25
+5420211077588,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,10.33
+5420211079094,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,7.4
+5420211079131,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,4.17
+5420211079223,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,2,True,4.0
+5420211079391,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,0,False,7.0
+5420211079629,Cuisinier de collectivité,Réussite,5,1,4,0,0,False,13.0
+5420211080106,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,2,True,5.0
+5420211080595,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,4,True,0.0
+5420211080724,Cuisinier de collectivité,Ajournement,5,1,4,0,0,False,5.0
+5420211080847,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,14.5
+5420211081271,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,2,True,2.67
+5420211082452,Auxiliaire administratif d'accueil,Réussite,5,5,0,0,0,False,12.4
+5420211082674,Coiffeur,Réussite,5,2,3,0,0,False,10.0
+5420221083081,Auxiliaire administratif d'accueil,Ajournement,5,5,0,0,5,True,0.0
+5420221083111,Electricien installateur en résidentiel,Ajournement,5,5,0,0,4,True,3.2
+5420221083371,Restaurateur,Ajournement,6,3,3,0,0,False,9.33
+5420221083715,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,9.4
+5420221084651,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,1,True,0.0
+5420221084668,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,6.33
+5420221084798,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,2,True,3.0
+5420221085030,Assistant en maintenance PC-réseaux,Réussite,6,3,3,0,0,False,10.33
+5420221085528,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420221086167,Peintre décorateur,Ajournement,5,3,2,0,3,True,0.0
+5420221086495,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,2,True,3.25
+5420221086518,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,0,False,6.0
+5420221086822,Auxiliaire administratif d'accueil,Ajournement,5,2,0,3,1,True,4.5
+5420221087355,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,0,False,10.0
+5420221088420,Boulanger - Pâtissier,Ajournement,5,5,0,0,2,True,1.8
+5420221088529,Boulanger - Pâtissier,Ajournement,5,3,0,2,2,True,1.0
+5420221088628,Peintre décorateur,Réussite,4,4,0,0,0,False,13.25
+5420221088642,Cuisinier de collectivité,Ajournement,5,3,2,0,1,True,6.0
+5420221088802,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,4,True,0.0
+5420221089052,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,0,False,6.0
+5420221089243,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,1.17
+5420221089502,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,4,True,0.0
+5420221089724,Peintre décorateur,Ajournement,5,2,3,0,0,False,7.0
+5420221089861,Peintre décorateur,Ajournement,5,2,3,0,0,False,7.5
+5420221089984,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,4,True,0.0
+5420221090034,Peintre décorateur,Ajournement,5,3,2,0,3,True,0.0
+5420221090096,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420221095954,Auxiliaire administratif d'accueil,Ajournement,5,3,2,0,2,True,4.22
+5420221095992,Aide familiale,Ajournement,12,12,0,0,0,False,10.08
+5420221096012,Auxiliaire administratif d'accueil,Ajournement,5,3,2,0,1,True,4.67
+5420221096036,Auxiliaire administratif d'accueil,Réussite,5,3,2,0,0,False,10.78
+5420221096135,Cuisinier de collectivité,Réussite,5,2,3,0,0,False,10.5
+5420221096654,Cuisinier de collectivité,Ajournement,5,3,2,0,2,True,4.0
+5420221096753,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.83
+5420221096869,Assistant en maintenance PC-réseaux,Ajournement,6,2,0,4,0,True,4.0
+5420221096937,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,4,True,0.8
+5420221097200,Cuisinier de collectivité,Réussite,5,3,2,0,0,False,11.33
+5420221097439,Assistant en maintenance PC-réseaux,Ajournement,6,1,3,2,0,True,2.0
+5420221097507,Assistant en maintenance PC-réseaux,Réussite,6,2,4,0,0,False,12.5
+5420221097699,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.4
+5420221097880,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,4.17
+5420221097897,Auxiliaire administratif d'accueil,Ajournement,5,2,3,0,1,True,6.0
+5420221097996,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,1,True,5.6
+5420221098061,Assistant en maintenance PC-réseaux,Réussite,6,2,4,0,0,False,10.0
+5420221098160,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420221099051,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420221099068,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,5,True,0.0
+5420221099303,Peintre décorateur,Ajournement,4,4,0,0,0,False,9.42
+5420221099327,Peintre décorateur,Ajournement,4,3,1,0,2,True,4.0
+5420221099600,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420221099709,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.0
+5420221099754,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,1,True,6.0
+5420221100009,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.0
+5420221100351,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,8.17
+5420221100535,Assistant en maintenance PC-réseaux,Réussite,6,3,3,0,0,False,9.33
+5420221100634,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420221101914,Coiffeur,Réussite,5,0,5,0,0,False,
+5420221101921,Auxiliaire administratif d'accueil,Ajournement,5,5,0,0,0,False,9.4
+5420221101938,Auxiliaire administratif d'accueil,Réussite,5,5,0,0,0,False,14.4
+5420221102003,Auxiliaire administratif d'accueil,Ajournement,5,5,0,0,5,True,0.0
+5420231102277,Auxiliaire administratif d'accueil,Ajournement,5,3,2,0,2,True,4.11
+5420231102314,Auxiliaire administratif d'accueil,Ajournement,5,2,3,0,1,True,5.0
+5420231102345,vendeur,Ajournement,5,4,1,0,0,False,11.75
+5420231102390,Coiffeur,Ajournement,5,1,3,1,0,True,12.0
+5420231102468,Auxiliaire administratif d'accueil,Ajournement,5,3,2,0,1,True,6.78
+5420231102611,vendeur,Ajournement,5,2,3,0,2,True,0.0
+5420231102635,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.17
+5420231102697,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,6.5
+5420231102710,Assistant en maintenance PC-réseaux,Réussite,6,1,5,0,0,False,9.0
+5420231102963,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,5.0
+5420231103427,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.5
+5420231103526,Peintre décorateur,Ajournement,4,4,0,0,1,True,8.25
+5420231103663,Cuisinier de collectivité,Ajournement,5,5,0,0,2,True,5.2
+5420231103861,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,0,False,4.0
+5420231103885,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,5,True,0.0
+5420231103977,Cuisinier de collectivité,Ajournement,5,2,3,0,0,False,6.5
+5420231104141,Cuisinier de collectivité,Réussite,5,2,3,0,0,False,9.5
+5420231104165,Cuisinier de collectivité,Réussite,5,1,4,0,0,False,9.0
+5420231104219,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,0,False,9.0
+5420231104370,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,0,False,7.6
+5420231104462,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,0,False,8.0
+5420231104639,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,0,False,7.25
+5420231104714,Peintre décorateur,Ajournement,4,3,1,0,3,True,1.0
+5420231104998,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,0,False,11.0
+5420231105148,Cuisinier de collectivité,Réussite,5,2,3,0,0,False,9.5
+5420231105155,Cuisinier de collectivité,Réussite,5,1,4,0,0,False,10.0
+5420231105216,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420231105261,Cuisinier de collectivité,Ajournement,5,1,4,0,0,False,6.0
+5420231105285,Cuisinier de collectivité,Réussite,5,2,3,0,0,False,9.0
+5420231105308,Cuisinier de collectivité,Réussite,5,2,3,0,0,False,10.5
+5420231105353,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,0,False,6.0
+5420231105445,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,7.33
+5420231105483,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,6.33
+5420231105506,Assistant en maintenance PC-réseaux,Réussite,6,1,5,0,0,False,8.0
+5420231105513,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,1,True,4.75
+5420231105698,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,14.4
+5420231105711,Boulanger - Pâtissier,Ajournement,5,5,0,0,1,True,9.4
+5420231105889,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,0,False,9.0
+5420231105995,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.5
+5420231106008,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.33
+5420231106046,Peintre décorateur,Ajournement,4,4,0,0,0,False,8.25
+5420231106176,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,3.0
+5420231106978,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,2.33
+5420231107050,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.0
+5420231107203,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,0,False,2.0
+5420231107401,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.83
+5420231107517,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,0,False,4.0
+5420231107524,Assistant en maintenance PC-réseaux,Réussite,6,2,4,0,0,False,11.5
+5420231107593,Peintre décorateur,Ajournement,4,4,0,0,0,False,12.5
+5420231107616,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420231108118,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.0
+5420231108484,Assistant en maintenance PC-réseaux,Réussite,6,2,4,0,0,False,9.5
+5420231108583,Peintre décorateur,Ajournement,4,4,0,0,0,False,5.5
+5420231108699,Cuisinier de collectivité,Ajournement,5,3,2,0,1,True,6.0
+5420231108767,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,0,False,6.5
+5420231108804,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,14.5
+5420231108996,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420231109023,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,2,True,3.75
+5420231109337,Assistant en maintenance PC-réseaux,Réussite,6,1,5,0,0,False,8.0
+5420231109375,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,1,True,2.0
+5420231109382,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,0,False,5.0
+5420231109511,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,5.4
+5420231109542,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,1.0
+5420231109559,Restaurateur,Ajournement,6,4,0,2,4,True,0.0
+5420231109610,Peintre décorateur,Ajournement,4,1,3,0,0,False,8.0
+5420231109689,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,5.0
+5420231109818,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,0,False,3.0
+5420231110029,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420231110104,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420231110159,Peintre décorateur,Ajournement,4,1,3,0,0,False,2.0
+5420231110173,Peintre décorateur,Ajournement,4,3,1,0,1,True,5.33
+5420231110180,Peintre décorateur,Ajournement,4,3,1,0,1,True,3.5
+5420231110265,Assistant en maintenance PC-réseaux,Réussite,6,3,3,0,0,False,11.67
+5420231110302,Cuisinier de collectivité,Ajournement,5,5,0,0,4,True,0.6
+5420231110326,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420231110418,Peintre décorateur,Ajournement,4,4,0,0,1,True,6.0
+5420231110425,Peintre décorateur,Ajournement,4,3,1,0,0,False,4.0
+5420231110432,Peintre décorateur,Ajournement,4,4,0,0,2,True,6.0
+5420231110487,Peintre décorateur,Ajournement,4,4,0,0,1,True,7.0
+5420231110500,Peintre décorateur,Ajournement,4,4,0,0,2,True,2.25
+5420231112429,Assistant en maintenance PC-réseaux,Ajournement,6,3,0,3,3,True,0.0
+5420231114652,Cuisinier de collectivité,Réussite,5,1,4,0,0,False,14.0
+5420231114775,Auxiliaire administratif d'accueil,Ajournement,5,5,0,0,2,True,7.2
+5420231114850,Auxiliaire administratif d'accueil,Ajournement,5,2,3,0,2,True,4.33
+5420231114904,Coiffeur,Réussite,5,1,4,0,0,False,10.0
+5420231114928,Restaurateur,Ajournement,6,1,3,2,1,True,0.0
+5420231114966,Auxiliaire administratif d'accueil,Réussite,5,5,0,0,0,False,12.4
+5420231114997,Monteur en chauffage et sanitaire,Réussite,9,1,8,0,0,False,10.0
+5420231117417,Assistant en maintenance PC-réseaux,Réussite,6,4,2,0,0,False,13.0
+5420231117493,Assistant en maintenance PC-réseaux,Ajournement,6,2,4,0,1,True,4.5
+5420231117547,Assistant en maintenance PC-réseaux,Réussite,6,2,4,0,0,False,9.5
+5420231117554,Ebéniste,Ajournement,7,5,2,0,0,False,8.6
+5420231117677,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,1,True,4.0
+5420231117691,Assistant en maintenance PC-réseaux,Réussite,6,5,1,0,0,False,14.0
+5420231117813,Assistant en maintenance PC-réseaux,Réussite,6,5,1,0,0,False,12.6
+5420231117912,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,8.5
+5420231117967,Assistant en maintenance PC-réseaux,Réussite,6,5,1,0,0,False,11.4
+5420231117998,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,0,False,6.0
+5420231118025,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,0,False,6.0
+5420231118063,Assistant en maintenance PC-réseaux,Réussite,6,5,1,0,0,False,11.4
+5420231118322,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,6.6
+5420231118353,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,0,False,7.67
+5420231118407,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,0,False,10.4
+5420231118452,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,1,True,3.67
+5420231118575,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.5
+5420231118582,Assistant en maintenance PC-réseaux,Ajournement,6,1,5,0,0,False,5.0
+5420231118667,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,0,False,7.75
+5420231118711,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,3.33
+5420231118742,Assistant en maintenance PC-réseaux,Ajournement,6,5,0,1,4,True,2.8
+5420231118766,Restaurateur,Ajournement,6,5,1,0,1,True,6.2
+5420231118780,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,1,True,6.75
+5420231118810,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.17
+5420231118834,Assistant en maintenance PC-réseaux,Réussite,6,5,1,0,0,False,16.4
+5420231118858,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.83
+5420231118889,Assistant en maintenance PC-réseaux,Réussite,6,1,5,0,0,False,16.0
+5420231118988,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,0,False,8.8
+5420231119046,Electricien installateur en résidentiel,Ajournement,5,5,0,0,5,True,0.0
+5420231119053,Assistant en maintenance PC-réseaux,Réussite,6,5,1,0,0,False,12.8
+5420231119091,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,0,False,10.0
+5420231119114,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,5.33
+5420231119121,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,4.5
+5420231119138,Assistant en maintenance PC-réseaux,Réussite,6,5,1,0,0,False,10.8
+5420231119244,Assistant en maintenance PC-réseaux,Réussite,6,3,3,0,0,False,13.67
+5420231119251,Assistant en maintenance PC-réseaux,Réussite,6,2,4,0,0,False,12.5
+5420231119268,Cuisinier de collectivité,Ajournement,5,3,2,0,2,True,2.67
+5420231119312,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,0,False,6.5
+5420231119329,Assistant en maintenance PC-réseaux,Ajournement,6,3,3,0,0,False,6.0
+5420231119336,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,4.67
+5420231119442,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.83
+5420231119473,Boulanger - Pâtissier,Ajournement,5,5,0,0,2,True,2.6
+5420231119510,Assistant en maintenance PC-réseaux,Réussite,6,4,2,0,0,False,10.0
+5420231119534,Assistant en maintenance PC-réseaux,Réussite,6,1,5,0,0,False,9.0
+5420231119541,Mécanicien d'entretien automobile,Ajournement,7,6,1,0,0,False,7.67
+5420231119558,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,0,False,7.2
+5420231119596,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,0.5
+5420231119633,Cuisinier de collectivité,Ajournement,5,2,0,3,0,True,15.0
+5420231119756,Peintre décorateur,Ajournement,4,3,1,0,0,False,9.67
+5420231119848,Electricien installateur industriel,Ajournement,9,9,0,0,7,True,0.89
+5420231119855,Electricien installateur industriel,Ajournement,9,7,2,0,0,False,11.14
+5420231119862,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.67
+5420231119879,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,14.17
+5420231119886,Assistant en maintenance PC-réseaux,Ajournement,6,5,1,0,0,False,10.4
+5420231119961,Boulanger - Pâtissier,Ajournement,5,2,1,2,0,True,10.5
+5420231119985,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420231120004,Mécanicien d'entretien,Ajournement,8,8,0,0,8,True,0.0
+5420231120028,Mécanicien d'entretien automobile,Réussite,7,1,6,0,0,False,8.0
+5420231120059,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,9.8
+5420231120073,Mécanicien d'entretien automobile,Ajournement,7,7,0,0,2,True,8.14
+5420231120110,Electricien installateur en résidentiel,Ajournement,5,5,0,0,5,True,0.0
+5420231120257,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.0
+5420231120288,Boulanger - Pâtissier,Ajournement,5,5,0,0,1,True,6.2
+5420231120370,Cuisinier de collectivité,Réussite,5,2,3,0,0,False,14.5
+5420231120400,Cuisinier de collectivité,Ajournement,5,2,3,0,0,False,9.0
+5420231120721,Auxiliaire administratif d'accueil,Réussite,5,5,0,0,0,False,12.6
+5420231120912,Peintre décorateur,Ajournement,4,4,0,0,0,False,7.0
+5420231120929,Peintre décorateur,Ajournement,4,3,1,0,0,False,7.33
+5420231120981,Peintre décorateur,Ajournement,4,3,1,0,0,False,9.33
+5420231120998,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.17
+5420231121001,Peintre décorateur,Ajournement,4,4,0,0,3,True,1.25
+5420231121018,Peintre décorateur,Ajournement,4,4,0,0,2,True,2.75
+5420231121032,Peintre décorateur,Ajournement,4,3,1,0,0,False,7.33
+5420231121063,Peintre décorateur,Ajournement,4,3,1,0,0,False,6.67
+5420231121087,Peintre décorateur,Ajournement,4,3,1,0,0,False,6.0
+5420231121148,Peintre décorateur,Ajournement,4,4,0,0,1,True,7.75
+5420231122343,Coiffeur,Réussite,5,3,2,0,0,False,14.33
+5420231122428,Coiffeur,Réussite,5,3,2,0,0,False,10.0
+5420231122794,Couvreur-Etancheur,Ajournement,5,5,0,0,1,True,6.0
+5420231122824,Restaurateur,Réussite,6,4,2,0,0,False,14.25
+5420231122848,vendeur,Ajournement,5,5,0,0,2,True,4.4
+5420231122862,Agent qualifié dans les métiers du cheval,Réussite,6,3,3,0,0,False,16.33
+5420231122886,vendeur,Ajournement,5,4,1,0,4,True,0.0
+5420231122916,Auxiliaire administratif d'accueil,Réussite,5,4,1,0,0,False,11.0
+5420231122985,Auxiliaire administratif d'accueil,Ajournement,5,5,0,0,5,True,0.0
+5420231123005,Auxiliaire administratif d'accueil,Ajournement,5,4,1,0,4,True,0.0
+5420231123029,Auxiliaire administratif d'accueil,Ajournement,5,2,0,3,0,True,14.0
+5420231123098,Coiffeur,Réussite,5,3,2,0,0,False,12.0
+5420231123135,Coiffeur,Ajournement,5,3,2,0,0,False,8.0
+5420231123142,Agent qualifié en confection,Réussite,8,3,5,0,0,False,10.67
+5420231123159,vendeur,Ajournement,5,4,1,0,4,True,0.0
+5420231123173,Boulanger - Pâtissier,Ajournement,5,3,0,2,3,True,0.0
+5420231123210,Restaurateur,Ajournement,6,4,2,0,0,False,5.25
+5420231123227,vendeur,Réussite,5,4,1,0,0,False,14.75
+5420231123258,Boucher - Charcutier,Ajournement,5,3,2,0,0,False,8.67
+5420231123265,Electricien installateur industriel,Ajournement,9,4,5,0,1,True,7.75
+5420231123357,Coiffeur,Réussite,5,5,0,0,0,False,16.0
+5420231123395,vendeur,Ajournement,5,4,1,0,0,False,8.5
+5420241123439,Auxiliaire administratif d'accueil,Réussite,5,4,1,0,0,False,11.5
+5420241123446,Assistant en maintenance PC-réseaux,Ajournement,6,4,2,0,0,False,10.75
+5420241123453,Auxiliaire administratif d'accueil,Ajournement,5,5,0,0,5,True,0.0
+5420241123491,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241123507,Restaurateur,Ajournement,6,1,3,2,1,True,0.0
+5420241123552,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.5
+5420241123576,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,2.5
+5420241123620,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.83
+5420241123637,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.33
+5420241123651,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.5
+5420241123668,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,14.5
+5420241123675,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,7.5
+5420241123682,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.67
+5420241123699,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.5
+5420241123712,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.83
+5420241123729,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.33
+5420241123736,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,0.17
+5420241123750,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.33
+5420241123767,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,6.33
+5420241123781,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.17
+5420241123804,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,12.0
+5420241123828,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,1.17
+5420241123835,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,6.0
+5420241123866,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.17
+5420241123880,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.83
+5420241123903,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.67
+5420241123910,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.33
+5420241123941,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.83
+5420241123972,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,14.17
+5420241123996,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,4.5
+5420241124009,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.17
+5420241124016,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.5
+5420241124023,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,1.67
+5420241124054,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.0
+5420241124061,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,5.5
+5420241124115,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.83
+5420241124122,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.67
+5420241124191,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241124207,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.67
+5420241124238,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,8.0
+5420241124245,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.33
+5420241124269,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.33
+5420241124313,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.5
+5420241124337,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,14.0
+5420241124351,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.67
+5420241124375,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,7.67
+5420241124412,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.83
+5420241124436,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,11.17
+5420241124481,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.83
+5420241124511,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.67
+5420241124528,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,11.83
+5420241124566,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.67
+5420241124610,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,15.33
+5420241124641,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,15.17
+5420241124702,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.33
+5420241124719,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.33
+5420241124740,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.83
+5420241124771,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,14.5
+5420241124818,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,7.83
+5420241124825,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.83
+5420241124832,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,14.5
+5420241124856,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,8.5
+5420241124870,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241124894,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,14.33
+5420241124900,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,15.83
+5420241124917,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.67
+5420241124924,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.5
+5420241124931,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.17
+5420241124955,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.33
+5420241124962,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,0.5
+5420241124986,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.67
+5420241125006,Assistant en maintenance PC-réseaux,Ajournement,6,4,0,2,0,True,11.5
+5420241125020,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.5
+5420241125051,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.0
+5420241125068,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.0
+5420241125075,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.33
+5420241125099,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.83
+5420241125136,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.33
+5420241125150,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,3.83
+5420241125167,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.17
+5420241125198,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.5
+5420241125204,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.17
+5420241125211,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.83
+5420241125235,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.5
+5420241125266,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.83
+5420241125273,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,8.67
+5420241125303,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,11.0
+5420241125327,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.5
+5420241125334,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.33
+5420241125365,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241125372,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,5.5
+5420241125396,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.67
+5420241125419,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.0
+5420241125426,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.5
+5420241125457,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.67
+5420241125464,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.67
+5420241125471,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.33
+5420241125501,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,4.0
+5420241125525,Peintre décorateur,Ajournement,4,4,0,0,1,True,7.25
+5420241125662,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,10.67
+5420241125730,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,11.0
+5420241125877,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241125891,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.33
+5420241125907,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.83
+5420241125938,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.5
+5420241125952,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.83
+5420241125983,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.17
+5420241126010,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.67
+5420241126041,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,3.67
+5420241126058,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,0.83
+5420241126096,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.5
+5420241126133,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.67
+5420241126164,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.33
+5420241126171,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.67
+5420241126188,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.5
+5420241126201,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,11.0
+5420241126218,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241126232,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,6.33
+5420241126263,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241126294,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,11.0
+5420241126348,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.5
+5420241126355,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.67
+5420241126386,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,8.0
+5420241126393,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.83
+5420241126423,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.17
+5420241126454,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,4.5
+5420241126461,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.83
+5420241126478,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.83
+5420241126485,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.5
+5420241126508,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.67
+5420241126515,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241126522,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241126539,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.67
+5420241126645,Assistant en maintenance PC-réseaux,Ajournement,6,4,0,2,1,True,7.0
+5420241126683,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.5
+5420241126720,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,5.5
+5420241126744,Assistant en maintenance PC-réseaux,Ajournement,6,3,0,3,0,True,9.33
+5420241126775,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,7.0
+5420241126829,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,4.17
+5420241126898,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,6.67
+5420241126928,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241126942,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.5
+5420241126973,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241127024,Assistant en maintenance PC-réseaux,Ajournement,6,3,0,3,0,True,7.33
+5420241127086,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.5
+5420241127130,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,14.33
+5420241127161,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,6.67
+5420241127178,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.67
+5420241127208,Assistant en maintenance PC-réseaux,Ajournement,6,1,0,5,0,True,6.0
+5420241127222,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241127246,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,12.17
+5420241127260,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.0
+5420241127345,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,8.17
+5420241127376,Assistant en maintenance PC-réseaux,Ajournement,6,3,0,3,2,True,5.33
+5420241127444,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,7.67
+5420241127475,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,0.5
+5420241127581,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.33
+5420241127598,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,0.17
+5420241127628,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,5.83
+5420241127642,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,0.5
+5420241127659,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,5.5
+5420241127734,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,2.0
+5420241127758,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,5.0
+5420241127796,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,4.5
+5420241127819,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,8.67
+5420241127833,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,6.0
+5420241127840,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,6.83
+5420241127857,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,8.33
+5420241127871,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241127888,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241127901,Assistant en maintenance PC-réseaux,Ajournement,6,1,0,5,1,True,0.0
+5420241127918,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241127932,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,6.0
+5420241127949,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,8.67
+5420241127956,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,11.17
+5420241127994,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,12.67
+5420241128014,Assistant en maintenance PC-réseaux,Ajournement,6,4,0,2,0,True,9.25
+5420241128038,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,2.5
+5420241128045,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.5
+5420241128083,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,11.0
+5420241128090,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241128144,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,4.83
+5420241128175,Assistant en maintenance PC-réseaux,Ajournement,6,2,0,4,0,True,4.0
+5420241128182,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,11.0
+5420241128199,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,0.5
+5420241128205,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,5.0
+5420241128243,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,1.33
+5420241128250,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,2,True,4.83
+5420241128274,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,8.17
+5420241128298,Assistant en maintenance PC-réseaux,Ajournement,6,1,0,5,0,True,9.0
+5420241128304,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,3,True,5.17
+5420241128335,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,1.33
+5420241128342,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,5,True,1.67
+5420241128359,Assistant en maintenance PC-réseaux,Ajournement,6,3,0,3,0,True,9.0
+5420241128366,Assistant en maintenance PC-réseaux,Ajournement,6,4,0,2,1,True,3.5
+5420241128373,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,8.83
+5420241128380,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241128403,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,1,True,5.83
+5420241128410,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,9.5
+5420241128427,Assistant en maintenance PC-réseaux,Réussite,6,6,0,0,0,False,13.33
+5420241128458,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241128472,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,0,False,10.5
+5420241128489,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,2.67
+5420241128571,Assistant en maintenance PC-réseaux,Ajournement,6,2,0,4,1,True,6.0
+5420241128625,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,1.17
+5420241128632,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,4,True,2.33
+5420241128663,Assistant en maintenance PC-réseaux,Ajournement,6,6,0,0,6,True,0.0
+5420241128670,Assistant en maintenance PC-réseaux,Ajournement,6,4,0,2,2,True,1.25
+5420241129240,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,9.6
+5420241129295,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.4
+5420241129349,Cuisinier de collectivité,Ajournement,5,5,0,0,4,True,2.4
+5420241129387,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420241129417,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,9.4
+5420241129431,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.8
+5420241129523,Boulanger - Pâtissier,Ajournement,5,5,0,0,5,True,0.0
+5420241129530,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420241129561,Boulanger - Pâtissier,Ajournement,5,5,0,0,1,True,5.2
+5420241129646,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.2
+5420241129660,Boulanger - Pâtissier,Ajournement,5,3,0,2,3,True,0.0
+5420241129691,Boulanger - Pâtissier,Ajournement,5,5,0,0,5,True,0.0
+5420241129714,Boulanger - Pâtissier,Ajournement,5,5,0,0,4,True,1.2
+5420241129738,Boulanger - Pâtissier,Ajournement,5,5,0,0,4,True,1.0
+5420241129752,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,10.6
+5420241129769,Boulanger - Pâtissier,Ajournement,5,5,0,0,5,True,0.0
+5420241129790,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,9.6
+5420241129813,Boulanger - Pâtissier,Ajournement,5,5,0,0,5,True,0.0
+5420241129837,Boulanger - Pâtissier,Ajournement,5,5,0,0,5,True,0.0
+5420241129851,Boulanger - Pâtissier,Ajournement,5,3,0,2,3,True,0.0
+5420241129936,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.8
+5420241129950,Boucher - Charcutier,Réussite,5,5,0,0,0,False,11.8
+5420241129981,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,6.8
+5420241129998,Couvreur-Etancheur,Réussite,5,5,0,0,0,False,13.2
+5420241130000,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,7.8
+5420241130024,Plafonneur cimentier,Ajournement,5,5,0,0,2,True,3.2
+5420241130031,Cuisinier de collectivité,Ajournement,5,5,0,0,4,True,1.6
+5420241130062,Tapissier - Garnisseur,Ajournement,9,9,0,0,8,True,1.22
+5420241130086,Cuisinier de collectivité,Ajournement,5,5,0,0,2,True,5.0
+5420241130093,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.2
+5420241130123,Ebéniste,Ajournement,7,3,0,4,0,True,11.0
+5420241130154,Menuisier d'intérieur et d'extérieur,Ajournement,6,6,0,0,5,True,1.83
+5420241130161,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,7.0
+5420241130185,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,13.6
+5420241130192,Menuisier d'intérieur et d'extérieur,Ajournement,6,6,0,0,6,True,0.0
+5420241130208,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,12.4
+5420241130222,Peintre décorateur,Ajournement,4,4,0,0,0,False,7.0
+5420241130239,Menuisier d'intérieur et d'extérieur,Ajournement,6,6,0,0,5,True,1.33
+5420241130253,Menuisier d'intérieur et d'extérieur,Ajournement,6,3,0,3,3,True,0.0
+5420241130277,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,13.4
+5420241130284,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,11.6
+5420241130314,Ouvrier qualifié en construction - gros œuvre,Ajournement,6,6,0,0,6,True,0.0
+5420241130345,Ouvrier qualifié en construction - gros œuvre,Ajournement,6,6,0,0,3,True,8.5
+5420241130352,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,9.6
+5420241130369,Peintre décorateur,Ajournement,4,4,0,0,0,False,5.75
+5420241130376,Ouvrier qualifié en construction - gros œuvre,Réussite,6,6,0,0,0,False,13.0
+5420241130383,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420241130406,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,12.6
+5420241130468,Cuisinier de collectivité,Ajournement,5,5,0,0,2,True,5.2
+5420241130482,Cuisinier de collectivité,Ajournement,5,2,0,3,0,True,5.0
+5420241130499,Métallier soudeur,Ajournement,6,6,0,0,6,True,0.0
+5420241130512,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241130536,Métallier soudeur,Ajournement,6,5,0,1,4,True,3.0
+5420241130543,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,11.6
+5420241130574,Mécanicien d'entretien,Ajournement,8,8,0,0,5,True,2.5
+5420241130581,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,4.4
+5420241130598,Peintre décorateur,Ajournement,4,4,0,0,3,True,1.5
+5420241130611,Mécanicien d'entretien,Ajournement,8,8,0,0,8,True,0.0
+5420241130628,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,6.8
+5420241130635,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420241130642,Mécanicien d'entretien,Ajournement,8,8,0,0,8,True,0.0
+5420241130666,Peintre décorateur,Ajournement,4,3,0,1,1,True,7.0
+5420241130697,Mécanicien d'entretien,Ajournement,8,8,0,0,4,True,3.5
+5420241130703,Mécanicien d'entretien,Ajournement,8,8,0,0,6,True,2.0
+5420241130710,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241130758,Mécanicien d'entretien,Ajournement,8,8,0,0,5,True,1.25
+5420241130772,Mécanicien d'entretien,Ajournement,8,8,0,0,6,True,3.12
+5420241130819,Peintre décorateur,Ajournement,4,4,0,0,1,True,6.75
+5420241130833,Peintre décorateur,Ajournement,4,4,0,0,1,True,5.0
+5420241130857,Electricien installateur en résidentiel,Ajournement,5,5,0,0,2,True,7.6
+5420241130864,Electricien installateur en résidentiel,Ajournement,5,5,0,0,3,True,2.4
+5420241130871,Electricien installateur en résidentiel,Ajournement,5,5,0,0,5,True,0.0
+5420241130888,Electricien installateur en résidentiel,Ajournement,5,5,0,0,4,True,0.2
+5420241130932,Peintre décorateur,Réussite,4,4,0,0,0,False,13.0
+5420241130963,Peintre décorateur,Ajournement,4,4,0,0,1,True,5.75
+5420241130970,Peintre décorateur,Ajournement,4,4,0,0,1,True,5.5
+5420241131045,Electricien installateur en résidentiel,Ajournement,5,1,0,4,0,True,17.0
+5420241131090,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,7.8
+5420241131106,Electricien installateur en résidentiel,Ajournement,5,5,0,0,5,True,0.0
+5420241131113,Cuisinier de collectivité,Ajournement,5,2,0,3,0,True,5.5
+5420241131175,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420241131182,Restaurateur,Ajournement,6,6,0,0,6,True,0.0
+5420241131205,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,14.4
+5420241131236,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,6.6
+5420241131243,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131267,Cuisinier de collectivité,Ajournement,5,5,0,0,2,True,2.6
+5420241131281,Restaurateur,Ajournement,6,6,0,0,1,True,6.17
+5420241131298,Cuisinier de collectivité,Ajournement,5,3,0,2,0,True,11.33
+5420241131304,Cuisinier de collectivité,Ajournement,5,2,0,3,2,True,0.0
+5420241131311,Restaurateur,Ajournement,6,6,0,0,2,True,3.5
+5420241131342,Restaurateur,Ajournement,6,3,0,3,3,True,0.0
+5420241131359,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131366,Cuisinier de collectivité,Ajournement,5,5,0,0,2,True,4.4
+5420241131427,Restaurateur,Ajournement,6,6,0,0,4,True,2.17
+5420241131434,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,10.0
+5420241131441,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.8
+5420241131458,Peintre décorateur,Ajournement,4,4,0,0,2,True,4.25
+5420241131465,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,13.4
+5420241131489,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131496,Restaurateur,Ajournement,6,3,0,3,3,True,0.0
+5420241131519,Peintre décorateur,Ajournement,4,3,0,1,0,True,5.0
+5420241131526,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131540,Peintre décorateur,Ajournement,4,3,0,1,0,True,9.67
+5420241131557,Peintre décorateur,Réussite,4,4,0,0,0,False,13.5
+5420241131564,Peintre décorateur,Ajournement,4,4,0,0,0,False,7.0
+5420241131571,Peintre décorateur,Ajournement,4,4,0,0,0,False,9.5
+5420241131588,Peintre décorateur,Ajournement,4,4,0,0,0,False,6.5
+5420241131595,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,7.8
+5420241131601,Peintre décorateur,Ajournement,4,4,0,0,1,True,5.25
+5420241131618,Cuisinier de collectivité,Ajournement,5,5,0,0,2,True,6.8
+5420241131625,Peintre décorateur,Ajournement,4,4,0,0,3,True,1.5
+5420241131632,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,6.0
+5420241131649,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131656,Cuisinier de collectivité,Ajournement,5,3,0,2,1,True,9.67
+5420241131663,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131670,Cuisinier de collectivité,Ajournement,5,4,0,1,2,True,7.25
+5420241131687,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,11.8
+5420241131694,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,9.4
+5420241131700,Peintre décorateur,Ajournement,4,4,0,0,1,True,9.0
+5420241131717,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.2
+5420241131724,Cuisinier de collectivité,Ajournement,5,5,0,0,4,True,1.8
+5420241131731,Cuisinier de collectivité,Ajournement,5,5,0,0,0,False,11.2
+5420241131748,Peintre décorateur,Réussite,4,4,0,0,0,False,11.5
+5420241131755,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131762,Cuisinier de collectivité,Ajournement,5,5,0,0,5,True,0.0
+5420241131779,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131786,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,5.6
+5420241131793,Cuisinier de collectivité,Ajournement,5,3,0,2,3,True,0.0
+5420241131809,Cuisinier de collectivité,Ajournement,5,2,0,3,0,True,9.5
+5420241131816,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131823,Peintre décorateur,Ajournement,4,4,0,0,3,True,2.0
+5420241131830,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131847,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.8
+5420241131854,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131861,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,8.4
+5420241131878,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131885,Cuisinier de collectivité,Ajournement,5,5,0,0,2,True,3.6
+5420241131892,Cuisinier de collectivité,Ajournement,5,5,0,0,4,True,1.0
+5420241131908,Peintre décorateur,Ajournement,4,4,0,0,1,True,5.75
+5420241131915,Cuisinier de collectivité,Ajournement,5,5,0,0,1,True,9.0
+5420241131922,Peintre décorateur,Ajournement,4,4,0,0,2,True,4.75
+5420241131939,Cuisinier de collectivité,Ajournement,5,5,0,0,4,True,1.2
+5420241131946,Cuisinier de collectivité,Réussite,5,5,0,0,0,False,12.6
+5420241131953,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131960,Peintre décorateur,Ajournement,4,4,0,0,4,True,0.0
+5420241131977,Peintre décorateur,Ajournement,4,4,0,0,2,True,6.0
+5420241131991,Peintre décorateur,Ajournement,4,4,0,0,3,True,1.5
+5420241132004,Peintre décorateur,Ajournement,4,4,0,0,3,True,1.5

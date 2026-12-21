@@ -1,0 +1,29 @@
+section,candidats,reussite,ajournement,absent_ou_zero,taux_reussite_%,presents_tout,taux_reussite_presents_%,petit_groupe
+Assistant en maintenance PC-réseaux,527,158,369,247,30.0,280,56.4,False
+Cuisinier de collectivité,121,22,99,87,18.2,34,64.7,False
+Peintre décorateur,101,14,87,65,13.9,36,38.9,False
+Auxiliaire administratif d'accueil,32,9,23,20,28.1,12,75.0,False
+vendeur,18,5,13,10,27.8,8,62.5,False
+Boulanger - Pâtissier,16,1,15,14,6.2,2,50.0,False
+Restaurateur,15,2,13,11,13.3,4,50.0,False
+Coiffeur,8,2,6,3,25.0,5,40.0,False
+Maçon,7,2,5,5,28.6,2,100.0,False
+Menuisier d'intérieur et d'extérieur,6,1,5,5,16.7,1,100.0,False
+Monteur en chauffage et sanitaire,6,0,6,5,0.0,1,0.0,False
+Métallier soudeur,5,1,4,3,20.0,2,50.0,False
+Aide-soignant/e,5,3,2,1,60.0,4,75.0,False
+Carreleur-chapiste,5,0,5,5,0.0,0,,False
+Installateur électricien,5,0,5,4,0.0,1,0.0,False
+Boucher - Charcutier,5,3,2,2,60.0,3,100.0,False
+Mécanicien d'entretien automobile,4,1,3,2,25.0,2,50.0,True
+Electricien installateur en résidentiel,3,2,1,1,66.7,2,100.0,True
+Assistant en décoration,1,1,0,0,100.0,1,100.0,True
+Carrossier,1,0,1,0,0.0,1,0.0,True
+Assistant en soins animaliers,1,1,0,0,100.0,1,100.0,True
+Agent qualifié dans les métiers du cheval,1,0,1,1,0.0,0,,True
+Electricien installateur industriel,1,1,0,0,100.0,1,100.0,True
+Ebéniste,1,0,1,1,0.0,0,,True
+Mécanicien d'entretien,1,0,1,1,0.0,0,,True
+Puériculteur,1,1,0,0,100.0,1,100.0,True
+Tapissier - Garnisseur,1,0,1,1,0.0,0,,True
+TOTAL,898,230,668,494,25.6,404,56.9,False

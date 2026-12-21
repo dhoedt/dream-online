@@ -1,0 +1,86 @@
+{
+  "about": "How the exam results are cleaned and grouped. Read by scripts/results.py, which prepare.py (the page's data) and stats.py (the statistics) share, so the page and the statistics agree; parse.py reads headingCorrections.",
+  "generalCourses": {
+    "about": "Courses not tied to a trade, as regular expressions on the subject name (after subjectAliases). A general course is compared across sections; a trade course only within its section.",
+    "patterns": [
+      "^Français$",
+      "^Mathématique$",
+      "^Formation (scientifique|sociale et économique|historique et géographique)$",
+      "^Langue moderne",
+      "^LM"
+    ]
+  },
+  "subjectAliases": {
+    "about": "Misspellings of some notifications: a subject keeps one name in every session.",
+    "names": {
+      "Formation social et économique": "Formation sociale et économique",
+      "Connaisnce des matières": "Connaissance des matières"
+    },
+    "seen": {
+      "Formation social et économique": "2025-2026/1 and later",
+      "Connaisnce des matières": "2023-2024/2"
+    }
+  },
+  "sectionAliases": {
+    "about": "Sections renamed between sessions, shown under their latest name so the timeline keeps one line per trade. Peintre and Menuisier changed curriculum in 2024-2025 (new subject list); the old Peintre grid stays open to a few resitting candidates up to 2025-2026/2, who are counted with the new grid.",
+    "names": {
+      "Peintre": "Peintre décorateur",
+      "Menuisier": "Menuisier d'intérieur et d'extérieur",
+      "Monteur en sanitaire et chauffage": "Monteur en chauffage et sanitaire",
+      "Carrossier Spécialisé": "Carrossier",
+      "Plafonneur": "Plafonneur cimentier"
+    },
+    "seen": {
+      "Peintre": "2023-2024/2 to 2025-2026/2",
+      "Menuisier": "2023-2024/2",
+      "Monteur en sanitaire et chauffage": "2023-2024/2",
+      "Carrossier Spécialisé": "2024-2025/2 and 2025-2026/1",
+      "Plafonneur": "2023-2024/2"
+    }
+  },
+  "headingCorrections": {
+    "about": "Section headings misprinted in a notification, corrected by parse.py when it extracts the notification. The page shows the printed heading next to the corrected section, so a student who knows only the official PDF recognises it. Each correction is checked against the official sources first (docs/exam-results/architecture.md); none is confirmed by the Direction des jurys.",
+    "corrections": [
+      { "session": "2026-2027/1", "printed": "Installateur en sanitaire", "section": "vendeur" }
+    ]
+  },
+  "mergedExams": {
+    "about": "Subjects listed separately in the notification but graded as one exam (same grade for nearly every candidate). The exam's grade is the mean of its parts; a 0 or a missed part still counts. exam: name in the detailed view; label: short name in the student view.",
+    "exams": [
+      { "section": "Assistant en maintenance PC-réseaux", "exam": "Laboratoire + T.P. et méthodes", "label": "Pratique",
+        "subjects": ["Laboratoire", "T.P. et méthodes"] },
+      { "section": "Assistant en maintenance PC-réseaux", "exam": "Structure des ordinateurs + Télécommunication et réseaux", "label": "Théorie",
+        "subjects": ["Structure des ordinateurs et systèmes d'exploitation", "Télécommunication et réseaux"] },
+      { "section": "Cuisinier de collectivité", "exam": "Connaissance des matières + matériel + économat + hygiène", "label": "Théorie",
+        "subjects": ["Connaissance des matières", "Connaissance du matériel", "Economat-Gestion des stocks",
+          "Hygiène-Sécurité du travail-législation"] },
+      { "section": "Cuisinier de collectivité", "exam": "T.P.M. service + Cuisine de collectivité", "label": "Pratique",
+        "subjects": ["T.P.M. service", "T.P.M. Cuisine de collectivité"] },
+      { "section": "Peintre décorateur", "exam": "Cours techniques + T.P. et méthodes", "label": "Option",
+        "subjects": ["Cours techniques", "T.P. et méthodes"] },
+      { "section": "Peintre décorateur", "exam": "Cahiers de charges + styles + dessin + hygiène + T.P.M. + technologie", "label": "Option (ancienne grille)",
+        "subjects": ["Cahiers de charges, métré, devis", "Connaissance des styles, décoration", "Dessin technique - lecture de plans",
+          "Hygiène professionnelle - sécurité", "T.P.M.", "Technologie et connaissance des matériaux"] },
+      { "section": "Carreleur-chapiste", "exam": "Cours techniques + T.P. et méthodes", "label": "Option",
+        "subjects": ["Cours techniques", "T.P. et méthodes"] },
+      { "section": "Maçon", "exam": "Cours techniques + T.P. et méthodes", "label": "Option",
+        "subjects": ["Cours techniques", "T.P. et méthodes"] },
+      { "section": "Auxiliaire administratif d'accueil", "exam": "Bureautique + Techniques commerciales + Techniques d'accueil", "label": "Option",
+        "subjects": ["Bureautique", "Techniques commerciales", "Techniques d'accueil, d'organisation et secrétariat"] },
+      { "section": "vendeur", "exam": "Documents commerciaux + étalage + gestion informatique + secrétariat + vente + T.P.", "label": "Option",
+        "subjects": ["Documents commerciaux", "Etalage", "Gestion informatique", "Secrétariat-bureautique", "Vente", "T.P. Vente"] },
+      { "section": "Electricien installateur en résidentiel", "exam": "Electricité + laboratoire + schémas + T.P. + technologie", "label": "Option",
+        "subjects": ["Electricité", "Laboratoire d’électricité", "Schémas électriques", "T.P. électricité: montage-dépannage", "Technologie appliquée"] },
+      { "section": "Installateur électricien", "exam": "Electricité + T.P. électricité", "label": "Option",
+        "subjects": ["Electricité", "T.P. électricité"] },
+      { "section": "Métallier soudeur", "exam": "Dessin technique + Technique des constructions soudées + Technologie", "label": "Théorie",
+        "subjects": ["Dessin technique", "Technique des constructions soudées", "Technologie"] },
+      { "section": "Restaurateur", "exam": "T.P. Cuisine + T.P. Salle", "label": "Pratique",
+        "subjects": ["T.P. Cuisine", "T.P. Salle"] },
+      { "section": "Restaurateur", "exam": "Technologie du métier : salle + cuisine", "label": "Théorie",
+        "subjects": ["Technologie du métier : salle", "Technologie du métier: cuisine"] },
+      { "section": "Restaurateur", "exam": "Déontologie + Technologie de la cuisine-salle-sommellerie", "label": "Théorie (ancienne grille)",
+        "subjects": ["Déontologie et relations humaines", "Technologie de la cuisine-salle-sommellerie"] }
+    ]
+  }
+}

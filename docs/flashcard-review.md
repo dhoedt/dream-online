@@ -1,6 +1,6 @@
 # Course Material Review: flashcards
 
-Fact-check of every card in `site/_flashcards/acronymes.csv` (119 cards) and `site/_flashcards/questions.csv` (97 cards), reviewed on 2026-11-24.
+Fact-check of every card in `site/_flashcards/acronymes.csv` (119 cards) and `site/_flashcards/questions.csv` (97 cards).
 
 ## Summary Verdict
 

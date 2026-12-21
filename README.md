@@ -3,7 +3,7 @@
 A static website with computer-science lessons and interactive exercises for students, in French.
 Topics so far: subnet masks, the OSI model, installing an operating system, Windows 11 recovery options, plus flashcards for 2 exams, theory and practice, on hardware, software and networking, with keyboard shortcuts in practice.
 
-The site is static: plain HTML, CSS and JavaScript, with no framework and no server-side code. It is built with Eleventy (11ty), installed with npm (D7). Node 22 or later is needed.
+The site is static: plain HTML, CSS and JavaScript, with no framework and no server-side code. It is built with Eleventy (11ty), installed with npm. Node 22 or later is needed.
 
 ## Run
 
@@ -43,9 +43,10 @@ The rules for each folder are in `CONTRIBUTING.md`.
   - [flashcards.njk](site/flashcards.njk): the flashcards page, with its settings screen.
   - [exam-results/](site/exam-results/): the unlisted CESS P results explorer and its data, one CSV per session.
   - [css/](site/css/), [js/](site/js/): shared style and scripts.
+- [data/exam-results/](data/exam-results/): the raw exam results data behind the results explorer: official notifications, extraction and statistics (not published).
 - [eleventy.config.js](eleventy.config.js), [config/](config/): the 11ty build.
 - [docs/architecture.md](docs/architecture.md): pages, shared code, build and deploy.
-- [docs/decisions/](docs/decisions/README.md): what was chosen and why.
+- [docs/decisions.md](docs/decisions.md): what is chosen and why.
 - [docs/roadmap.md](docs/roadmap.md): planned work, in order.
+- [docs/exam-results/](docs/exam-results/README.md): the exam results explorer and its data, a separate project: architecture, updating, metrics, todos.
 - [docs/ideas.md](docs/ideas.md): ideas not evaluated yet.
-- [docs/eleventy-migration.md](docs/eleventy-migration.md): the plan for moving the site to Eleventy.

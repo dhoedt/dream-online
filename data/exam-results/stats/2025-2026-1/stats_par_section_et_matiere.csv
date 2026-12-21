@@ -1,0 +1,121 @@
+section,subject,n_inscrits,n_manques,n_presentes,reussis_>=10,taux_reussite_%,moyenne,mediane,ecart_type,min,max,Q1,Q3,taux_reussite_avec0_%,moyenne_avec0,petit_groupe
+Aide familiale,Formation scientifique,1,0,1,1,100.0,10.0,10.0,,10.0,10.0,10.0,10.0,100.0,10.0,True
+Aide familiale,Français,1,0,1,1,100.0,10.0,10.0,,10.0,10.0,10.0,10.0,100.0,10.0,True
+Aide-soignant/e,Formation scientifique,2,2,0,0,,,,,,,,,0.0,0.0,True
+Aide-soignant/e,Formation sociale et économique,2,2,0,0,,,,,,,,,0.0,0.0,True
+Aide-soignant/e,Français,2,2,0,0,,,,,,,,,0.0,0.0,True
+Assistant en maintenance PC-réseaux,Formation scientifique,279,87,192,70,36.5,8.67,9.0,2.78,1.0,17.0,7.0,10.25,25.1,5.96,False
+Assistant en maintenance PC-réseaux,Formation sociale et économique,248,62,186,150,80.6,12.47,13.0,3.48,2.0,19.0,10.0,15.0,60.5,9.35,False
+Assistant en maintenance PC-réseaux,Français,284,122,162,117,72.2,11.15,11.0,3.0,2.0,18.0,9.0,13.0,41.2,6.36,False
+Assistant en maintenance PC-réseaux,Laboratoire + T.P. et méthodes,263,112,151,42,27.8,7.64,7.0,3.14,2.0,15.0,5.0,10.0,16.0,4.38,False
+Assistant en maintenance PC-réseaux,Mathématique,353,78,275,119,43.3,9.04,9.0,3.85,1.0,17.0,6.0,12.0,33.7,7.05,False
+Assistant en maintenance PC-réseaux,Structure des ordinateurs + Télécommunication et réseaux,274,94,180,41,22.8,7.75,8.0,2.13,4.0,13.0,6.0,9.0,15.0,5.09,False
+Auxiliaire administratif d'accueil,Bureautique + Techniques commerciales + Techniques d'accueil,14,6,8,6,75.0,11.38,10.5,3.74,7.0,17.0,9.5,12.5,42.9,6.5,False
+Auxiliaire administratif d'accueil,Formation scientifique,19,8,11,6,54.5,10.0,10.0,2.49,6.0,14.0,8.5,11.5,31.6,5.79,False
+Auxiliaire administratif d'accueil,Formation sociale et économique,17,4,13,10,76.9,11.85,12.0,3.74,4.0,18.0,10.0,14.0,58.8,9.06,False
+Auxiliaire administratif d'accueil,Français,16,8,8,6,75.0,12.5,12.5,3.3,8.0,17.0,11.0,14.5,37.5,6.25,False
+Auxiliaire administratif d'accueil,Langue moderne I - Anglais (4h),16,7,9,4,44.4,9.44,9.0,3.81,5.0,17.0,7.0,11.0,25.0,5.31,False
+Auxiliaire administratif d'accueil,Langue moderne I - Néerlandais (4h),5,5,0,0,,,,,,,,,0.0,0.0,True
+Boucher - Charcutier,Formation scientifique,2,0,2,1,50.0,8.0,8.0,4.24,5.0,11.0,6.5,9.5,50.0,8.0,True
+Boucher - Charcutier,Formation sociale et économique,2,1,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,50.0,6.5,True
+Boucher - Charcutier,Français,2,1,1,0,0.0,5.0,5.0,,5.0,5.0,5.0,5.0,0.0,2.5,True
+Boucher - Charcutier,T.P. boucherie-charcuterie,2,2,0,0,,,,,,,,,0.0,0.0,True
+Boucher - Charcutier,Technologie,1,1,0,0,,,,,,,,,0.0,0.0,True
+Boulanger - Pâtissier,Formation scientifique,17,10,7,2,28.6,6.43,5.0,3.21,4.0,12.0,4.5,7.5,11.8,2.65,False
+Boulanger - Pâtissier,Formation sociale et économique,15,7,8,3,37.5,9.75,9.0,3.88,5.0,16.0,6.75,13.0,20.0,5.2,False
+Boulanger - Pâtissier,Français,17,13,4,3,75.0,10.0,11.0,3.46,5.0,13.0,9.5,11.5,17.6,2.35,True
+Boulanger - Pâtissier,T.P. boulangerie-pâtisserie,13,12,1,0,0.0,7.0,7.0,,7.0,7.0,7.0,7.0,0.0,0.54,True
+Boulanger - Pâtissier,Technologie,13,10,3,1,33.3,7.33,4.0,7.57,2.0,16.0,3.0,10.0,7.7,1.69,True
+Carreleur-chapiste,Cours techniques + T.P. et méthodes,4,2,2,0,0.0,8.0,8.0,0.0,8.0,8.0,8.0,8.0,0.0,4.0,True
+Carreleur-chapiste,Formation scientifique,5,5,0,0,,,,,,,,,0.0,0.0,True
+Carreleur-chapiste,Formation sociale et économique,4,4,0,0,,,,,,,,,0.0,0.0,True
+Carreleur-chapiste,Français,5,5,0,0,,,,,,,,,0.0,0.0,True
+Carrossier,Formation scientifique,1,0,1,0,0.0,9.0,9.0,,9.0,9.0,9.0,9.0,0.0,9.0,True
+Carrossier,Français,1,0,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,100.0,13.0,True
+Coiffeur,Formation scientifique,10,2,8,5,62.5,9.5,10.5,2.45,6.0,12.0,7.0,11.25,50.0,7.6,False
+Coiffeur,Formation sociale et économique,8,2,6,5,83.3,13.0,12.5,3.63,9.0,19.0,10.5,14.5,62.5,9.75,False
+Coiffeur,Français,7,1,6,4,66.7,12.5,12.5,3.21,9.0,17.0,9.75,14.5,57.1,10.71,False
+Coiffeur,T. P. Coiffure,2,2,0,0,,,,,,,,,0.0,0.0,True
+Coiffeur,Technologie,2,2,0,0,,,,,,,,,0.0,0.0,True
+Conducteur poids lourds,Formation scientifique,1,0,1,0,0.0,8.0,8.0,,8.0,8.0,8.0,8.0,0.0,8.0,True
+Conducteur poids lourds,Formation sociale et économique,1,0,1,1,100.0,14.0,14.0,,14.0,14.0,14.0,14.0,100.0,14.0,True
+Conducteur poids lourds,Français,1,0,1,0,0.0,9.0,9.0,,9.0,9.0,9.0,9.0,0.0,9.0,True
+Conducteur poids lourds,LM2 Anglais,1,0,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,100.0,13.0,True
+Conducteur poids lourds,Organisation et législation du transport routier,1,0,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,100.0,13.0,True
+Conducteur poids lourds,T.P. et méthodes,1,0,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,100.0,13.0,True
+Conducteur poids lourds,Technologie du métier,1,0,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,100.0,13.0,True
+Cuisinier de collectivité,Connaissance des matières + matériel + économat + hygiène,48,22,26,10,38.5,9.19,8.0,2.93,5.0,16.0,7.0,10.75,20.8,4.98,False
+Cuisinier de collectivité,Formation scientifique,53,19,34,6,17.6,8.18,8.0,2.69,5.0,15.0,6.0,9.0,11.3,5.25,False
+Cuisinier de collectivité,Formation sociale et économique,37,13,24,19,79.2,11.54,11.0,3.15,6.0,18.0,10.0,13.25,51.4,7.49,False
+Cuisinier de collectivité,Français,46,27,19,18,94.7,13.21,13.0,2.78,6.0,18.0,12.0,15.0,39.1,5.46,False
+Cuisinier de collectivité,T.P.M. service + Cuisine de collectivité,60,44,16,13,81.2,11.25,12.0,3.7,2.0,16.0,11.0,13.25,21.7,3.0,False
+Ebéniste,Connaissance des styles,1,1,0,0,,,,,,,,,0.0,0.0,True
+Ebéniste,Dessin technique,1,1,0,0,,,,,,,,,0.0,0.0,True
+Ebéniste,Formation scientifique,1,1,0,0,,,,,,,,,0.0,0.0,True
+Ebéniste,Formation sociale et économique,1,1,0,0,,,,,,,,,0.0,0.0,True
+Ebéniste,Français,1,1,0,0,,,,,,,,,0.0,0.0,True
+Ebéniste,T.P. et méthodes,1,1,0,0,,,,,,,,,0.0,0.0,True
+Ebéniste,Technologie et connaissance des matériaux,1,1,0,0,,,,,,,,,0.0,0.0,True
+Installateur électricien,Electricité + T.P. électricité,3,2,1,1,100.0,14.0,14.0,,14.0,14.0,14.0,14.0,33.3,4.67,True
+Installateur électricien,Formation scientifique,7,3,4,2,50.0,9.5,10.0,2.65,6.0,12.0,8.25,11.25,28.6,5.43,True
+Installateur électricien,Formation sociale et économique,7,3,4,3,75.0,14.25,15.5,4.5,8.0,18.0,12.5,17.25,42.9,8.14,True
+Installateur électricien,Français,7,5,2,2,100.0,14.5,14.5,0.71,14.0,15.0,14.25,14.75,28.6,4.14,True
+Installateur électricien,Mathématique,8,5,3,2,66.7,10.33,10.0,3.51,7.0,14.0,8.5,12.0,25.0,3.88,True
+Maçon,Cours techniques + T.P. et méthodes,3,2,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,33.3,5.33,True
+Maçon,Formation scientifique,4,2,2,1,50.0,7.5,7.5,3.54,5.0,10.0,6.25,8.75,25.0,3.75,True
+Maçon,Formation sociale et économique,3,1,2,1,50.0,8.5,8.5,3.54,6.0,11.0,7.25,9.75,33.3,5.67,True
+Maçon,Français,4,2,2,1,50.0,10.5,10.5,3.54,8.0,13.0,9.25,11.75,25.0,5.25,True
+Menuisier d'intérieur et d'extérieur,Formation scientifique,1,0,1,0,0.0,8.0,8.0,,8.0,8.0,8.0,8.0,0.0,8.0,True
+Menuisier d'intérieur et d'extérieur,Formation sociale et économique,1,0,1,1,100.0,10.0,10.0,,10.0,10.0,10.0,10.0,100.0,10.0,True
+Menuisier d'intérieur et d'extérieur,Français,1,0,1,1,100.0,17.0,17.0,,17.0,17.0,17.0,17.0,100.0,17.0,True
+Monteur en chauffage et sanitaire,Electricité appliquée,2,2,0,0,,,,,,,,,0.0,0.0,True
+Monteur en chauffage et sanitaire,Formation scientifique,2,2,0,0,,,,,,,,,0.0,0.0,True
+Monteur en chauffage et sanitaire,Formation sociale et économique,2,2,0,0,,,,,,,,,0.0,0.0,True
+Monteur en chauffage et sanitaire,Français,2,2,0,0,,,,,,,,,0.0,0.0,True
+Monteur en chauffage et sanitaire,T.P. Chauffage,2,2,0,0,,,,,,,,,0.0,0.0,True
+Monteur en chauffage et sanitaire,T.P. sanitaire,2,2,0,0,,,,,,,,,0.0,0.0,True
+Monteur en chauffage et sanitaire,Techniques de chauffage,2,2,0,0,,,,,,,,,0.0,0.0,True
+Monteur en chauffage et sanitaire,Technologie sanitaire,2,2,0,0,,,,,,,,,0.0,0.0,True
+Mécanicien d'entretien,Dessin technique et technologique,5,4,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,20.0,3.2,True
+Mécanicien d'entretien,Formation scientifique,10,9,1,1,100.0,12.0,12.0,,12.0,12.0,12.0,12.0,10.0,1.2,True
+Mécanicien d'entretien,Formation sociale et économique,10,8,2,0,0.0,9.0,9.0,0.0,9.0,9.0,9.0,9.0,0.0,1.8,True
+Mécanicien d'entretien,Français,9,7,2,1,50.0,9.0,9.0,1.41,8.0,10.0,8.5,9.5,11.1,2.0,True
+Mécanicien d'entretien,Mathématique,8,7,1,1,100.0,14.0,14.0,,14.0,14.0,14.0,14.0,12.5,1.75,True
+Mécanicien d'entretien,Mécanique,5,4,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,20.0,3.2,True
+Mécanicien d'entretien,"T.P. mécanique: MO, usinage, ajustage, CNC, FAO, maintenance, montage, démontage",5,4,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,20.0,3.6,True
+Mécanicien d'entretien,T.P. électricité,5,4,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,20.0,3.6,True
+Mécanicien d'entretien automobile,Formation scientifique,1,0,1,0,0.0,7.0,7.0,,7.0,7.0,7.0,7.0,0.0,7.0,True
+Mécanicien d'entretien automobile,Formation sociale et économique,1,0,1,1,100.0,16.0,16.0,,16.0,16.0,16.0,16.0,100.0,16.0,True
+Mécanicien d'entretien automobile,Français,1,0,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,100.0,13.0,True
+Mécanicien d'entretien automobile,Mathématique,2,0,2,1,50.0,9.0,9.0,1.41,8.0,10.0,8.5,9.5,50.0,9.0,True
+Métallier soudeur,Dessin technique + Technique des constructions soudées + Technologie,3,2,1,1,100.0,13.0,13.0,,13.0,13.0,13.0,13.0,33.3,4.33,True
+Métallier soudeur,Formation scientifique,2,2,0,0,,,,,,,,,0.0,0.0,True
+Métallier soudeur,Formation sociale et économique,3,3,0,0,,,,,,,,,0.0,0.0,True
+Métallier soudeur,Français,4,2,2,2,100.0,12.0,12.0,1.41,11.0,13.0,11.5,12.5,50.0,6.0,True
+Métallier soudeur,Mathématique,3,2,1,0,0.0,8.0,8.0,,8.0,8.0,8.0,8.0,0.0,2.67,True
+Métallier soudeur,T.P. construction métalliques-soudages,3,2,1,1,100.0,18.0,18.0,,18.0,18.0,18.0,18.0,33.3,6.0,True
+Ouvrier qualifié en horticulture,Formation scientifique,1,0,1,1,100.0,10.0,10.0,,10.0,10.0,10.0,10.0,100.0,10.0,True
+Ouvrier qualifié en horticulture,Formation sociale et économique,1,0,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,100.0,11.0,True
+Ouvrier qualifié en horticulture,Français,1,1,0,0,,,,,,,,,0.0,0.0,True
+Peintre décorateur,Cours techniques + T.P. et méthodes,67,40,27,9,33.3,9.22,7.0,4.86,3.0,18.0,5.5,12.0,13.4,3.72,False
+Peintre décorateur,Formation scientifique,63,36,27,6,22.2,7.41,7.0,2.56,3.0,13.0,5.0,9.0,9.5,3.17,False
+Peintre décorateur,Formation sociale et économique,54,23,31,24,77.4,11.42,11.0,3.27,3.0,16.0,10.0,14.0,44.4,6.56,False
+Peintre décorateur,Français,54,41,13,7,53.8,10.77,11.0,3.32,6.0,17.0,9.0,13.0,13.0,2.59,False
+Puériculteur,Formation scientifique,1,1,0,0,,,,,,,,,0.0,0.0,True
+Puériculteur,Formation sociale et économique,1,1,0,0,,,,,,,,,0.0,0.0,True
+Puériculteur,Français,1,1,0,0,,,,,,,,,0.0,0.0,True
+Restaurateur,Formation scientifique,12,9,3,1,33.3,8.0,9.0,3.61,4.0,11.0,6.5,10.0,8.3,2.0,True
+Restaurateur,Formation sociale et économique,11,6,5,4,80.0,9.0,11.0,4.53,1.0,12.0,10.0,11.0,36.4,4.09,False
+Restaurateur,Français,12,10,2,1,50.0,9.5,9.5,3.54,7.0,12.0,8.25,10.75,8.3,1.58,True
+Restaurateur,Langue moderne I - Anglais,10,9,1,0,0.0,7.0,7.0,,7.0,7.0,7.0,7.0,0.0,0.7,True
+Restaurateur,Langue moderne I - Néerlandais,3,2,1,1,100.0,11.0,11.0,,11.0,11.0,11.0,11.0,33.3,3.67,True
+Restaurateur,T.P. Cuisine + T.P. Salle,8,7,1,0,0.0,5.0,5.0,,5.0,5.0,5.0,5.0,0.0,0.62,True
+Restaurateur,Technologie du métier : salle + cuisine,8,6,2,1,50.0,11.0,11.0,5.66,7.0,15.0,9.0,13.0,12.5,2.75,True
+Soins de beauté,Formation scientifique,1,0,1,1,100.0,10.0,10.0,,10.0,10.0,10.0,10.0,100.0,10.0,True
+Soins de beauté,Français,1,0,1,0,0.0,4.0,4.0,,4.0,4.0,4.0,4.0,0.0,4.0,True
+vendeur,Documents commerciaux + étalage + gestion informatique + secrétariat + vente + T.P.,1,1,0,0,,,,,,,,,0.0,0.0,True
+vendeur,Formation scientifique,9,2,7,3,42.9,8.29,9.0,2.43,5.0,11.0,6.5,10.0,33.3,6.44,False
+vendeur,Formation sociale et économique,10,4,6,5,83.3,11.5,12.5,4.59,3.0,16.0,11.0,14.0,50.0,6.9,False
+vendeur,Français,10,4,6,6,100.0,12.83,12.5,2.48,10.0,17.0,11.25,13.75,60.0,7.7,False
+vendeur,Langue moderne I - Anglais,9,5,4,2,50.0,10.0,9.5,3.92,6.0,15.0,7.5,12.0,22.2,4.44,True
+vendeur,Langue moderne I - Néerlandais,1,0,1,0,0.0,7.0,7.0,,7.0,7.0,7.0,7.0,0.0,7.0,True

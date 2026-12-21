@@ -4,6 +4,11 @@
 
 # Installed packages
 /node_modules/
+/data/exam-results/.venv/
+__pycache__/
+
+# Local settings
+/.claude/settings.local.json
 
 # Editor settings
 /.vscode/

@@ -29,16 +29,11 @@ After the prefix, the title's first letter is lowercased, unless the title start
 
 ### Exam results
 
-`exam-results/index.njk` is an interactive explorer of the CESS P exam results, at `exam-results/` (D10). It is unlisted: it has no tag, so no home page tab links to it, and it carries `<meta name="robots" content="noindex">`.
-
-- It is a full HTML document with its own inline CSS and script. It does not extend the layout and does not load `css/style.css`: the shared style sets `body`, `main`, `h1` and form controls, which would break its design. It has no back link.
-- It fetches one CSV per session, `exam-results/data/<session>/resultats_extraits.csv`, by a path relative to the page. The `SESSIONS` list at the top of its script names the sessions, newest first; the first is the default. If a fetch fails, the page offers to pick the CSV file by hand.
-- The CSVs hold each candidate's registration number (matricule) with their grades, and are published as they are.
-- The page is a copy of `explorer.html` from the `dyl-exam-results` project, with 4 edits: the data path (`data/<session>/` instead of `data/out/<session>/`), the `noindex` tag, a load error message without the local server instructions, and subject bars that always use the 0–20 scale. On that scale each subject shows the mean of the students present and the 10/20 line, with their legend, even when no matricule is entered; a matricule adds the student's grade.
+The exam results explorer (`exam-results/`) is documented in `docs/exam-results/` (Architecture).
 
 ### Flashcards
 
-The cards come from 2 master CSV files in `_flashcards/` (D8), which is not published:
+The cards come from 2 master CSV files in `_flashcards/`, which is not published:
 
 | File | Holds |
 |---|---|
@@ -52,7 +47,7 @@ The cards come from 2 master CSV files in `_flashcards/` (D8), which is not publ
 - **Card text.** `Front`, `Back` and `Extra` are escaped, then `<br>` and line breaks give `<br>`, `<b>` gives `<strong>`, and `` `text` `` gives `<code>`. `Importance` is not used.
 - **Checks.** Rows with no `Front`, `Back` and `Extra` are skipped. These fail the build, naming the file and the line: text with U+FFFD (a file saved as Windows-1252), a quote not closed, a header that is not exactly the 5 columns, a row with another number of fields, an empty `Front` or `Back`, a `Matiere` not in `flashcards.json`, a category in an exam that is not in `categories`, a `Front` repeated in a subject of one source, any other markup, or a backtick not closed.
 
-`flashcards.njk` is one page at `flashcards/`, tagged `flashcards` (D9). Every card is written into the page as a hidden list, with its subject and source, so the page needs no request. Its inline script has 2 screens.
+`flashcards.njk` is one page at `flashcards/`, tagged `flashcards`. Every card is written into the page as a hidden list, with its subject and source, so the page needs no request. Its inline script has 2 screens.
 
 The settings screen comes first:
 
@@ -82,7 +77,7 @@ The study screen shows one card at a time, with its origin above it:
 | `_includes/partials/` | the layout, the home page | the back link, one home page tab |
 | `_includes/icons/` | pages, through `{% icon "name" %}` | one SVG file per icon |
 
-Scripts are plain `<script>` files, not modules (D6).
+Scripts are plain `<script>` files, not modules.
 
 The `icon` shortcode (`config/icon.js`) inlines `_includes/icons/<name>.svg`. A second argument adds attributes to the `<svg>` tag: `{% icon "eye", 'class="icon-closed"' %}`. An unknown name fails the build.
 
@@ -92,7 +87,7 @@ Eleventy (11ty) builds the site from `site/`, in the working tree. `npm run buil
 
 1. Pages are rendered with Nunjucks.
 2. Cache busting: the `asset_url` filter (`config/asset-url.js`) turns a path from the site root (`'js/common.js'`) into a path from the page, with `?v=<first 10 hex characters of the file's SHA-256>` appended. A file's version changes only when its content does. A missing file fails the build.
-3. Asset files are copied by extension (`css`, `js`, `png`, `jpg`, `svg`, `webp`, `ico`, `csv`). Top-level `_`-prefixed folders (`_includes/`, `_data/`, `_flashcards/`) are not published.
+3. Asset files are copied by extension (`css`, `js`, `png`, `jpg`, `svg`, `webp`, `ico`, `csv`, `json`). Top-level `_`-prefixed folders (`_includes/`, `_data/`, `_flashcards/`) are not published.
 
 11ty does not empty its output folder, so a local `dist/` keeps files from earlier builds. A release on the server starts empty.
 

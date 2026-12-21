@@ -1,0 +1,31 @@
+section,candidats,reussite,ajournement,absent_ou_zero,taux_reussite_%,presents_tout,taux_reussite_presents_%,petit_groupe
+Assistant en maintenance PC-réseaux,442,62,380,242,14.0,200,31.0,False
+Peintre décorateur,131,12,119,84,9.2,47,25.5,False
+Cuisinier de collectivité,85,11,74,63,12.9,22,50.0,False
+Auxiliaire administratif d'accueil,36,16,20,14,44.4,22,72.7,False
+Restaurateur,20,1,19,17,5.0,3,33.3,False
+vendeur,16,4,12,9,25.0,7,57.1,False
+Installateur électricien,10,0,10,9,0.0,1,0.0,False
+Boulanger - Pâtissier,9,0,9,8,0.0,1,0.0,False
+Carreleur-chapiste,5,2,3,2,40.0,3,66.7,False
+Puériculteur,4,1,3,3,25.0,1,100.0,True
+Coiffeur,4,1,3,1,25.0,3,33.3,True
+Menuisier d'intérieur et d'extérieur,3,0,3,3,0.0,0,,True
+Ebéniste,3,1,2,1,33.3,2,50.0,True
+Monteur en chauffage et sanitaire,3,1,2,2,33.3,1,100.0,True
+Mécanicien d'entretien automobile,3,0,3,2,0.0,1,0.0,True
+Mécanicien d'entretien,3,0,3,3,0.0,0,,True
+Maçon,2,1,1,1,50.0,1,100.0,True
+Métallier soudeur,2,0,2,1,0.0,1,0.0,True
+Ouvrier qualifié en horticulture,2,1,1,0,50.0,2,50.0,True
+Aide-soignant/e,2,1,1,1,50.0,1,100.0,True
+Conducteur poids lourds,2,0,2,1,0.0,1,0.0,True
+Conducteur d’engins de chantier,1,0,1,0,0.0,1,0.0,True
+Carrossier,1,1,0,0,100.0,1,100.0,True
+Boucher - Charcutier,1,0,1,1,0.0,0,,True
+Assistant en soins animaliers,1,1,0,0,100.0,1,100.0,True
+Assistant en décoration,1,0,1,0,0.0,1,0.0,True
+Aide familiale,1,0,1,1,0.0,0,,True
+Mécanicien en cycles,1,1,0,0,100.0,1,100.0,True
+Soins de beauté,1,0,1,1,0.0,0,,True
+TOTAL,795,118,677,470,14.8,325,36.3,False
