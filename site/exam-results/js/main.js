@@ -288,6 +288,17 @@ function buildFilters() {
     syncControls();
     renderAll();
   });
+
+  // Phones: the Notes and Groupes rows are folded, unless one of their settings is already changed
+  const moreFilters = document.getElementById('more-filters');
+  const setFilterRowsOpen = open => {
+    moreFilters.setAttribute('aria-expanded', String(open));
+    document.getElementById('filter-rows').classList.toggle('open', open);
+  };
+  moreFilters.addEventListener('click', () => setFilterRowsOpen(moreFilters.getAttribute('aria-expanded') !== 'true'));
+  const defaults = defaultState();
+  setFilterRowsOpen(!sameSelection(state.types, defaults.types) || state.showGeneral !== defaults.showGeneral
+    || state.metric !== defaults.metric || state.minGroup !== defaults.minGroup);
   syncControls();
 }
 

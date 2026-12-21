@@ -56,7 +56,7 @@
     <details class="other-sessions" id="other-sessions">
       <summary title="Choisir une autre session">
         <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
-        <span>Session <b id="session-name"></b></span>
+        <span><span class="session-word">Session </span><b id="session-name"></b></span>
         <svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
       </summary>
       <div class="session-menu" id="session-menu">
@@ -82,6 +82,8 @@
       <label class="with-icon filter-item"><svg class="icon"><use href="#i-user-check"/></svg>
         <select class="field" id="filter-attendance" aria-label="Présence aux examens"></select></label>
     </div>
+    <button class="link-button with-label more-filters" id="more-filters" type="button" aria-expanded="false" aria-controls="filter-rows"><svg class="icon chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>Notes et groupes</button>
+    <div class="filter-rows" id="filter-rows">
     <div class="filter-row" role="group" aria-labelledby="row-grades">
       <span class="row-label" id="row-grades">Notes</span>
       <div class="control"><span class="caption">Types d’inscription</span>
@@ -97,6 +99,7 @@
       <label class="control"><span class="caption">Taille min. d’un groupe</span>
         <input class="field" id="filter-min" type="number" min="1" max="500" step="1" value="5">
       </label>
+    </div>
     </div>
     <div class="filter-status">
       <span class="summary-line" id="summary-line" role="status"></span>

@@ -720,6 +720,7 @@ function renderHeatmap(view) {
     },
     chart: body => {
       const scroll = htmlEl('div', { className: 'heat-scroll' }, body);
+      markScrollMore(scroll);
       const table = htmlEl('table', { className: 'heat' }, scroll);
       const headRow = htmlEl('tr', {}, htmlEl('thead', {}, table));
       htmlEl('th', {}, headRow);

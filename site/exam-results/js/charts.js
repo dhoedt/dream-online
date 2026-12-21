@@ -80,8 +80,17 @@ function isPanelHidden(panelId) {
   return state.hiddenPanels.has(panelId);
 }
 
+// Fades the right edge of a horizontal scroll area while part of its content is hidden there.
+// Every resize renders the page again, so only scrolling needs a listener.
+function markScrollMore(scroll) {
+  const update = () => scroll.classList.toggle('scroll-more', scroll.scrollLeft + scroll.clientWidth < scroll.scrollWidth - 1);
+  scroll.addEventListener('scroll', update, { passive: true });
+  requestAnimationFrame(update);
+}
+
 function renderDataTable(container, columns, rows) {
   const scroll = htmlEl('div', { className: 'table-scroll' }, container);
+  markScrollMore(scroll);
   const table = htmlEl('table', { className: 'data' }, scroll);
   const headRow = htmlEl('tr', {}, htmlEl('thead', {}, table));
   for (const column of columns) htmlEl('th', { className: column.numeric ? 'num' : '', text: column.label, attrs: { scope: 'col' } }, headRow);

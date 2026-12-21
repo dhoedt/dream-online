@@ -114,6 +114,17 @@ h2 { font-size: 16px; margin: 0; font-weight: 620; }
   #back-to-latest { display: none; }
   .view-button .view-label { display: none; }
   .view-button { min-width: 36px; padding: 0; }
+  /* The session button gives up its "Session" word, then shrinks, so the view and theme buttons stay on its row */
+  .other-sessions { min-width: 0; }
+  .other-sessions > summary { max-width: 100%; gap: 6px; padding: 0 10px; }
+  .other-sessions > summary > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .other-sessions .session-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .page-head { flex-wrap: nowrap; }
+  body[data-view="student"] .page-head:has(#section-picker:not([hidden])) { flex-wrap: wrap; }
+}
+/* The smallest phones: the calendar icon makes room for the whole session name */
+@media (max-width: 380px) {
+  .other-sessions > summary > .icon:first-child { display: none; }
 }
 /* Student view: section figures and the matricule search; detailed view: filters and every panel */
 body[data-view="student"] .advanced-only { display: none !important; }
@@ -191,6 +202,8 @@ select.field { appearance: none; -webkit-appearance: none; padding-right: 32px; 
   .filters { position: static; }
 }
 body[data-view="advanced"] .filters { position: static; }
+/* Shown on phones only */
+.link-button.more-filters { display: none; }
 /* Phones: the list menus open as a sheet at the bottom of the screen */
 @media (max-width: 600px) {
   .wrap { padding: 0 12px; }
@@ -205,12 +218,17 @@ body[data-view="advanced"] .filters { position: static; }
   .multi .menu-bottom { display: block; }
   .multi .menu-bottom button { width: 100%; min-height: 44px; border: 0; border-radius: 8px; background: var(--series-1); color: #ffffff; font-weight: 600; cursor: pointer; }
   .control { width: 100%; justify-content: space-between; }
+  /* The Notes and Groupes rows fold behind a button, so the first figures come sooner */
+  .link-button.more-filters { display: inline-flex; margin: 0 0 8px -8px; }
+  .more-filters[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+  .filter-rows:not(.open) { display: none; }
 }
 /* Touch screens: larger targets */
 @media (pointer: coarse) {
   .field, .multi > summary { min-height: 44px; }
   .icon-button { width: 44px; height: 44px; }
-  .multi .option { min-height: 44px; }
+  .multi .option, .session-menu button { min-height: 44px; }
+  .session-menu button { align-items: center; }
   .switch, .filter-row > .switch { min-height: 44px; }
 }
 /* Touch screens wide enough to keep the row label beside the fields: same height as the fields */
@@ -366,7 +384,10 @@ table.heat td.cell { cursor: default; }
 table.heat td.cell:hover, table.heat td.cell:focus-visible { outline: 2px solid var(--ink); outline-offset: -1px; }
 table.heat td.empty { background: var(--empty-cell); }
 .scale-legend { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; color: var(--ink-2); flex-wrap: wrap; }
-.scale-bar { width: 220px; height: 10px; border-radius: 5px; }
+/* The bar shrinks on narrow cards, so its end value stays on its row */
+.scale-bar { flex: 1 1 80px; max-width: 220px; height: 10px; border-radius: 5px; }
+/* A table wider than its card: the right edge fades while there is more to scroll to */
+.scroll-more { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
 
 /* Data tables */
 .table-scroll { overflow-x: auto; }
@@ -564,4 +585,7 @@ table.data.my-grades .grade { font-weight: 600; }
 .to-pass { margin-top: 10px; }
 @media (max-width: 640px) {
   table.data.my-grades .section-col { display: none; }
+  /* The chart above the table already lists each subject's courses: the subject column keeps its width */
+  table.data.my-grades .parts { display: none; }
+  table.data.my-grades td, table.data.my-grades th { padding-left: 6px; padding-right: 6px; }
 }

@@ -19,6 +19,7 @@ How the exam results explorer and its raw data are built. Site paths are relativ
 
 - It fetches one JSON file per session, `exam-results/data/<session>.json`, by a path relative to the page. `prepare.py` writes them (The raw data). The `SESSIONS` list at the top of `core.js` names the sessions, newest first; the first is the default.
 - The browser only filters and counts. The cleaning and merging is done once, in Python, and so are the student view's figures, which no filter changes.
+- On phones (600px wide or less), the detailed view folds the Notes and Groupes rows of the filter bar behind a « Notes et groupes » button, so the first figures come sooner. The rows start open when one of their settings differs from its default, so a shared link never hides a changed setting.
 - The data files hold each candidate's registration number (matricule) with their grades, so that a candidate can find their own results. The owner confirmed that publishing them is allowed: the notifications are public on jurys.cfwb.be.
 - The page started as a copy of `explorer.html` from the `dyl-exam-results` project. It is changed here only, and never copied again: a fix made there is not here.
 - The page has not been shared with students, parents or teachers. Until it is, its URL hash format and its data formats can change without keeping old links working.

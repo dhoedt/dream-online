@@ -378,8 +378,9 @@ function renderMyGrades(figures, candidate) {
   const scroll = htmlEl('div', { className: 'table-scroll' }, container);
   const table = htmlEl('table', { className: 'data my-grades' }, scroll);
   const headRow = htmlEl('tr', {}, htmlEl('thead', {}, table));
-  for (const [label, numeric] of [['Matière', false], ['Votre résultat', false], ['Réussite dans l’option', true], ['Moyenne de l’option', true]]) {
-    htmlEl('th', { className: numeric ? 'num' : '', text: label, attrs: { scope: 'col' } }, headRow);
+  // The option's mean is hidden on phones (section-col): the chart above the table gives it
+  for (const [label, className] of [['Matière', ''], ['Votre résultat', ''], ['Réussite dans l’option', 'num'], ['Moyenne de l’option', 'num section-col']]) {
+    htmlEl('th', { className, text: label, attrs: { scope: 'col' } }, headRow);
   }
   const body = htmlEl('tbody', {}, table);
   let hasAsterisk = false;
@@ -396,7 +397,7 @@ function renderMyGrades(figures, candidate) {
       const taken = subject?.taken || 0;
       htmlEl('td', { className: 'num', text: taken ? formatTickPercent(subject.passes / taken) : '–',
         attrs: { title: taken ? `${formatCount(subject.passes)} réussis sur ${formatCount(taken)} examens présentés` : 'Aucun examen présenté à cette session dans l’option' } }, line);
-      htmlEl('td', { className: 'num', text: taken ? `${meanFormat.format(subject.mean)}/20` : '–' }, line);
+      htmlEl('td', { className: 'num section-col', text: taken ? `${meanFormat.format(subject.mean)}/20` : '–' }, line);
     }
   }
   note.hidden = !hasAsterisk;
