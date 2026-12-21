@@ -16,13 +16,12 @@ const SESSIONS = [
 const requestedSession = new URLSearchParams(location.hash.slice(1)).get('session');
 const currentSession = SESSIONS.find(session => session.id === requestedSession) || SESSIONS[0];
 const dataUrl = session => `data/${session.id}.json`;
-// Sections this explorer focuses on: selected by default and listed first in the section filter
+// Sections this explorer focuses on: listed first in the section filter
 const FOCUS_SECTIONS = ['Assistant en maintenance PC-réseaux', 'Cuisinier de collectivité'];
 const PASSED = 'Réussite';
 const NOT_PRESENT = 'Ne présente pas';
-// The jury's pass mark: the student view, the option figures and the subjects that block the diploma use it,
-// whatever the « Seuil de réussite » setting
-const DEFAULT_PASS_MARK = 10;
+// The jury's pass mark, out of 20: every figure of the page uses it
+const PASS_MARK = 10;
 // Near misses: grades from this many points under the pass mark up to just under it
 const NEAR_MISS_RANGE = 2;
 const MATRICULE_LENGTH = 13;
@@ -48,12 +47,12 @@ const PANELS = [
   { id: 'overview', label: 'Vue d’ensemble', title: 'Vue d’ensemble', icon: 'dashboard' },
   { id: 'timeline', label: 'Évolution', title: 'D’une session à l’autre', icon: 'trend' },
   { id: 'histogram', label: 'Répartition des notes', title: 'Répartition des notes', icon: 'chart' },
-  { id: 'sections', label: 'Sections', title: 'Sections', icon: 'layers' },
+  { id: 'sections', label: 'Options', title: 'Options', icon: 'layers' },
   { id: 'subjects', label: 'Matières', title: 'Matières', icon: 'book' },
-  { id: 'heatmap', label: 'Section × matière', title: 'Matières communes à plusieurs sections', icon: 'grid' },
+  { id: 'heatmap', label: 'Option × matière', title: 'Matières communes à plusieurs options', icon: 'grid' },
   { id: 'absences', label: 'Absences par examen', title: 'Absents à chaque examen', icon: 'user-x' },
   { id: 'blocking', label: 'Matières bloquantes', title: 'Matières qui bloquent le diplôme', icon: 'ban' },
-  { id: 'option', label: 'Option', title: 'Épreuves d’option', icon: 'tag' },
+  { id: 'option', label: 'Épreuves d’option', title: 'Épreuves d’option', icon: 'tag' },
 ];
 
 // denominator: which count the minimum group size applies to
@@ -63,19 +62,28 @@ const METRICS = {
   mean: { label: 'Note moyenne', kind: 'grade', denominator: 'grades' },
   median: { label: 'Note médiane', kind: 'grade', denominator: 'grades' },
 };
-const DENOMINATOR_LABELS = { grades: 'notes', candidates: 'candidats', satEveryExamCount: 'candidats présents à tous les examens' };
-
-// Measures the timeline can plot; denominator: which count the minimum group size applies to
-const TIMELINE_MEASURES = {
-  diplomaRate: { label: 'Taux de diplômés', kind: 'rate', denominator: 'candidates' },
-  satEveryExamDiplomaRate: { label: 'Taux de diplômés (présents à tous les examens)', kind: 'rate', denominator: 'satEveryExamCount' },
-  absentOrZeroShare: { label: 'Absents à au moins un examen', kind: 'rate', denominator: 'candidates' },
-  subjectPass: { label: 'Matières réussies', kind: 'rate', denominator: 'grades' },
-  mean: { label: 'Note moyenne', kind: 'grade', denominator: 'grades' },
-  candidates: { label: 'Candidats', kind: 'count', denominator: 'candidates' },
+const DENOMINATOR_LABELS = { grades: 'notes', generalGrades: 'notes de cours généraux', tradeGrades: 'notes d’épreuves d’option', candidates: 'candidats', satEveryExamCount: 'candidats présents à tous les examens' };
+// The short unit of each denominator, singular and plural, for a group size such as « 412 notes »
+const DENOMINATOR_UNITS = {
+  grades: ['note', 'notes'], generalGrades: ['note', 'notes'], tradeGrades: ['note', 'notes'],
+  candidates: ['candidat', 'candidats'], satEveryExamCount: ['présent à tous les examens', 'présents à tous les examens'],
 };
-// One line per section: categorical slots in their fixed order, so at most this many sections
-const SERIES_COLORS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)'];
+
+// Measures the timeline can plot, all rates so that several share one axis; denominator: which count the minimum
+// group size applies to; footnote: what the asterisk of the label means, shown under the chart (as on the student view).
+// Each measure keeps the colour of its place in this list
+const TIMELINE_MEASURES = {
+  satEveryExamDiplomaRate: { label: 'Taux de diplômés*', kind: 'rate', denominator: 'satEveryExamCount',
+    footnote: 'Seuls les candidats présents à tous les examens sont comptés.' },
+  absentOrZeroShare: { label: 'Absents à au moins un examen', kind: 'rate', denominator: 'candidates' },
+  // Trade and general courses apart: blended, their pass rate follows the diploma rate and hides which of them moved
+  tradeSubjectPass: { label: 'Épreuves d’option réussies', kind: 'rate', denominator: 'tradeGrades' },
+  generalSubjectPass: { label: 'Cours généraux réussis', kind: 'rate', denominator: 'generalGrades' },
+};
+// The timeline's breakdowns other than 'none', with their value in the URL hash (`split`)
+const TIMELINE_BREAKDOWN_KEYS = { sections: 'sections', generalCourses: 'courses', tradeCourses: 'exams' };
+// One line per section or general course: categorical slots in their fixed order, so at most this many lines
+const SERIES_COLORS = ['var(--series-1)', 'var(--series-2)', 'var(--series-3)', 'var(--series-4)', 'var(--series-5)', 'var(--series-6)', 'var(--series-7)', 'var(--series-8)'];
 
 // The attendance filter: every candidate, those present at every exam, those absent from at least one (or with a 0)
 const ATTENDANCE_LABELS = {
@@ -85,11 +93,11 @@ const ATTENDANCE_LABELS = {
 };
 
 // Settings beyond the main filters (sections, subjects, decision, attendance)
-const ADVANCED_SETTINGS = ['showGeneral', 'types', 'passMark', 'metric', 'minGroup'];
+const ADVANCED_SETTINGS = ['showGeneral', 'types', 'metric', 'minGroup'];
 // Header button: label and hint for the view it switches to
 const VIEW_BUTTON = {
   student: { text: 'Vue détaillée', hint: 'Afficher tous les filtres et graphiques.' },
-  advanced: { text: 'Vue simple', hint: 'Revenir aux chiffres de votre section et à votre résultat par matricule.' },
+  advanced: { text: 'Vue simple', hint: 'Revenir aux chiffres de votre option et à votre résultat par matricule.' },
 };
 
 /* ---------- State ---------- */
@@ -99,13 +107,6 @@ let dataset = null;
 const sessionDatasets = new Map();
 let otherSessionsLoading = false;
 let loadedSessionLabel = null;   // label of the session shown, e.g. "2026-2027/1"
-
-// The focus sections present in the loaded session; all sections (null) when none is
-function defaultSections() {
-  if (!dataset) return null;
-  const present = FOCUS_SECTIONS.filter(name => dataset.sections.some(section => section.value === name));
-  return present.length ? new Set(present) : null;
-}
 
 // Equality of two selections, where null means everything
 function sameSelection(first, second) {
@@ -120,17 +121,16 @@ function defaultHiddenPanels() {
 
 function defaultState() {
   return {
-    sections: defaultSections(),   // null = all
+    sections: null,          // null = all
     subjects: null,          // null = all
     decision: 'all',
     attendance: 'all',          // ATTENDANCE_LABELS keys
     types: new Set(SAT_TYPES),
-    passMark: DEFAULT_PASS_MARK,
     minGroup: 5,
     showGeneral: true,          // general courses
     metric: 'subjectPass',
-    timelineMeasure: 'diplomaRate',
-    timelineSplit: false,       // timeline: one line per selected section
+    timelineMeasures: new Set(['satEveryExamDiplomaRate']),   // TIMELINE_MEASURES keys, one at least
+    timelineBreakdown: 'none',  // timeline: 'none', 'sections' (one line per section) or 'generalCourses' (per general course)
     hiddenPanels: defaultHiddenPanels(),
     tableViews: new Set(),
   };
@@ -267,11 +267,14 @@ function countBy(items, keyFn) {
 const tooltip = document.getElementById('tooltip');
 const tipData = new WeakMap();
 
+// tip: { value, label?, color?, lines?, rows?, hoverOnly? }; rows: one per line of a chart, { name, value, detail?, color?, dashed? },
+// shown as a table under the label; hoverOnly: not shown on a touch screen, where the chart shows the same values
 function setTip(element, tip) {
   tipData.set(element, tip);
   element.setAttribute('data-tip', '');
   if (!element.hasAttribute('tabindex')) element.setAttribute('tabindex', '0');
-  element.setAttribute('aria-label', [tip.value, tip.label, ...(tip.lines || [])].filter(Boolean).join(', '));
+  const rowTexts = (tip.rows || []).map(row => [`${row.name} : ${row.value}`, row.detail].filter(Boolean).join(' '));
+  element.setAttribute('aria-label', [tip.value, tip.label, ...rowTexts, ...(tip.lines || [])].filter(Boolean).join(', '));
 }
 
 function showTip(element, x, y) {
@@ -282,10 +285,26 @@ function showTip(element, x, y) {
   if (tip.color) htmlEl('span', { className: 'tip-key', style: { 'border-color': tip.color } }, valueRow);
   htmlEl('span', { text: tip.value }, valueRow);
   if (tip.label) htmlEl('div', { className: 'tip-label', text: tip.label }, tooltip);
+  tooltip.classList.toggle('tip-wide', Boolean(tip.rows));
+  if (tip.rows) {
+    const table = htmlEl('div', { className: 'tip-rows' }, tooltip);
+    for (const row of tip.rows) {
+      // A dashed row (a chart's reference line) is set apart from the rows above it
+      const extra = row.dashed ? ' tip-reference' : '';
+      htmlEl('span', { className: `tip-key${extra}`, style: row.color ? { 'border-color': row.color } : {} }, table);
+      htmlEl('span', { className: `tip-name${extra}`, text: row.name }, table);
+      htmlEl('span', { className: `tip-number${extra}`, text: row.value }, table);
+      htmlEl('span', { className: `tip-detail${extra}`, text: row.detail || '' }, table);
+    }
+  }
   for (const line of tip.lines || []) htmlEl('div', { className: 'tip-line', text: line }, tooltip);
+  // Measured at the top left corner, at its natural width: left where it was, near an edge, it would shrink to fit
+  tooltip.style.left = '0px';
+  tooltip.style.top = '0px';
   tooltip.hidden = false;
   const box = tooltip.getBoundingClientRect();
-  const left = Math.min(window.innerWidth - box.width - 8, x + 14);
+  // Right of the pointer, or left of it when it does not fit, so it never covers the point hovered
+  const left = x + 14 + box.width <= window.innerWidth - 8 ? x + 14 : x - 14 - box.width;
   const top = y + 14 + box.height > window.innerHeight ? y - box.height - 10 : y + 14;
   tooltip.style.left = `${Math.max(8, left)}px`;
   tooltip.style.top = `${Math.max(8, top)}px`;
@@ -294,7 +313,8 @@ function hideTip() { tooltip.hidden = true; }
 
 document.addEventListener('pointermove', event => {
   const target = event.target.closest ? event.target.closest('[data-tip]') : null;
-  if (target) showTip(target, event.clientX, event.clientY); else hideTip();
+  if (target && !(event.pointerType === 'touch' && tipData.get(target)?.hoverOnly)) showTip(target, event.clientX, event.clientY);
+  else hideTip();
 });
 document.addEventListener('focusin', event => {
   const target = event.target.closest ? event.target.closest('[data-tip]') : null;
@@ -363,12 +383,12 @@ function headingCorrectionNote(section) {
 
 const isRegistered = row => SAT_TYPES.includes(row.type) || row.type === NOT_PRESENT;
 // Passed this session at the jury's pass mark, or exempted (an exemption « Dispensé HJ » has no grade)
-const isAcquired = row => row.type.startsWith('Dispensé') || (!row.absentOrZero && row.note !== null && row.note >= DEFAULT_PASS_MARK);
+const isAcquired = row => row.type.startsWith('Dispensé') || (!row.absentOrZero && row.note !== null && row.note >= PASS_MARK);
 
 function summarize(gradedRows, candidateList) {
   const grades = gradedRows.map(row => row.note);
-  const passes = grades.filter(grade => grade >= state.passMark).length;
-  const nearMisses = grades.filter(grade => grade >= state.passMark - NEAR_MISS_RANGE && grade < state.passMark).length;
+  const passes = grades.filter(grade => grade >= PASS_MARK).length;
+  const nearMisses = grades.filter(grade => grade >= PASS_MARK - NEAR_MISS_RANGE && grade < PASS_MARK).length;
   const passedCandidates = candidateList.filter(candidate => candidate.decision === PASSED).length;
   return {
     candidates: candidateList.length,
@@ -460,13 +480,13 @@ function qualifies(summary) {
 
 // "Notes de 8 à moins de 10" at the default pass mark
 function nearMissLabel() {
-  return `Notes de ${formatGrade(Math.max(0, state.passMark - NEAR_MISS_RANGE))} à moins de ${formatGrade(state.passMark)}`;
+  return `Notes de ${formatGrade(Math.max(0, PASS_MARK - NEAR_MISS_RANGE))} à moins de ${formatGrade(PASS_MARK)}`;
 }
 
 function summaryTipLines(summary, withNearMisses = false) {
   return [
     `${formatCount(summary.candidates)} candidats · taux de diplômés ${formatPercent(summary.diplomaRate)}`,
-    `${formatCount(summary.grades)} notes · ${formatPercent(summary.subjectPass)} à ${formatGrade(state.passMark)} ou plus`,
+    `${formatCount(summary.grades)} notes · ${formatPercent(summary.subjectPass)} à ${formatGrade(PASS_MARK)} ou plus`,
     `Moyenne ${formatGrade(summary.mean)} · médiane ${formatGrade(summary.median)}`,
     ...(withNearMisses ? [`${nearMissLabel()} : ${formatCount(summary.nearMisses)}`] : []),
   ];
@@ -496,18 +516,16 @@ function writeHash(addHistoryEntry = false) {
   if (currentSession !== SESSIONS[0]) params.set('session', currentSession.id);
   if (viewMode === 'advanced') params.set('view', 'advanced');
   if (landing.section) params.set('section', landing.section);
-  // The default is the focus sections, so "all sections" needs its own value
-  if (!sameSelection(state.sections, defaults.sections)) params.set('sections', state.sections ? [...state.sections].join('~') : 'all');
+  if (state.sections) params.set('sections', [...state.sections].join('~'));
   if (state.subjects) params.set('subjects', [...state.subjects].join('~'));
   if (state.decision !== 'all') params.set('decision', state.decision);
   if (state.attendance !== 'all') params.set('attendance', state.attendance);
   if ([...state.types].sort().join('~') !== [...defaults.types].sort().join('~')) params.set('types', [...state.types].join('~'));
-  if (state.passMark !== defaults.passMark) params.set('pass', state.passMark);
   if (state.minGroup !== defaults.minGroup) params.set('min', state.minGroup);
   if (!state.showGeneral) params.set('general', 'off');
   if (state.metric !== defaults.metric) params.set('metric', state.metric);
-  if (state.timelineMeasure !== defaults.timelineMeasure) params.set('trend', state.timelineMeasure);
-  if (state.timelineSplit) params.set('split', 'sections');
+  if (!sameSelection(state.timelineMeasures, defaults.timelineMeasures)) params.set('trend', [...state.timelineMeasures].join('~'));
+  if (state.timelineBreakdown !== 'none') params.set('split', TIMELINE_BREAKDOWN_KEYS[state.timelineBreakdown]);
   // The default hides panels, so "no panel hidden" needs its own value
   if (!sameSelection(state.hiddenPanels, defaults.hiddenPanels)) params.set('hide', state.hiddenPanels.size ? [...state.hiddenPanels].join('~') : 'none');
   if (state.tableViews.size) params.set('tables', [...state.tableViews].join('~'));
@@ -536,20 +554,22 @@ function readHash() {
   };
   const sectionNames = dataset.sections.map(item => item.value);
   const subjectNames = dataset.subjects.map(item => item.value);
-  state.sections = params.get('sections') === 'all' ? null : known('sections', sectionNames) || defaultSections();
+  state.sections = known('sections', sectionNames);
   state.subjects = known('subjects', subjectNames);
   const types = known('types', dataset.types.map(item => item.value));
   if (types) state.types = types;
   if (dataset.decisions.some(item => item.value === params.get('decision'))) state.decision = params.get('decision');
   if (Object.hasOwn(ATTENDANCE_LABELS, params.get('attendance') || '')) state.attendance = params.get('attendance');
-  const passMark = Number(params.get('pass'));
-  if (params.has('pass') && passMark >= 0 && passMark <= 20) state.passMark = passMark;
   const minGroup = Math.round(Number(params.get('min')));
   if (params.has('min') && minGroup >= 1) state.minGroup = minGroup;
   state.showGeneral = params.get('general') !== 'off';
   if (Object.hasOwn(METRICS, params.get('metric') || '')) state.metric = params.get('metric');
-  if (Object.hasOwn(TIMELINE_MEASURES, params.get('trend') || '')) state.timelineMeasure = params.get('trend');
-  state.timelineSplit = params.get('split') === 'sections';
+  const timelineMeasures = known('trend', Object.keys(TIMELINE_MEASURES));
+  if (timelineMeasures && timelineMeasures.size) state.timelineMeasures = timelineMeasures;
+  const breakdown = Object.keys(TIMELINE_BREAKDOWN_KEYS).find(mode => TIMELINE_BREAKDOWN_KEYS[mode] === params.get('split'));
+  state.timelineBreakdown = breakdown || 'none';
+  // « Option » shows one measure: the first one asked for
+  if (breakdown === 'sections') state.timelineMeasures = new Set([Object.keys(TIMELINE_MEASURES).find(key => state.timelineMeasures.has(key))]);
   const panelIds = PANELS.map(panel => panel.id);
   // "none" is written by writeHash when every panel is shown
   state.hiddenPanels = params.get('hide') === 'none' ? new Set() : known('hide', panelIds) || defaultHiddenPanels();

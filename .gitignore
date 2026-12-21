@@ -5,6 +5,7 @@
 # Installed packages
 /node_modules/
 /data/exam-results/.venv/
+/data/exam-results/fetched/
 __pycache__/
 
 # Local settings

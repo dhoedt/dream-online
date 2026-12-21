@@ -24,9 +24,11 @@ site/                    the published site
 data/exam-results/       raw exam results data (not published)
 ├── notifications/       the official notifications: PDF and its text
 ├── extracted/<session>/ the extraction output: resultats_extraits.csv
-├── scripts/             parse.py (extraction), results.py (cleaning), prepare.py (the page's data), stats.py (statistics)
+├── scripts/             parse.py (extraction), results.py (cleaning), prepare.py (the page's data), stats.py (statistics),
+│                        fetch.py (fetch a page or file), find_notifications.py (look for a session's notification)
 ├── stats/<session>/     the statistics: candidats.csv, CSV tables and rapport_statistiques.md
 ├── rules.json           how the results are cleaned and grouped: aliases, merged exams, heading corrections
+├── fetched/             what fetch.py and find_notifications.py download, out of git
 └── .venv/               virtual environment for the scripts, out of git
 eleventy.config.js       11ty config: input, output, filters, shortcodes, collections, copied files
 config/                  the code behind the config: asset_url, icon, page kinds, root prefix, CSV and flashcards

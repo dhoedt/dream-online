@@ -56,14 +56,14 @@ function buildLanding() {
 function buildSectionPicker(sections) {
   const picker = document.getElementById('section-picker');
   if (sections.length > MAX_PILL_SECTIONS) {
-    const select = htmlEl('select', { className: 'field section-select', attrs: { 'aria-label': 'Section' } }, picker);
+    const select = htmlEl('select', { className: 'field section-select', attrs: { 'aria-label': 'Option' } }, picker);
     for (const section of sections) select.add(new Option(`${section.short} – ${section.name}`, section.key));
     select.addEventListener('change', () => chooseSection(select.value));
     return;
   }
   picker.classList.add('section-switch');
   picker.setAttribute('role', 'group');
-  picker.setAttribute('aria-label', 'Section');
+  picker.setAttribute('aria-label', 'Option');
   for (const section of sections) {
     const button = htmlEl('button', { text: section.short, attrs: { type: 'button', 'data-section': section.key, title: section.name } }, picker);
     button.addEventListener('click', () => chooseSection(section.key));
@@ -186,8 +186,8 @@ function submitMatricule(event) {
   const candidateSection = landingSections().find(section => section.name === candidate.section);
   if (!candidateSection) {
     const note = headingCorrectionNote(candidate.section);
-    return showMatriculeError(`Ce matricule est inscrit en section « ${candidate.section} »${note ? ` (${note})` : ''}, ` +
-      'dont les résultats personnels ne sont pas présentés sur cette page : les chiffres de cette section se trouvent dans la vue détaillée.' +
+    return showMatriculeError(`Ce matricule est inscrit en option « ${candidate.section} »${note ? ` (${note})` : ''}, ` +
+      'dont les résultats personnels ne sont pas présentés sur cette page : les chiffres de cette option se trouvent dans la vue détaillée.' +
       (note ? ` ${HEADING_CORRECTION_DISCLAIMER}` : ''));
   }
   showMatriculeError('');
@@ -206,10 +206,10 @@ function submitMatricule(event) {
 function notFoundMessage(matricule) {
   const section = landingSection();
   const message = section
-    ? `Aucun résultat pour ce matricule en section ${section.short}, session ${sessionName(loadedSessionLabel)}.`
+    ? `Aucun résultat pour ce matricule en option ${section.short}, session ${sessionName(loadedSessionLabel)}.`
     : `Aucun résultat pour ce matricule dans la session ${sessionName(loadedSessionLabel)}.`;
   const foundIn = SESSIONS.filter(session => session.label !== loadedSessionLabel && sessionDatasets.get(session.label)?.candidateMap.has(matricule));
-  if (!foundIn.length) return `${message} ${section ? 'Vérifiez le numéro, la section et la session.' : 'Vérifiez le numéro et la session.'}`;
+  if (!foundIn.length) return `${message} ${section ? 'Vérifiez le numéro, l’option et la session.' : 'Vérifiez le numéro et la session.'}`;
   return `${message} Il figure dans ${plural(foundIn.length, 'la session', 'les sessions')} ${foundIn.map(session => sessionName(session.label)).join(', ')} : ` +
     `${plural(foundIn.length, 'choisissez-la', 'choisissez-en une')} dans le menu des sessions, en haut de la page.`;
 }
@@ -235,8 +235,8 @@ function renderLanding() {
   document.getElementById('my-result').hidden = !landingSections().length;
   document.getElementById('or-separator').hidden = Boolean(section) || !landingSections().length;
   document.getElementById('matricule-intro').textContent = section
-    ? 'Entrez votre matricule pour voir votre résultat et vos notes à côté des chiffres de la section.'
-    : 'Entrez votre matricule pour voir votre résultat et vos notes dans votre section.';
+    ? 'Entrez votre matricule pour voir votre résultat et vos notes à côté des chiffres de l’option.'
+    : 'Entrez votre matricule pour voir votre résultat et vos notes dans votre option.';
   if (!section) return;
   const figures = dataset.sectionFigures[section.name];
   renderLandingResult(figures);
@@ -287,7 +287,7 @@ function renderLandingFigures(section, figures) {
 // and the student's table under the bars (renderMyGrades).
 function renderLandingSubjects(figures) {
   const candidate = landing.candidate;
-  document.getElementById('subjects-title').textContent = candidate ? 'Vos notes et la section' : 'Réussite par matière';
+  document.getElementById('subjects-title').textContent = candidate ? 'Vos notes et l’option' : 'Réussite par matière';
   document.getElementById('legend-you').hidden = !candidate;
   const candidateRows = new Map((candidate?.rows || []).map(row => [row.subject, row]));
   const bars = document.getElementById('bars');
@@ -324,7 +324,7 @@ function landingSubjectRow(subject, candidateRow) {
   htmlEl('span', { className: 'mean-mark', style: { left: `${subject.mean * 5}%` } }, track);
   const grade = plottedGrade(candidateRow);
   if (grade !== null) {
-    htmlEl('span', { className: `you-dot ${grade >= DEFAULT_PASS_MARK ? 'pass' : 'fail'}`, style: { left: `${grade * 5}%` } }, track);
+    htmlEl('span', { className: `you-dot ${grade >= PASS_MARK ? 'pass' : 'fail'}`, style: { left: `${grade * 5}%` } }, track);
   }
   htmlEl('b', { text: `moy. ${meanText}` }, value);
   value.append(` · ${rateText}`);
@@ -361,7 +361,7 @@ function myResultCell(cell, row) {
     cell.textContent = '–';
     return false;
   }
-  const passedSubject = row.note >= DEFAULT_PASS_MARK;
+  const passedSubject = row.note >= PASS_MARK;
   const result = htmlEl('span', { className: `result grade ${passedSubject ? 'pass' : 'fail'}` }, cell);
   icon(passedSubject ? 'check-circle' : 'x-circle', 'icon', result);
   result.append(`${formatGrade(row.note)}/20`);
@@ -378,7 +378,7 @@ function renderMyGrades(figures, candidate) {
   const scroll = htmlEl('div', { className: 'table-scroll' }, container);
   const table = htmlEl('table', { className: 'data my-grades' }, scroll);
   const headRow = htmlEl('tr', {}, htmlEl('thead', {}, table));
-  for (const [label, numeric] of [['Matière', false], ['Votre résultat', false], ['Réussite dans la section', true], ['Moyenne de la section', true]]) {
+  for (const [label, numeric] of [['Matière', false], ['Votre résultat', false], ['Réussite dans l’option', true], ['Moyenne de l’option', true]]) {
     htmlEl('th', { className: numeric ? 'num' : '', text: label, attrs: { scope: 'col' } }, headRow);
   }
   const body = htmlEl('tbody', {}, table);
@@ -395,7 +395,7 @@ function renderMyGrades(figures, candidate) {
       if (myResultCell(htmlEl('td', {}, line), row)) hasAsterisk = true;
       const taken = subject?.taken || 0;
       htmlEl('td', { className: 'num', text: taken ? formatTickPercent(subject.passes / taken) : '–',
-        attrs: { title: taken ? `${formatCount(subject.passes)} réussis sur ${formatCount(taken)} examens présentés` : 'Aucun examen présenté à cette session dans la section' } }, line);
+        attrs: { title: taken ? `${formatCount(subject.passes)} réussis sur ${formatCount(taken)} examens présentés` : 'Aucun examen présenté à cette session dans l’option' } }, line);
       htmlEl('td', { className: 'num', text: taken ? `${meanFormat.format(subject.mean)}/20` : '–' }, line);
     }
   }

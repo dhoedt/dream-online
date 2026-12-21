@@ -38,11 +38,20 @@ The raw data behind the page lives in `data/exam-results/`. It is outside `site/
 - the cleaning rules, `rules.json` (The cleaning rules), and `scripts/results.py`, which applies them;
 - the page's data, `scripts/prepare.py`, which writes `site/exam-results/data/<session>.json` from every extracted session;
 - the statistics, `scripts/stats.py`, and their output in `stats/<session>/`;
-- a virtual environment for the scripts, `.venv/`, out of git. `parse.py`, `results.py` and `prepare.py` need only the standard library; `stats.py` needs pandas and tabulate.
+- the fetching tools, `scripts/fetch.py` and `scripts/find_notifications.py`, and their output in `fetched/`, out of git (Finding a notification);
+- a virtual environment for the scripts, `.venv/`, out of git. `parse.py`, `results.py` and `prepare.py` need only the standard library; `stats.py` needs pandas and tabulate; the fetching tools need Playwright.
 
 The page's data files are generated. They are never edited by hand.
 
 The folder is named so that it cannot be confused with the flashcard exams (Théorie, Pratique).
+
+### Finding a notification
+
+The CESS P results page of jurys.cfwb.be lists only the latest session. Older notifications are removed from the site, and the file names change from session to session (`CESS-P-2025-2026-2-Notification-des-resultats.pdf`, `CESS_P_-_2025-2026-1-_Notification_des_resultats.pdf`).
+
+jurys.cfwb.be resets the connection of plain HTTP clients. `fetch.py` goes through Chrome, driven by Playwright, which the site accepts. It fetches a page with its links, downloads a file, or runs a DuckDuckGo search. `find_notifications.py` looks for a session's notification in four places: the live site under every file name seen so far, the Wayback Machine, Common Crawl, and web searches. It writes a report in `fetched/find-<session>/`. What it downloads is untrusted: a file moves to `notifications/` only once checked.
+
+2023-2024/1 and 2024-2025/1 are missing. Neither is on jurys.cfwb.be, in the Wayback Machine or in Common Crawl. The only copy found is a third-party upload of 2023-2024/1 on Scribd, unchecked.
 
 ### Exemptions
 

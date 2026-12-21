@@ -29,6 +29,7 @@ function buildCards() {
       element: card,
       subtitle: card.querySelector('[data-role="subtitle"]'),
       body: card.querySelector('[data-role="body"]'),
+      headControls: card.querySelector('[data-role="head-controls"]'),
       note: card.querySelector('[data-role="note"]'),
       info,
       infoToggle,
@@ -39,8 +40,9 @@ function buildCards() {
 }
 
 // note: short remark always shown; info: longer explanation, unfolded with the info button
-// controls: optional settings of the panel itself, drawn above the chart or table
-function renderCard(panelId, { subtitle, note, info, chart, table, empty, controls }) {
+// controls: optional settings of the panel itself, drawn above the chart or table;
+// headControls: the main one of them, drawn in the header, next to the title
+function renderCard(panelId, { subtitle, note, info, chart, table, empty, controls, headControls }) {
   const card = cards[panelId];
   card.element.hidden = isPanelHidden(panelId);
   if (card.element.hidden) return;
@@ -61,14 +63,17 @@ function renderCard(panelId, { subtitle, note, info, chart, table, empty, contro
   card.body.style.minHeight = `${card.body.offsetHeight}px`;
   // A control of the panel that had focus (e.g. the timeline's measure menu) gets it back once rebuilt
   const controlSelector = 'select, input, button';
-  const focusedIndex = [...card.body.querySelectorAll(controlSelector)].indexOf(document.activeElement);
+  const rebuiltControls = () => [card.headControls, card.body].flatMap(container => [...container.querySelectorAll(controlSelector)]);
+  const focusedIndex = rebuiltControls().indexOf(document.activeElement);
+  card.headControls.replaceChildren();
   card.body.replaceChildren();
+  if (headControls) headControls(card.headControls);
   if (controls) controls(card.body);
   if (empty) htmlEl('p', { className: 'empty-state', text: empty }, card.body);
   else if (showTable && table) renderDataTable(card.body, table.columns, table.rows);
   else chart(card.body);
   card.body.style.minHeight = '';
-  if (focusedIndex >= 0) card.body.querySelectorAll(controlSelector)[focusedIndex]?.focus({ preventScroll: true });
+  if (focusedIndex >= 0) rebuiltControls()[focusedIndex]?.focus({ preventScroll: true });
 }
 
 function isPanelHidden(panelId) {

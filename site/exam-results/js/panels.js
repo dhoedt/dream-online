@@ -21,10 +21,9 @@ function renderOverview(view) {
   const tiles = [
     { icon: 'user-check', label: 'Taux de diplômés (présents à tous les examens)', value: formatPercent(satEveryExamDiplomaRate), detail: `${formatCount(satEveryExamPassedCount)} sur ${formatCount(satEveryExamCount)}` },
     { icon: 'sigma', label: 'Note moyenne', value: formatGrade(summary.mean), detail: `médiane ${formatGrade(summary.median)}` },
-    { icon: 'percent', label: 'Matières réussies', value: formatPercent(summary.subjectPass), detail: `${formatCount(summary.passes)} notes sur ${formatCount(summary.grades)} ≥ ${formatGrade(state.passMark)}` },
+    { icon: 'percent', label: 'Matières réussies', value: formatPercent(summary.subjectPass), detail: `${formatCount(summary.passes)} notes sur ${formatCount(summary.grades)} ≥ ${formatGrade(PASS_MARK)}` },
   ];
   renderCard('overview', {
-    subtitle: 'Candidats filtrés : présence aux examens et décisions du jury.',
     info: ABSENCE_RULE_TEXT,
     empty: total ? null : 'Aucun candidat ne correspond à ces filtres.',
     table: {
@@ -67,30 +66,238 @@ function slotLabel(slot) {
   return `${startYear}-${startYear + 1}/${(slot % 2) + 1}`;
 }
 
-// Summary and attendance figures for the candidates and grades of one section (null: all of them)
+// Summary and attendance figures for the candidates and grades of one section (null: all of them),
+// plus the figures of the general courses alone and of the trade courses alone
 function sectionFigures(sessionView, section) {
   const inSection = item => section === null || item.section === section;
   const candidates = sessionView.candidates.filter(inSection);
-  return { ...summarize(sessionView.graded.filter(inSection), candidates), ...attendanceFigures(candidates) };
+  const graded = sessionView.graded.filter(inSection);
+  const general = summarize(graded.filter(row => row.general), candidates);
+  const trade = summarize(graded.filter(row => !row.general), candidates);
+  return {
+    ...summarize(graded, candidates), ...attendanceFigures(candidates),
+    generalGrades: general.grades, generalSubjectPass: general.subjectPass,
+    tradeGrades: trade.grades, tradeSubjectPass: trade.subjectPass,
+  };
 }
 
-// The sections drawn as separate lines: focus sections first (so they keep the first colours), then A to Z
-function timelineSections() {
-  if (!state.sections || state.sections.size < 2 || state.sections.size > SERIES_COLORS.length) return null;
-  const selected = [...state.sections];
-  return [...FOCUS_SECTIONS.filter(section => state.sections.has(section)),
-    ...selected.filter(section => !FOCUS_SECTIONS.includes(section)).sort((a, b) => a.localeCompare(b, 'fr'))];
+// The lines of a split timeline: the keys with a point at one session at least (countsOf(sessionView): key → group
+// size, at least the min group size), the largest over every session first; drawn: the first `limit`, leftOut: the others
+function rankLines(sessionViews, countsOf, limit) {
+  const totals = new Map();
+  const plotted = new Set();
+  for (const sessionView of sessionViews) {
+    for (const [key, count] of countsOf(sessionView)) {
+      totals.set(key, (totals.get(key) || 0) + count);
+      if (count >= state.minGroup) plotted.add(key);
+    }
+  }
+  const ranked = [...plotted].sort((a, b) => totals.get(b) - totals.get(a) || a.localeCompare(b, 'fr'));
+  return { drawn: ranked.slice(0, limit), leftOut: ranked.slice(limit) };
 }
+
+// Sections drawn by « Option » when the section filter does not choose them: the largest ones, few enough to read
+const TIMELINE_AUTO_SECTIONS = 5;
+
+// The sections drawn as separate lines for a measure whose group size is `denominator`: the 2 to 8 options of the
+// section filter, else the largest ones. Focus sections first, so they keep the first colours.
+// overallName: the dashed line; leftOut: the options with a point that are not drawn
+function timelineSections(sessionViews, denominator) {
+  const focusFirst = sections => [...FOCUS_SECTIONS.filter(section => sections.includes(section)),
+    ...sections.filter(section => !FOCUS_SECTIONS.includes(section))];
+  const selectedName = 'Toutes les options sélectionnées';
+  if (state.sections && state.sections.size < 2) return { drawn: [], leftOut: [], overallName: selectedName };
+  if (state.sections && state.sections.size <= SERIES_COLORS.length) {
+    return { drawn: focusFirst([...state.sections].sort((a, b) => a.localeCompare(b, 'fr'))), leftOut: [], overallName: selectedName };
+  }
+  const sizesOf = sessionView => new Map([...new Set(sessionView.candidates.map(candidate => candidate.section))]
+    .map(section => [section, sectionFigures(sessionView, section)[denominator]]));
+  const ranked = rankLines(sessionViews, sizesOf, TIMELINE_AUTO_SECTIONS);
+  return { drawn: focusFirst(ranked.drawn), leftOut: ranked.leftOut, overallName: state.sections ? selectedName : 'Toutes les options' };
+}
+
+// The timeline's breakdowns by course: one line per course of one kind, for the pass rate of that kind.
+// general: which rows are that kind's; kind: the prefix of its keys in sectionFigures
+const COURSE_BREAKDOWNS = {
+  generalCourses: { general: true, kind: 'general', measureKey: 'generalSubjectPass', overallName: 'Tous les cours généraux', column: 'Cours' },
+  tradeCourses: { general: false, kind: 'trade', measureKey: 'tradeSubjectPass', overallName: 'Toutes les épreuves d’option', column: 'Épreuve' },
+};
+
+// The figures of one course alone, under the keys of its kind (COURSE_BREAKDOWNS), as in sectionFigures
+function courseFigures(sessionView, course, kind) {
+  const summary = summarize(sessionView.graded.filter(row => row.subject === course), []);
+  return { [`${kind}Grades`]: summary.grades, [`${kind}SubjectPass`]: summary.subjectPass };
+}
+
+// Width a course name may take in the legend: its column less the key and the padding
+const LEGEND_NAME_MAX_WIDTH = 170;
+// Abbreviation applied to every course name, so that all the modern-language courses read alike
+const ALWAYS_ABBREVIATED = [/^Langue moderne I - /, 'LM I '];
+// Abbreviations of course names, applied one after the other until the name fits
+const COURSE_ABBREVIATIONS = [
+  [/sociale/, 'soc.'],
+  [/économique/, 'éco.'],
+  [/scientifique/, 'scient.'],
+  [/historique/, 'hist.'],
+  [/géographique/, 'géo.'],
+];
+
+// The name for the legend and the tooltip: modern languages always abbreviated, the rest only when it does not fit; the table keeps the full name
+function shortCourseName(name) {
+  const fits = text => textWidth(text, '13px system-ui, -apple-system, "Segoe UI", sans-serif') <= LEGEND_NAME_MAX_WIDTH;
+  let shortName = name.replace(...ALWAYS_ABBREVIATED);
+  for (const [pattern, abbreviation] of COURSE_ABBREVIATIONS) {
+    if (fits(shortName)) break;
+    shortName = shortName.replace(pattern, abbreviation);
+  }
+  return shortName;
+}
+
+// From this panel width, the timeline's legend is a column left of the chart; under it below
+const TIMELINE_SIDE_LEGEND_MIN_WIDTH = 640;
+
+// Lines of the timeline the user has hidden from its legend, by name; kept while the page is open
+const hiddenTimelineLines = new Set();
+
+// The general courses (general: true) or trade courses drawn as separate lines: the most graded first, at most one per
+// colour; leftOut: the others with a point
+function timelineCourses(sessionViews, general) {
+  return rankLines(sessionViews, sessionView => countBy(sessionView.graded.filter(row => row.general === general), row => row.subject), SERIES_COLORS.length);
+}
+
+// Room left above the highest point of the timeline, as a share of the axis range: a point never sits on the top line
+const TIMELINE_HEADROOM = 0.05;
+
+// The timeline chart: the session slots, the value axis and the lines. lines: { valueAt(entry), color?, dashed? }, solid
+// lines with markers, a dashed one as a reference; a single solid line has its latest value labelled.
+// tipFor(entry): a session's tooltip. Returns highlight(lineIndex), which fades the other lines (null: none faded)
+function drawTimelineChart(container, { slots, width, height, margin, ticks, tickFormat, format, lines, tipFor, ariaLabel }) {
+  const plotWidth = width - margin.left - margin.right;
+  const plotHeight = height - margin.top - margin.bottom;
+  const band = plotWidth / slots.length;
+  const xFor = index => margin.left + band * (index + 0.5);
+  const top = ticks[ticks.length - 1];
+  const yFor = value => margin.top + plotHeight - (value / top) * plotHeight;
+  const svg = svgEl('svg', { width, height, role: 'img', 'aria-label': ariaLabel }, container);
+
+  slots.forEach((entry, index) => {
+    if (entry.current) svgEl('rect', { class: 'slot-band', x: margin.left + band * index, y: margin.top, width: band, height: plotHeight, rx: 6 }, svg);
+  });
+  for (const tick of ticks) {
+    svgEl('line', { class: tick === 0 ? 'baseline' : 'gridline', x1: margin.left, x2: width - margin.right, y1: yFor(tick), y2: yFor(tick) }, svg);
+    svgEl('text', { x: margin.left - 6, y: yFor(tick) + 4, 'text-anchor': 'end' }, svg).textContent = tickFormat(tick);
+  }
+  // Session names on two lines; shortened when the slots are narrow
+  const narrow = band < 64;
+  slots.forEach((entry, index) => {
+    const startYear = Math.floor(entry.slot / 2);
+    const yearText = narrow ? `${String(startYear).slice(2)}-${String(startYear + 1).slice(2)}` : `${startYear}-${String(startYear + 1).slice(2)}`;
+    const cycleText = entry.status === 'missing' ? (narrow ? 'aucun' : 'pas de données') : narrow ? `/${(entry.slot % 2) + 1}` : `cycle ${(entry.slot % 2) + 1}`;
+    const className = entry.current ? 'tick-current' : entry.status === 'ok' ? '' : 'tick-missing';
+    const text = svgEl('text', { x: xFor(index), y: height - 24, 'text-anchor': 'middle', class: className }, svg);
+    svgEl('tspan', { x: xFor(index), dy: 0 }, text).textContent = yearText;
+    svgEl('tspan', { x: xFor(index), dy: 15 }, text).textContent = cycleText;
+  });
+
+  // Hover layer: one target per session, each followed by its crosshair (shown by CSS on hover or focus)
+  const hits = slots.map((entry, index) => {
+    const hit = svgEl('rect', { class: 'hit', x: margin.left + band * index, y: margin.top, width: band, height: plotHeight }, svg);
+    svgEl('line', { class: 'crosshair', x1: xFor(index), x2: xFor(index), y1: margin.top, y2: margin.top + plotHeight }, svg);
+    if (entry.status === 'ok') {
+      setTip(hit, tipFor(entry));
+    } else {
+      const reason = { missing: 'Pas de données pour cette session', failed: 'Le fichier de données n’a pas pu être lu', loading: 'Chargement…' }[entry.status];
+      setTip(hit, { value: sessionName(entry.label), label: reason });
+    }
+    return hit;
+  });
+
+  // Lines break where a session has no point; markers mark every point of a solid line, even an isolated one
+  const valuesOf = line => slots.map(entry => entry.status === 'ok' ? line.valueAt(entry) : null);
+  const labelLatest = lines.filter(item => !item.dashed).length === 1;
+  const lineGroups = new Map();
+  for (const line of [...lines.filter(item => item.dashed), ...lines.filter(item => !item.dashed)]) {
+    const values = valuesOf(line);
+    const group = svgEl('g', { class: 'line-group' }, svg);
+    lineGroups.set(line, group);
+    let path = '';
+    let penDown = false;
+    values.forEach((value, index) => {
+      if (value === null) { penDown = false; return; }
+      path += `${penDown ? 'L' : 'M'}${xFor(index)},${yFor(value)}`;
+      penDown = true;
+    });
+    if (path) svgEl('path', { class: line.dashed ? 'overall-line' : 'series-line', d: path, ...(line.dashed ? {} : { stroke: line.color }) }, group);
+    if (line.dashed) continue;
+    values.forEach((value, index) => {
+      if (value !== null) svgEl('circle', { class: 'marker', cx: xFor(index), cy: yFor(value), r: 4.5, fill: line.color }, group);
+    });
+    if (!labelLatest) continue;
+    const lastIndex = values.map((value, index) => value === null ? -1 : index).filter(index => index >= 0).pop();
+    if (lastIndex !== undefined) {
+      const labelText = format(values[lastIndex]);
+      const nearEdge = xFor(lastIndex) + textWidth(labelText, '600 12px system-ui') / 2 > width;
+      svgEl('text', { class: 'value-label', x: nearEdge ? width : xFor(lastIndex), y: yFor(values[lastIndex]) - 10, 'text-anchor': nearEdge ? 'end' : 'middle' }, group).textContent = labelText;
+    }
+  }
+  const highlight = lineIndex => {
+    svg.classList.toggle('has-focus', lineIndex !== null);
+    lines.forEach((line, index) => lineGroups.get(line).classList.toggle('focused', index === lineIndex));
+  };
+
+  // Several solid lines: hovering or focusing a session writes each point's value next to it, in a label bordered
+  // with the line's colour;
+  // on a touch screen, a tap shows them (the tooltip is left out there)
+  if (labelLatest) return highlight;
+  const labelGroups = [];
+  // Labels: their height, the space between two, and their padding on each side of the text
+  const labelHeight = 17;
+  const labelGap = labelHeight + 2;
+  const labelPadding = 5;
+  slots.forEach((entry, index) => {
+    if (entry.status !== 'ok') return;
+    const points = lines.filter(line => !line.dashed)
+      .map(line => ({ line, value: line.valueAt(entry) }))
+      .filter(point => point.value !== null)
+      .map(point => ({ ...point, y: yFor(point.value) }))
+      .sort((first, second) => first.y - second.y);
+    if (!points.length) return;
+    // Label centres pushed apart downwards, then the whole stack moved up if it runs past the plot
+    points.forEach((point, pointIndex) => { if (pointIndex) point.y = Math.max(point.y, points[pointIndex - 1].y + labelGap); });
+    const overflow = points[points.length - 1].y + labelHeight / 2 - (margin.top + plotHeight);
+    if (overflow > 0) points.forEach(point => { point.y -= overflow; });
+    // Right of the points, or left of them in the right half of the chart
+    const onLeft = xFor(index) > width / 2;
+    const group = svgEl('g', { class: 'point-labels' }, svg);
+    for (const point of points) {
+      const text = format(point.value);
+      const labelWidth = textWidth(text, '650 12px system-ui') + labelPadding * 2;
+      const left = onLeft ? xFor(index) - 9 - labelWidth : xFor(index) + 9;
+      svgEl('rect', { x: left, y: point.y - labelHeight / 2, width: labelWidth, height: labelHeight, rx: 4, stroke: point.line.color }, group);
+      svgEl('text', { x: left + labelPadding, y: point.y + 4 }, group).textContent = text;
+    }
+    labelGroups.push(group);
+    const show = shown => group.classList.toggle('shown', shown);
+    hits[index].addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') show(true); });
+    hits[index].addEventListener('pointerleave', event => { if (event.pointerType !== 'touch') show(false); });
+    hits[index].addEventListener('focus', () => show(true));
+    hits[index].addEventListener('blur', () => show(false));
+    hits[index].addEventListener('click', () => {
+      const wasShown = group.classList.contains('shown');
+      for (const other of labelGroups) other.classList.remove('shown');
+      show(!wasShown);
+    });
+  });
+  return highlight;
+}
+
+// A timeline measure's colour, the same wherever it is drawn
+const measureColor = measureKey => SERIES_COLORS[Object.keys(TIMELINE_MEASURES).indexOf(measureKey)];
 
 function renderTimeline(view) {
-  const measureKey = state.timelineMeasure;
-  const measure = TIMELINE_MEASURES[measureKey];
-  const format = value => formatByKind(measure.kind, value);
-  const splitSections = timelineSections();
-  const split = state.timelineSplit && splitSections !== null;
-  const seriesList = split
-    ? splitSections.map((section, index) => ({ name: section, section, color: SERIES_COLORS[index] }))
-    : [{ name: 'Tous les candidats filtrés', section: null, color: 'var(--series-1)' }];
+  // The measures chosen, in the order of TIMELINE_MEASURES; all rates, so one format and one axis
+  const measureKeys = Object.keys(TIMELINE_MEASURES).filter(key => state.timelineMeasures.has(key));
+  const format = formatPercent;
 
   // Every slot from the first to the last session, including sessions with no data file
   const knownSlots = SESSIONS.map(session => sessionSlot(session.label)).filter(slot => slot !== null);
@@ -102,173 +309,235 @@ function renderTimeline(view) {
     const data = sessionDatasets.get(label);
     const status = data ? 'ok' : !SESSIONS.some(session => session.label === label) ? 'missing'
       : data === null ? 'failed' : 'loading';
-    const entry = { slot, label, status, current: label === loadedSessionLabel, figures: null, overall: null };
-    if (data) {
-      const sessionView = data === dataset ? view : computeView(data);
-      entry.overall = sectionFigures(sessionView, null);
-      entry.figures = seriesList.map(series => series.section === null ? entry.overall : sectionFigures(sessionView, series.section));
-    }
+    const entry = { slot, label, status, current: label === loadedSessionLabel, sessionView: null, figures: null, overall: null };
+    if (data) entry.sessionView = data === dataset ? view : computeView(data);
     slots.push(entry);
   }
-  // A point needs enough candidates or grades behind it (the "Min. group size" setting)
-  const pointValue = figures => figures && figures[measure.denominator] >= state.minGroup ? figures[measureKey] : null;
   const loadedSlots = slots.filter(entry => entry.status === 'ok');
-  const hasPoint = loadedSlots.some(entry => entry.figures.some(figures => pointValue(figures) !== null));
+  const sessionViews = loadedSlots.map(entry => entry.sessionView);
 
-  const missingLabels = slots.filter(entry => entry.status === 'missing').map(entry => entry.label);
+  // Lines: one per measure shown (« Global »), or one measure broken down: « Option », one line per section,
+  // for the one measure chosen; « Cours généraux » and « Épreuves d’option », one line per course of that kind, for
+  // that kind's pass rate, whatever measures « Global » shows. A breakdown without data is not offered; the stored
+  // one then waits, drawn again once it applies
+  const sectionLines = timelineSections(sessionViews, TIMELINE_MEASURES[measureKeys[0]].denominator);
+  const courseLines = { generalCourses: timelineCourses(sessionViews, true), tradeCourses: timelineCourses(sessionViews, false) };
+  const breakdownAvailable = {
+    none: true,
+    sections: sectionLines.drawn.length >= 2,
+    generalCourses: courseLines.generalCourses.drawn.length > 0,
+    // Each option has its own trade exams: they are compared within one option only
+    tradeCourses: state.sections?.size === 1 && courseLines.tradeCourses.drawn.length >= 2,
+  };
+  const splitMode = breakdownAvailable[state.timelineBreakdown] ? state.timelineBreakdown : 'none';
+  const split = splitMode !== 'none';
+  const courseBreakdown = COURSE_BREAKDOWNS[splitMode] || null;
+  const splitMeasureKey = courseBreakdown ? courseBreakdown.measureKey : split ? measureKeys[0] : null;
+  const shownMeasureKeys = split ? [splitMeasureKey] : measureKeys;
+  const seriesList = splitMode === 'sections'
+    ? sectionLines.drawn.map((section, index) => ({ name: section, color: SERIES_COLORS[index], measureKey: splitMeasureKey, figuresFor: sessionView => sectionFigures(sessionView, section) }))
+    : courseBreakdown
+      ? courseLines[splitMode].drawn.map((course, index) => ({ name: course, shortName: shortCourseName(course), color: SERIES_COLORS[index], measureKey: splitMeasureKey, figuresFor: sessionView => courseFigures(sessionView, course, courseBreakdown.kind) }))
+      : measureKeys.map(key => ({ name: TIMELINE_MEASURES[key].label, color: measureColor(key), measureKey: key, figuresFor: null }));
+  // Several lines that can be hidden from the legend: a split; several measures are hidden from their chips
+  const hideable = split;
+  // The dashed line of a split chart, and the size of each line's group in the tooltip, counted as its measure counts
+  const overallName = courseBreakdown ? courseBreakdown.overallName : sectionLines.overallName;
+  const groupSize = figures => {
+    const denominator = TIMELINE_MEASURES[splitMeasureKey].denominator;
+    const [singular, pluralForm] = DENOMINATOR_UNITS[denominator];
+    return `${formatCount(figures[denominator])} ${plural(figures[denominator], singular, pluralForm)}`;
+  };
+  for (const entry of loadedSlots) {
+    entry.overall = sectionFigures(entry.sessionView, null);
+    entry.figures = seriesList.map(series => series.figuresFor ? series.figuresFor(entry.sessionView) : entry.overall);
+  }
+  // A point needs enough candidates or grades behind it (the "Min. group size" setting)
+  const pointValue = (figures, measureKey) => figures && figures[TIMELINE_MEASURES[measureKey].denominator] >= state.minGroup ? figures[measureKey] : null;
+  const seriesValue = (entry, seriesIndex) => pointValue(entry.figures[seriesIndex], seriesList[seriesIndex].measureKey);
+  const hasPoint = loadedSlots.some(entry => seriesList.some((series, seriesIndex) => seriesValue(entry, seriesIndex) !== null));
+
   const failedLabels = slots.filter(entry => entry.status === 'failed').map(entry => entry.label);
   const notes = [];
-  if (missingLabels.length) notes.push(`Pas de données pour ${missingLabels.map(sessionName).join(', ')}.`);
+  // The asterisk of a measure's label, for the measures shown or for the table, which shows every measure
+  const footnotes = Object.entries(TIMELINE_MEASURES)
+    .filter(([key, item]) => item.footnote && (shownMeasureKeys.includes(key) || state.tableViews.has('timeline')));
+  for (const [, item] of footnotes) notes.push(`* ${item.footnote}`);
   if (failedLabels.length) notes.push(`Impossible de lire ${failedLabels.map(sessionName).join(', ')} (ouvrez la page via un serveur web local).`);
-  if (otherSessionsLoading) notes.push('Chargement des autres sessions…');
-  notes.push(`Les points avec moins de ${state.minGroup} ${DENOMINATOR_LABELS[measure.denominator]} sont omis.`);
+  // Without a point the empty message says it is loading
+  if (otherSessionsLoading && hasPoint) notes.push('Chargement des autres sessions…');
+  const denominators = [...new Set(shownMeasureKeys.map(key => TIMELINE_MEASURES[key].denominator))];
+  if (denominators.includes('generalGrades') && !state.showGeneral) notes.push('Les cours généraux sont masqués dans les réglages avancés.');
+  if (courseBreakdown && courseLines[splitMode].leftOut.length) {
+    notes.push(`Cours non tracés, faute de couleurs : ${courseLines[splitMode].leftOut.join(', ')}.`);
+  }
+  const leftOutSections = splitMode === 'sections' ? sectionLines.leftOut.length : 0;
+  if (leftOutSections === 1) notes.push('1 autre option non tracée : choisissez-la dans le filtre des options.');
+  if (leftOutSections > 1) notes.push(`${leftOutSections} autres options non tracées : choisissez-les dans le filtre des options.`);
+  notes.push(`Les points avec moins de ${state.minGroup} ${denominators.map(denominator => DENOMINATOR_LABELS[denominator]).join(' ou ')} sont omis.`);
 
-  const figureColumns = Object.values(TIMELINE_MEASURES).map(item => ({ label: item.label, numeric: true }));
-  const figureCells = figures => Object.entries(TIMELINE_MEASURES).map(([key, item]) => formatByKind(item.kind, figures[key]));
+  // Every measure, with its group size first; per course, only the figures of its kind exist
+  const tableMeasures = Object.entries(TIMELINE_MEASURES)
+    .filter(([key]) => !courseBreakdown || key === courseBreakdown.measureKey);
+  const sizeColumn = courseBreakdown ? { label: 'Notes', key: TIMELINE_MEASURES[courseBreakdown.measureKey].denominator } : { label: 'Candidats', key: 'candidates' };
+  const figureColumns = [
+    { label: sizeColumn.label, numeric: true },
+    ...tableMeasures.map(([, item]) => ({ label: item.label, numeric: true })),
+  ];
+  const figureCells = figures => [
+    formatCount(figures[sizeColumn.key]),
+    ...tableMeasures.map(([key, item]) => formatByKind(item.kind, figures[key])),
+  ];
 
   renderCard('timeline', {
-    subtitle: `${measure.label} à chaque session d’examen, avec les filtres actuels.`,
-    info: 'Chaque point applique les filtres ci-dessus aux résultats de cette session. Les sections et matières sont reconnues par leur nom : ' +
-      'une section ou une matière absente d’une session n’y donne pas de point. Les résultats du cycle 1 paraissent en décembre, ceux du cycle 2 en juin. ' +
-      ABSENCE_RULE_TEXT,
     note: notes.join(' '),
     empty: hasPoint ? null : otherSessionsLoading ? 'Chargement des autres sessions…' : 'Aucune session n’a assez de données pour ces filtres.',
-    controls: body => {
-      const row = htmlEl('div', { className: 'card-controls' }, body);
-      const measureControl = htmlEl('label', { className: 'control' }, row);
-      htmlEl('span', { className: 'caption', text: 'Afficher' }, measureControl);
-      const measureSelect = htmlEl('select', { className: 'field', attrs: { 'aria-label': 'Mesure affichée sur l’évolution' } }, measureControl);
-      for (const [key, item] of Object.entries(TIMELINE_MEASURES)) {
-        const option = htmlEl('option', { text: item.label, attrs: { value: key } }, measureSelect);
-        option.selected = key === measureKey;
+    // The breakdown, in the header since it decides what the chart and the measure chips show; a breakdown without
+    // data is left out, and the switch too when only « Global » remains
+    headControls: head => {
+      const breakdownChoices = [
+        { mode: 'none', text: 'Global', hint: 'Une courbe par mesure' },
+        { mode: 'sections', text: 'Option', hint: 'Une courbe par option, pour une mesure' },
+        { mode: 'generalCourses', text: 'Cours généraux', hint: 'Une courbe par cours général, pour les cours généraux réussis' },
+        { mode: 'tradeCourses', text: 'Épreuves d’option', hint: 'Une courbe par épreuve d’option, pour les épreuves d’option réussies' },
+      ].filter(choice => breakdownAvailable[choice.mode]);
+      if (breakdownChoices.length < 2) return;
+      const splitSwitch = htmlEl('div', { className: 'section-switch', attrs: { role: 'group', 'aria-label': 'Ventiler l’évolution' } }, head);
+      for (const choice of breakdownChoices) {
+        const button = htmlEl('button', { text: choice.text, attrs: { type: 'button', title: choice.hint, 'aria-pressed': String(choice.mode === splitMode) } }, splitSwitch);
+        button.addEventListener('click', () => {
+          state.timelineBreakdown = choice.mode;
+          // « Option » shows one measure: the first one shown
+          if (choice.mode === 'sections') state.timelineMeasures = new Set([measureKeys[0]]);
+          renderAll();
+        });
       }
-      measureSelect.addEventListener('change', () => { state.timelineMeasure = measureSelect.value; renderAll(); });
-      const splitLabel = htmlEl('label', { className: 'switch' }, row);
-      const splitBox = htmlEl('input', { attrs: { type: 'checkbox' } }, splitLabel);
-      splitLabel.append('Une courbe par section');
-      splitBox.checked = split;
-      splitBox.disabled = splitSections === null;
-      splitLabel.title = splitSections === null
-        ? `Sélectionnez entre 2 et ${SERIES_COLORS.length} sections dans le filtre des sections pour les comparer.`
-        : 'Tracer une courbe par section sélectionnée.';
-      splitBox.addEventListener('change', () => { state.timelineSplit = splitBox.checked; renderAll(); });
+    },
+    controls: body => {
+      // A breakdown by course has a single measure: no chips
+      if (courseBreakdown) return;
+      const row = htmlEl('div', { className: 'card-controls' }, body);
+      // « Global »: one toggle per measure, keyed with the colour of its line; the last one shown cannot be turned off.
+      // « Option »: a single choice, the measure broken down
+      const measureChips = htmlEl('div', {
+        className: 'chips',
+        attrs: split ? { role: 'radiogroup', 'aria-label': 'Mesure ventilée par option' } : { role: 'group', 'aria-label': 'Mesures affichées sur l’évolution' },
+      }, row);
+      if (split) htmlEl('span', { className: 'chips-caption', text: 'Mesure :' }, measureChips);
+      for (const [key, item] of Object.entries(TIMELINE_MEASURES)) {
+        const pressed = shownMeasureKeys.includes(key);
+        const chip = htmlEl('button', {
+          className: 'chip measure-chip',
+          attrs: split ? { type: 'button', role: 'radio', 'aria-checked': String(pressed) } : { type: 'button', 'aria-pressed': String(pressed) },
+        }, measureChips);
+        if (pressed && !split) htmlEl('span', { className: 'series-key', style: { background: measureColor(key) } }, chip);
+        chip.append(item.label);
+        const isLast = !split && pressed && measureKeys.length === 1;
+        chip.setAttribute('aria-disabled', String(isLast));
+        if (isLast) chip.title = 'Au moins une mesure reste affichée.';
+        chip.addEventListener('click', () => {
+          if (isLast) return;
+          if (split) {
+            state.timelineMeasures = new Set([key]);
+          } else {
+            if (pressed) state.timelineMeasures.delete(key); else state.timelineMeasures.add(key);
+            // A breakdown waiting to apply is dropped: the measures are now chosen for « Global »
+            state.timelineBreakdown = 'none';
+          }
+          renderAll();
+        });
+      }
     },
     table: {
-      columns: [{ label: 'Session' }, ...(split ? [{ label: 'Section' }] : []), ...figureColumns],
+      columns: [{ label: 'Session' }, ...(split ? [{ label: courseBreakdown ? courseBreakdown.column : 'Option' }] : []), ...figureColumns],
       rows: loadedSlots.flatMap(entry => split
         ? [...seriesList.map((series, index) => [sessionName(entry.label), series.name, ...figureCells(entry.figures[index])]),
-          [sessionName(entry.label), 'Toutes les sections sélectionnées', ...figureCells(entry.overall)]]
+          [sessionName(entry.label), overallName, ...figureCells(entry.overall)]]
         : [[sessionName(entry.label), ...figureCells(entry.overall)]]),
     },
     chart: body => {
-      const width = Math.max(260, body.clientWidth);
-      const height = 280;
-      const margin = { top: 24, right: 12, bottom: 44, left: 48 };
-      const plotWidth = width - margin.left - margin.right;
-      const plotHeight = height - margin.top - margin.bottom;
-      const band = plotWidth / slots.length;
-      const xFor = index => margin.left + band * (index + 0.5);
-      const values = loadedSlots.flatMap(entry => [...entry.figures, ...(split ? [entry.overall] : [])].map(pointValue)).filter(value => value !== null);
-      let ticks = niceTicks(Math.max(...values, 0), 4, measure.kind === 'count');
-      if (measure.kind === 'rate' && ticks[ticks.length - 1] > 1) ticks = [0, 0.25, 0.5, 0.75, 1];
-      const top = ticks[ticks.length - 1];
-      const yFor = value => margin.top + plotHeight - (value / top) * plotHeight;
-      const tickFormat = measure.kind === 'rate' ? formatTickPercent : tick => formatCount(tick);
-      const svg = svgEl('svg', { width, height, role: 'img', 'aria-label': `${measure.label} par session d’examen` }, body);
-
-      slots.forEach((entry, index) => {
-        if (entry.current) svgEl('rect', { class: 'slot-band', x: margin.left + band * index, y: margin.top, width: band, height: plotHeight, rx: 6 }, svg);
-      });
-      for (const tick of ticks) {
-        svgEl('line', { class: tick === 0 ? 'baseline' : 'gridline', x1: margin.left, x2: width - margin.right, y1: yFor(tick), y2: yFor(tick) }, svg);
-        svgEl('text', { x: margin.left - 6, y: yFor(tick) + 4, 'text-anchor': 'end' }, svg).textContent = tickFormat(tick);
-      }
-      // Session names on two lines; shortened when the slots are narrow
-      const narrow = band < 64;
-      slots.forEach((entry, index) => {
-        const startYear = Math.floor(entry.slot / 2);
-        const yearText = narrow ? `${String(startYear).slice(2)}-${String(startYear + 1).slice(2)}` : `${startYear}-${String(startYear + 1).slice(2)}`;
-        const cycleText = entry.status === 'missing' ? (narrow ? 'aucun' : 'pas de données') : narrow ? `/${(entry.slot % 2) + 1}` : `cycle ${(entry.slot % 2) + 1}`;
-        const className = entry.current ? 'tick-current' : entry.status === 'ok' ? '' : 'tick-missing';
-        const text = svgEl('text', { x: xFor(index), y: height - 24, 'text-anchor': 'middle', class: className }, svg);
-        svgEl('tspan', { x: xFor(index), dy: 0 }, text).textContent = yearText;
-        svgEl('tspan', { x: xFor(index), dy: 15 }, text).textContent = cycleText;
-      });
-
-      // Hover layer: one target per session, each followed by its crosshair (shown by CSS on hover or focus)
-      slots.forEach((entry, index) => {
-        const hit = svgEl('rect', { class: 'hit', x: margin.left + band * index, y: margin.top, width: band, height: plotHeight }, svg);
-        svgEl('line', { class: 'crosshair', x1: xFor(index), x2: xFor(index), y1: margin.top, y2: margin.top + plotHeight }, svg);
-        if (entry.status !== 'ok') {
-          const reason = { missing: 'Pas de données pour cette session', failed: 'Le fichier de données n’a pas pu être lu', loading: 'Chargement…' }[entry.status];
-          setTip(hit, { value: sessionName(entry.label), label: reason });
-        } else if (split) {
-          setTip(hit, {
-            value: sessionName(entry.label), label: measure.label,
-            lines: [...seriesList.map((series, seriesIndex) => `${series.name} : ${format(pointValue(entry.figures[seriesIndex]))} (${formatCount(entry.figures[seriesIndex].candidates)} candidats)`),
-              `Toutes les sections sélectionnées : ${format(pointValue(entry.overall))}`],
-          });
-        } else {
-          const figures = entry.overall;
-          setTip(hit, {
-            value: format(pointValue(figures)), label: `${measure.label} · ${sessionName(entry.label)}`, color: 'var(--series-1)',
-            lines: [
-              `${formatCount(figures.candidates)} candidats · ${formatCount(figures.passedCandidates)} diplômés (${formatPercent(figures.diplomaRate)})`,
-              `Présents à tous les examens : ${formatCount(figures.satEveryExamPassedCount)} diplômés sur ${formatCount(figures.satEveryExamCount)} (${formatPercent(figures.satEveryExamDiplomaRate)})`,
-              `Absents à au moins un examen : ${formatCount(figures.absentOrZeroCount)} (${formatPercent(figures.absentOrZeroShare)})`,
-              `Matières réussies ${formatPercent(figures.subjectPass)} · note moyenne ${formatByKind('grade', figures.mean)}`,
-            ],
-          });
-        }
-      });
-
-      // Lines break where a session has no point; markers mark every point, even an isolated one
-      const drawSeries = (valueAt, className, color) => {
-        let path = '';
-        let penDown = false;
-        slots.forEach((entry, index) => {
-          const value = entry.status === 'ok' ? valueAt(entry) : null;
-          if (value === null) { penDown = false; return; }
-          path += `${penDown ? 'L' : 'M'}${xFor(index)},${yFor(value)}`;
-          penDown = true;
-        });
-        if (path) svgEl('path', { class: className, d: path, ...(color ? { stroke: color } : {}) }, svg);
+      const values = loadedSlots.flatMap(entry => [
+        ...seriesList.map((series, seriesIndex) => seriesValue(entry, seriesIndex)),
+        ...(split ? [pointValue(entry.overall, splitMeasureKey)] : []),
+      ]).filter(value => value !== null);
+      let ticks = niceTicks(Math.max(...values, 0) * (1 + TIMELINE_HEADROOM), 4);
+      if (ticks[ticks.length - 1] > 1) ticks = [0, 0.25, 0.5, 0.75, 1];
+      const singleTip = entry => {
+        const figures = entry.overall;
+        return {
+          value: format(seriesValue(entry, 0)), label: `${seriesList[0].name} · ${sessionName(entry.label)}`, color: seriesList[0].color,
+          lines: [
+            `${formatCount(figures.candidates)} candidats`,
+            `Présents à tous les examens : ${formatCount(figures.satEveryExamPassedCount)} diplômés sur ${formatCount(figures.satEveryExamCount)} (${formatPercent(figures.satEveryExamDiplomaRate)})`,
+            `Absents à au moins un examen : ${formatCount(figures.absentOrZeroCount)} (${formatPercent(figures.absentOrZeroShare)})`,
+            `Épreuves d’option réussies ${formatPercent(figures.tradeSubjectPass)} · cours généraux réussis ${formatPercent(figures.generalSubjectPass)}`,
+          ],
+        };
       };
-      if (split) drawSeries(entry => pointValue(entry.overall), 'overall-line');
-      seriesList.forEach((series, seriesIndex) => drawSeries(entry => pointValue(entry.figures[seriesIndex]), 'series-line', series.color));
-      seriesList.forEach((series, seriesIndex) => {
-        slots.forEach((entry, index) => {
-          const value = entry.status === 'ok' ? pointValue(entry.figures[seriesIndex]) : null;
-          if (value !== null) svgEl('circle', { class: 'marker', cx: xFor(index), cy: yFor(value), r: 4.5, fill: series.color }, svg);
+      // Several lines: highest value first, as the lines lie on the chart, lines with no point last;
+      // a split adds its group sizes and the dashed line
+      const rowsTip = entry => {
+        const seriesRows = seriesList.map((series, seriesIndex) => ({ series, figures: entry.figures[seriesIndex], value: seriesValue(entry, seriesIndex) }))
+          .filter(row => !hideable || !hiddenTimelineLines.has(row.series.name))
+          .sort((first, second) => (second.value ?? -Infinity) - (first.value ?? -Infinity));
+        return {
+          value: sessionName(entry.label), label: split ? TIMELINE_MEASURES[splitMeasureKey].label : '', hoverOnly: true,
+          rows: [
+            ...seriesRows.map(row => ({ name: row.series.shortName || row.series.name, value: format(row.value), detail: split ? groupSize(row.figures) : '', color: row.series.color })),
+            ...(split ? [{ name: overallName, value: format(pointValue(entry.overall, splitMeasureKey)), dashed: true }] : []),
+          ],
+        };
+      };
+      // A line hidden from the legend is not drawn; the axis stays the same, so the other lines do not move
+      const isShown = series => !hideable || !hiddenTimelineLines.has(series.name);
+      const drawnSeries = seriesList.filter(isShown);
+      // The legend is built first, so the chart gets the width left beside it; its entries use the chart once drawn
+      const sideLegend = body.clientWidth >= TIMELINE_SIDE_LEGEND_MIN_WIDTH;
+      const layout = htmlEl('div', { className: `timeline-layout${sideLegend ? ' side-legend' : ''}` }, body);
+      const legend = htmlEl('div', { className: 'legend' }, layout);
+      const chartArea = htmlEl('div', { className: 'timeline-chart' }, layout);
+      let highlight = () => {};
+
+      // The legend names every line, even a single one. Several lines: hovering or focusing an entry fades the
+      // other lines; in a split, clicking it hides or shows its line
+      const firstLineIndex = split ? 1 : 0;   // the dashed line comes first in the lines given to the chart
+      for (const series of seriesList) {
+        const shown = isShown(series);
+        const item = hideable
+          ? htmlEl('button', { className: 'legend-item', attrs: { type: 'button', 'aria-pressed': String(shown), title: `${series.name} : ${shown ? 'masquer' : 'afficher'} la courbe` } }, legend)
+          : htmlEl('span', {}, legend);
+        htmlEl('span', { className: 'series-key', style: { background: series.color } }, item);
+        item.append(series.shortName || series.name);
+        if (seriesList.length < 2) continue;
+        const lineIndex = shown ? drawnSeries.indexOf(series) + firstLineIndex : null;
+        const focusLine = focused => highlight(focused ? lineIndex : null);
+        item.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') focusLine(true); });
+        item.addEventListener('pointerleave', () => focusLine(false));
+        if (!hideable) continue;
+        item.addEventListener('focus', () => focusLine(true));
+        item.addEventListener('blur', () => focusLine(false));
+        item.addEventListener('click', () => {
+          if (hiddenTimelineLines.has(series.name)) hiddenTimelineLines.delete(series.name); else hiddenTimelineLines.add(series.name);
+          renderAll();
         });
-      });
-      // One line: its latest value is labelled; several lines: the legend, tooltip and table carry the values
-      if (!split) {
-        const lastIndex = slots.map((entry, index) => entry.status === 'ok' && pointValue(entry.overall) !== null ? index : -1).filter(index => index >= 0).pop();
-        if (lastIndex !== undefined) {
-          const value = pointValue(slots[lastIndex].overall);
-          const labelText = format(value);
-          const nearEdge = xFor(lastIndex) + textWidth(labelText, '600 12px system-ui') / 2 > width;
-          svgEl('text', { class: 'value-label', x: nearEdge ? width : xFor(lastIndex), y: yFor(value) - 10, 'text-anchor': nearEdge ? 'end' : 'middle' }, svg).textContent = labelText;
-        }
+      }
+      // The dashed reference line, set apart from the entries that can be clicked
+      if (split) {
+        const overallItem = htmlEl('span', { className: 'legend-reference' }, legend);
+        htmlEl('span', { className: 'line-key' }, overallItem);
+        overallItem.append(overallName);
       }
 
-      const legend = htmlEl('div', { className: 'legend' }, body);
-      if (split) {
-        for (const series of seriesList) {
-          const item = htmlEl('span', {}, legend);
-          htmlEl('span', { className: 'series-key', style: { background: series.color } }, item);
-          item.append(series.name);
-        }
-        const overallItem = htmlEl('span', {}, legend);
-        htmlEl('span', { className: 'line-key' }, overallItem);
-        overallItem.append('Toutes les sections sélectionnées');
-      }
-      if (loadedSessionLabel) {
-        const currentItem = htmlEl('span', {}, legend);
-        htmlEl('span', { className: 'key', style: { background: 'var(--wash)', outline: '1px solid var(--border)' } }, currentItem);
-        currentItem.append(`Session affichée dans les autres panneaux (${sessionName(loadedSessionLabel)})`);
-      }
+      highlight = drawTimelineChart(chartArea, {
+        slots, ticks, tickFormat: formatTickPercent, format,
+        width: Math.max(260, chartArea.clientWidth), height: 280, margin: { top: 24, right: 12, bottom: 44, left: 48 },
+        ariaLabel: `${shownMeasureKeys.map(key => TIMELINE_MEASURES[key].label).join(', ')} par session d’examen`,
+        lines: [
+          ...(split ? [{ valueAt: entry => pointValue(entry.overall, splitMeasureKey), dashed: true }] : []),
+          ...drawnSeries.map(series => ({ valueAt: entry => seriesValue(entry, seriesList.indexOf(series)), color: series.color })),
+        ],
+        tipFor: seriesList.length > 1 || split ? rowsTip : singleTip,
+      });
     },
   });
 }
@@ -280,18 +549,17 @@ function renderHistogram(view) {
   for (const row of view.graded) {
     const bin = bins[Math.max(0, Math.min(20, Math.floor(row.note)))];
     bin.count++;
-    if (row.note >= state.passMark) bin.passes++;
+    if (row.note >= PASS_MARK) bin.passes++;
   }
   const total = view.graded.length;
   const binLabel = bin => bin.grade === 20 ? '20' : `de ${bin.grade} à moins de ${bin.grade + 1}`;
-  const binFill = bin => bin.grade >= state.passMark ? 'var(--pass)' : 'var(--fail)';
+  const binFill = bin => bin.grade >= PASS_MARK ? 'var(--pass)' : 'var(--fail)';
   renderCard('histogram', {
-    subtitle: 'Notes des examens comptés, par note entière sur 20.',
     info: 'Les absences et les notes de 0 ne sont pas comptées : chaque 0 compte comme une absence, la notification encodant la plupart des absences par un 0. ' +
       'Le panneau « Absences par examen » les compte.',
     empty: total ? null : 'Aucune note ne correspond à ces filtres.',
     table: {
-      columns: [{ label: 'Note' }, { label: 'Notes', numeric: true }, { label: 'Proportion', numeric: true }, { label: `${formatGrade(state.passMark)} ou plus`, numeric: true }],
+      columns: [{ label: 'Note' }, { label: 'Notes', numeric: true }, { label: 'Proportion', numeric: true }, { label: `${formatGrade(PASS_MARK)} ou plus`, numeric: true }],
       rows: bins.map(bin => [binLabel(bin), formatCount(bin.count), formatPercent(total ? bin.count / total : null), formatCount(bin.passes)]),
     },
     chart: body => {
@@ -337,14 +605,14 @@ function renderHistogram(view) {
           svgEl('text', { class: 'value-label', x: x + band / 2, y: yFor(bin.count) - 6, 'text-anchor': 'middle' }, svg).textContent = formatCount(bin.count);
         }
       });
-      const passX = margin.left + (Math.min(state.passMark, 20.999) / 21) * plotWidth;
+      const passX = margin.left + (Math.min(PASS_MARK, 20.999) / 21) * plotWidth;
       svgEl('line', { class: 'refline', x1: passX, x2: passX, y1: passLabelY - 9, y2: margin.top + plotHeight }, svg);
       // Near the right edge the label goes to the left of the line so it is not cut off
       const labelOnLeft = passX > width - margin.right - 90;
       const passLabel = svgEl('text', { x: labelOnLeft ? passX - 5 : passX + 5, y: passLabelY, 'text-anchor': labelOnLeft ? 'end' : 'start' }, svg);
-      passLabel.textContent = `Seuil de réussite ${formatGrade(state.passMark)}`;
+      passLabel.textContent = `Seuil de réussite ${formatGrade(PASS_MARK)}`;
       const legend = htmlEl('div', { className: 'legend' }, body);
-      for (const [fill, text] of [['var(--fail)', `Moins de ${formatGrade(state.passMark)}`], ['var(--pass)', `${formatGrade(state.passMark)} ou plus`]]) {
+      for (const [fill, text] of [['var(--fail)', `Moins de ${formatGrade(PASS_MARK)}`], ['var(--pass)', `${formatGrade(PASS_MARK)} ou plus`]]) {
         const item = htmlEl('span', {}, legend);
         htmlEl('span', { className: 'key', style: { background: fill } }, item);
         item.append(text);
@@ -381,7 +649,7 @@ function renderGroupPanel(panelId, view, groups, groupName) {
   const overall = view.summary[metricKey];
   const scaleMax = metric.kind === 'rate' ? 1 : 20;
   const tickFormat = metric.kind === 'rate' ? formatTickPercent : tick => formatCount(tick);
-  const isSection = groupName === 'section';
+  const isSection = panelId === 'sections';
   // The selected metric already has its own column right after the name, so its fixed column is left out
   const extraColumns = [
     { label: 'Candidats', format: group => formatCount(group.candidates) },
@@ -393,14 +661,16 @@ function renderGroupPanel(panelId, view, groups, groupName) {
     { metricKey: 'diplomaRate', label: 'Taux de diplômés', format: group => formatPercent(group.diplomaRate) },
   ].filter(column => column.metricKey !== metricKey);
   renderCard(panelId, {
-    subtitle: `${metric.label} par ${groupName}, de la valeur la plus haute à la plus basse.` +
-      (isSection ? '' : ' Un cours technique donné dans plusieurs sections est un examen différent dans chacune : il est compté par section.'),
-    info: 'Les absences et les notes de 0 ne sont pas comptées dans les notes. ' + referenceText(metricKey, isSection),
-    note: hiddenCount ? `${hiddenCount} ${isSection ? plural(hiddenCount, 'section masquée', 'sections masquées') : plural(hiddenCount, 'matière masquée', 'matières masquées')} : ` +
+    // The setting « Comparer les groupes par » picks the measure: the subtitle names it
+    subtitle: metric.label,
+    info: 'Les absences et les notes de 0 ne sont pas comptées dans les notes. ' +
+      (isSection ? '' : 'Un cours technique donné dans plusieurs options est un examen différent dans chacune : il est compté par option. ') +
+      referenceText(metricKey, isSection),
+    note: hiddenCount ? `${hiddenCount} ${isSection ? plural(hiddenCount, 'option masquée', 'options masquées') : plural(hiddenCount, 'matière masquée', 'matières masquées')} : ` +
       `moins de ${state.minGroup} ${DENOMINATOR_LABELS[metric.denominator]}, ou aucune valeur.` : '',
     empty: shown.length ? null : `Aucune ${groupName} n’atteint la taille minimale de groupe (${state.minGroup}).`,
     table: {
-      columns: [{ label: isSection ? 'Section' : 'Matière' }, { label: metric.label, numeric: true },
+      columns: [{ label: isSection ? 'Option' : 'Matière' }, { label: metric.label, numeric: true },
         ...extraColumns.map(column => ({ label: column.label, numeric: true }))],
       rows: shown.map(group => [group.key, formatMetric(metricKey, group[metricKey]), ...extraColumns.map(column => column.format(group))]),
     },
@@ -432,18 +702,17 @@ function renderHeatmap(view) {
   const colorFor = value => {
     if (metric.kind === 'grade') {
       const mid = cssVar('--div-mid');
-      if (value >= state.passMark) return mixColors(mid, cssVar('--div-pos'), state.passMark >= 20 ? 1 : (value - state.passMark) / (20 - state.passMark));
-      return mixColors(mid, cssVar('--div-neg'), state.passMark <= 0 ? 1 : (state.passMark - value) / state.passMark);
+      if (value >= PASS_MARK) return mixColors(mid, cssVar('--div-pos'), (value - PASS_MARK) / (20 - PASS_MARK));
+      return mixColors(mid, cssVar('--div-neg'), (PASS_MARK - value) / PASS_MARK);
     }
     return mixColors(cssVar('--seq-lo'), cssVar('--seq-hi'), value);
   };
 
   renderCard('heatmap', {
-    subtitle: `${metric.label} pour chaque matière enseignée dans au moins deux sections (cases d’au moins ${state.minGroup} ${DENOMINATOR_LABELS[metric.denominator]}).`,
-    note: metric.kind === 'grade' ? `Rouge sous le seuil de réussite (${formatGrade(state.passMark)}), gris au seuil, bleu au-dessus.` : '',
-    empty: sharedCells.length ? null : 'Aucune matière n’atteint la taille minimale de groupe dans deux sections ou plus. Diminuez la taille minimale ou élargissez les filtres.',
+    subtitle: metric.label,
+    empty: sharedCells.length ? null : 'Aucune matière n’atteint la taille minimale de groupe dans deux options ou plus. Diminuez la taille minimale ou élargissez les filtres.',
     table: {
-      columns: [{ label: 'Matière' }, { label: 'Section' }, { label: metric.label, numeric: true }, { label: 'Candidats', numeric: true }, { label: 'Notes', numeric: true }],
+      columns: [{ label: 'Matière' }, { label: 'Option' }, { label: metric.label, numeric: true }, { label: 'Candidats', numeric: true }, { label: 'Notes', numeric: true }],
       rows: subjectOrder.flatMap(subject => sectionOrder.filter(section => cellMap.has(`${subject}\u0000${section}`)).map(section => {
         const cell = cellMap.get(`${subject}\u0000${section}`);
         return [subject, section, formatMetric(metricKey, cell[metricKey]), formatCount(cell.candidates), formatCount(cell.grades)];
@@ -470,8 +739,8 @@ function renderHeatmap(view) {
       const legend = htmlEl('div', { className: 'scale-legend' }, body);
       if (metric.kind === 'grade') {
         htmlEl('span', { text: '0' }, legend);
-        htmlEl('span', { className: 'scale-bar', style: { background: `linear-gradient(to right, ${cssVar('--div-neg')}, ${cssVar('--div-mid')} ${(state.passMark / 20) * 100}%, ${cssVar('--div-pos')})` } }, legend);
-        htmlEl('span', { text: `20 · milieu de l’échelle = seuil de réussite (${formatGrade(state.passMark)})` }, legend);
+        htmlEl('span', { className: 'scale-bar', style: { background: `linear-gradient(to right, ${cssVar('--div-neg')}, ${cssVar('--div-mid')} ${(PASS_MARK / 20) * 100}%, ${cssVar('--div-pos')})` } }, legend);
+        htmlEl('span', { text: `20 · milieu de l’échelle = seuil de réussite (${formatGrade(PASS_MARK)})` }, legend);
       } else {
         htmlEl('span', { text: '0' }, legend);
         htmlEl('span', { className: 'scale-bar', style: { background: `linear-gradient(to right, ${cssVar('--seq-lo')}, ${cssVar('--seq-hi')})` } }, legend);
@@ -506,9 +775,8 @@ function renderAbsences(view) {
   const overallShare = registeredRows.length ? totalAbsent / registeredRows.length : null;
   const valueText = group => `${formatPercent(group.share)} (${formatCount(group.absent)})`;
   renderCard('absences', {
-    subtitle: 'Proportion des inscrits à chaque examen de cette session qui sont absents ou ont obtenu 0, de la plus haute à la plus basse. ' +
-      'Un cours technique donné dans plusieurs sections est compté par section.',
-    info: `${ABSENCE_RULE_TEXT} Les examens dispensés ne sont pas comptés. Ce panneau ne dépend ni des types d’inscription comptés ni du seuil de réussite. ` +
+    subtitle: 'Part des inscrits absents ou avec un 0.',
+    info: `${ABSENCE_RULE_TEXT} Un cours technique donné dans plusieurs options est compté par option. Les examens dispensés ne sont pas comptés. Ce panneau ne dépend pas des types d’inscription comptés. ` +
       'La ligne de référence est la moyenne des barres pondérée par leur nombre d’inscrits, examens masqués compris.',
     note: hiddenCount ? `${hiddenCount} ${plural(hiddenCount, 'examen masqué', 'examens masqués')} : moins de ${state.minGroup} inscrits.` : '',
     empty: shown.length ? null : `Aucun examen n’a ${state.minGroup} inscrits ou plus avec ces filtres.`,
@@ -541,9 +809,9 @@ function renderBlocking(view) {
   const items = [...counts.entries()].map(([key, count]) => ({ key, count, share: count / failedCount }))
     .sort((a, b) => b.count - a.count || a.key.localeCompare(b.key, 'fr'));
   renderCard('blocking', {
-    subtitle: `Pour les ${formatCount(failedCount)} ${plural(failedCount, 'candidat ajourné', 'candidats ajournés')} : combien n’ont pas réussi chaque matière, de la plus fréquente à la moins fréquente.`,
-    info: `Une matière n’est pas réussie quand le candidat est absent, a obtenu 0, ou moins de ${DEFAULT_PASS_MARK}/20, le seuil du jury. ` +
-      'Une dispense compte comme réussie. Ce panneau ne dépend ni des types d’inscription comptés ni du seuil de réussite choisi ci-dessus.',
+    subtitle: `Parmi les ${formatCount(failedCount)} ${plural(failedCount, 'candidat ajourné', 'candidats ajournés')}, combien n’ont pas réussi chaque matière.`,
+    info: `Une matière n’est pas réussie quand le candidat est absent, a obtenu 0, ou moins de ${PASS_MARK}/20. ` +
+      'Une dispense compte comme réussie. Ce panneau ne dépend pas des types d’inscription comptés.',
     empty: items.length ? null : 'Aucun candidat ajourné ne correspond à ces filtres.',
     table: {
       columns: [{ label: 'Matière' }, { label: 'Ajournés qui ne l’ont pas réussie', numeric: true }, { label: 'Proportion des ajournés', numeric: true }],
@@ -598,8 +866,8 @@ function renderOption(view) {
     : '';
   renderCard('option', {
     info: 'Les épreuves d’option sont les cours du métier, pas les cours généraux ; une épreuve fusionnée compte pour une. ' +
-      `Une épreuve est réussie avec ${DEFAULT_PASS_MARK}/20 ou plus, le seuil du jury ; une absence ou un 0 compte comme ratée. ` +
-      'Ce panneau ne dépend ni des filtres de matières, ni des types d’inscription comptés, ni du seuil de réussite choisi ci-dessus.',
+      `Une épreuve est réussie avec ${PASS_MARK}/20 ou plus ; une absence ou un 0 compte comme ratée. ` +
+      'Ce panneau ne dépend ni des filtres de matières ni des types d’inscription comptés.',
     empty: withOption.length ? null : 'Aucun candidat filtré n’est inscrit à une épreuve d’option à cette session.',
     table: {
       columns: [{ label: 'Indicateur' }, { label: 'Candidats', numeric: true }],

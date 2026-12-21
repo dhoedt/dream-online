@@ -10,7 +10,7 @@
   --wash: rgba(11, 11, 11, 0.045);
   --series-1: #257de0;
   /* Categorical slots 2-6, in the validated order (timeline: one line per section) */
-  --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac; --series-6: #008a17;
+  --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600; --series-5: #ee7fac; --series-6: #008a17; --series-7: #8b5cd6; --series-8: #9a6a3a;
   --muted-fill: #cfcfcf;
   --pass: #257de0;
   --fail: #dc3c3d;
@@ -33,7 +33,7 @@
     --surface: #191919; --page: #0b0b0b; --ink: #efefef; --ink-2: #9c9c9c;
     --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --wash: rgba(255, 255, 255, 0.06);
     --series-1: #338ced; --muted-fill: #3d3d3d; --pass: #338ced; --fail: #eb6263; --absent: #5e5e5e; --not-present: #9a9a9a; --on-not-present: #0b0b0b;
-    --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23;
+    --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23; --series-7: #a783ec; --series-8: #b8875a;
     --on-pass: #ffffff; --on-fail: #ffffff; --on-absent: #ffffff;
     --div-neg: #eb6263; --div-mid: #383838; --div-pos: #338ced; --seq-lo: #16263b; --seq-hi: #9dc8f7;
     --empty-cell: #222222;
@@ -44,7 +44,7 @@
   --surface: #191919; --page: #0b0b0b; --ink: #efefef; --ink-2: #9c9c9c;
   --grid: #303030; --axis: #474747; --border: rgba(255, 255, 255, 0.10); --wash: rgba(255, 255, 255, 0.06);
   --series-1: #338ced; --muted-fill: #3d3d3d; --pass: #338ced; --fail: #eb6263; --absent: #5e5e5e; --not-present: #9a9a9a; --on-not-present: #0b0b0b;
-  --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23;
+  --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05; --series-5: #e24d8b; --series-6: #0aac23; --series-7: #a783ec; --series-8: #b8875a;
   --on-pass: #ffffff; --on-fail: #ffffff; --on-absent: #ffffff;
   --div-neg: #eb6263; --div-mid: #383838; --div-pos: #338ced; --seq-lo: #16263b; --seq-hi: #9dc8f7;
   --empty-cell: #222222;
@@ -105,6 +105,8 @@ h2 { font-size: 16px; margin: 0; font-weight: 620; }
 .section-switch button:hover { color: var(--ink); }
 .section-switch button[aria-pressed="true"] { background: var(--surface); color: var(--series-1); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
 .section-switch button:focus-visible { outline: 2px solid var(--series-1); outline-offset: 0; }
+.section-switch button[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.section-switch button[aria-disabled="true"]:hover { color: var(--ink-2); }
 /* Drop-down used instead of the pill switch when there are too many sections for one row */
 .section-select { min-height: 36px; border-radius: 999px; padding-left: 12px; }
 @media (max-width: 640px) {
@@ -222,9 +224,15 @@ body[data-view="advanced"] .filters { position: static; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { border: 1px solid var(--border); background: transparent; color: var(--ink-2); border-radius: 999px; padding: 3px 12px 3px 10px; min-height: 30px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; border-style: dashed; }
 .chip .icon { width: 14px; height: 14px; }
-.chip[aria-pressed="true"] { background: var(--surface); color: var(--ink); border-color: var(--axis); border-style: solid; }
+.chip[aria-pressed="true"], .chip[aria-checked="true"] { background: var(--surface); color: var(--ink); border-color: var(--axis); border-style: solid; }
 .chip[aria-pressed="true"] .icon { color: var(--series-1); }
+/* Label before chips that are a single choice */
+.chips-caption { align-self: center; font-size: 13px; color: var(--ink-2); margin-right: 2px; }
 .chip:hover { background: var(--wash); }
+/* Timeline measures: the key of a measure's line inside its chip; the last chip pressed cannot be turned off */
+.measure-chip .series-key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.chip.measure-chip[aria-disabled="true"] { cursor: default; }
+.chip.measure-chip[aria-disabled="true"]:hover { background: var(--surface); }
 
 /* Cards */
 main { padding: 24px 0 72px; display: grid; gap: 20px; }
@@ -232,6 +240,18 @@ main { padding: 24px 0 72px; display: grid; gap: 20px; }
 .card[hidden] { display: none; }
 .card-head { display: flex; gap: 12px; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
 .card-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 14px; }
+/* A panel's main setting, next to its title, right before the icon buttons; under the title when the card is narrow */
+.card-head { flex-wrap: wrap; }
+/* Centred on the title's line (about 24px high), as the icon buttons are: a 32px switch raised by 4px */
+.card-head-controls { margin-left: auto; margin-top: -4px; }
+.card-head-controls .section-switch { min-height: 32px; }
+.card-head-controls .section-switch button { padding: 0 14px; }
+.card-head-controls:empty { display: none; }
+@container (max-width: 640px) {
+  /* The title and the icon buttons keep the first line; the setting takes its own line under them */
+  /* `.card-head` first: this wins over the touch-screen offset, which comes later in the file */
+  .card-head .card-head-controls { order: 1; flex-basis: 100%; margin-left: 0; margin-top: 0; }
+}
 .card-title { display: flex; align-items: center; gap: 8px; }
 .card-title .icon { color: var(--series-1); width: 18px; height: 18px; }
 .card-actions { display: flex; gap: 2px; margin: -4px -6px 0 0; }
@@ -297,6 +317,11 @@ svg .hit:hover + .column, svg .hit:focus + .column { filter: brightness(1.12); }
 svg .hit:focus { outline: none; }
 svg .hit:focus-visible { stroke: var(--ink); stroke-width: 1.5; }
 svg .value-label { fill: var(--ink); font-weight: 600; }
+/* Chart text (axes, values) stays selectable, without the text cursor of a field */
+svg text { cursor: default; }
+/* Timeline: a crosshair over the plot, where each session's column shows its values; the latest value's label sits
+   on the plot, so it gets the same cursor */
+.timeline-chart svg .hit, .timeline-chart svg .value-label { cursor: crosshair; }
 /* Timeline */
 svg .series-line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 svg .overall-line { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
@@ -305,6 +330,25 @@ svg .crosshair { stroke: var(--axis); stroke-width: 1; opacity: 0; }
 svg .hit:hover + .crosshair, svg .hit:focus-visible + .crosshair { opacity: 1; }
 svg .series-line, svg .overall-line, svg .marker, svg .crosshair, svg .slot-band { pointer-events: none; }
 svg .slot-band { fill: var(--wash); }
+/* Timeline with several lines: each point's value, shown for the session hovered or focused */
+svg .point-labels { display: none; pointer-events: none; }
+/* Timeline: the legend under the chart, or in a column left of it on a wide panel */
+.timeline-layout { display: flex; flex-direction: column; }
+.timeline-layout > .legend { order: 2; }
+.timeline-layout.side-legend { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 20px; align-items: center; }
+.timeline-layout.side-legend > .legend { order: 0; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 2px; margin-top: 0; width: 200px; padding-bottom: 44px; }
+/* Every entry of the side legend: the same box, its key on the first line of a name that wraps */
+.timeline-layout.side-legend > .legend > * { display: flex; align-items: flex-start; padding: 3px 6px; margin: 0 -6px; line-height: 18px; text-align: left; }
+.timeline-layout.side-legend > .legend > * > :first-child { flex-shrink: 0; margin-top: 7px; }
+.timeline-layout.side-legend > .legend > .legend-reference { margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--border); }
+/* A legend entry hovered or focused: the other lines fade */
+svg.has-focus .line-group:not(.focused) { opacity: 0.15; }
+.legend button.legend-item { display: inline-flex; align-items: center; text-align: left; border: 0; background: none; padding: 2px 4px; margin: -2px -4px; border-radius: 6px; font: inherit; color: inherit; cursor: pointer; }
+.legend button.legend-item:hover, .legend button.legend-item:focus-visible { color: var(--ink); background: var(--wash); }
+.legend button.legend-item[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }
+svg .point-labels.shown { display: inline; }
+svg .point-labels rect { fill: var(--surface); stroke-width: 1.5; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18)); }
+svg .point-labels text { font-weight: 650; font-size: 12px; fill: var(--ink); font-variant-numeric: tabular-nums; }
 svg text.tick-current { fill: var(--ink); font-weight: 600; }
 svg text.tick-missing { font-style: italic; }
 .card-controls { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: -6px 0 14px; }
@@ -361,6 +405,9 @@ table.data td.num, table.data th.num { text-align: right; }
 }
 @media (pointer: coarse) {
   .chip, .view-button, .other-sessions > summary, .section-switch, .section-select { min-height: 44px; }
+  /* The header's switch keeps the touch size, still centred on the title's line */
+  .card-head-controls { margin-top: -10px; }
+  .card-head-controls .section-switch { min-height: 44px; }
   .view-button { min-width: 44px; }
 }
 
@@ -481,6 +528,15 @@ table.data td.num, table.data th.num { text-align: right; }
 .tooltip .tip-key { width: 14px; border-top: 2px solid; display: inline-block; }
 .tooltip .tip-label { color: var(--ink-2); }
 .tooltip .tip-line { color: var(--ink); }
+.tooltip.tip-wide { max-width: 400px; }
+.tooltip .tip-rows { display: grid; grid-template-columns: auto 1fr auto auto; align-items: baseline; column-gap: 8px; row-gap: 3px; margin-top: 6px; }
+.tooltip .tip-rows .tip-key { align-self: center; }
+.tooltip .tip-name { min-width: 140px; }
+.tooltip .tip-number { font-weight: 650; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tooltip .tip-detail { color: var(--ink-2); font-size: 11.5px; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The reference row: a dashed key, below a separator */
+.tooltip .tip-rows .tip-key.tip-reference { border-top-style: dashed; border-color: var(--ink-2); margin-top: 7px; }
+.tooltip .tip-rows .tip-reference:not(.tip-key) { margin-top: 3px; padding-top: 4px; border-top: 1px solid var(--border); }
 
 /* Loader */
 .loader { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }

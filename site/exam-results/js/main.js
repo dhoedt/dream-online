@@ -104,7 +104,7 @@ function startExplorer(loaded) {
   sessionDatasets.set(loaded.session, loaded);
   showSession(loaded.session);
   document.getElementById('data-status').textContent =
-    `${formatCount(dataset.candidates.length)} candidats · ${dataset.sections.length} sections · ${dataset.subjects.length} matières`;
+    `${formatCount(dataset.candidates.length)} candidats · ${dataset.sections.length} options · ${dataset.subjects.length} matières`;
   document.getElementById('loader').remove();
   readHash();
   applyViewMode();
@@ -156,8 +156,8 @@ function refreshSubjectOptions() {
     { nullMeansAll: true, iconName: 'book', words: { all: 'Toutes les matières', none: 'Aucune matière', noun: 'matières' } });
 }
 
-// pinned: values listed first, above a divider, with a "Cibler" button that selects only them
-// words: summary texts { all, none, noun, focus }, e.g. "Toutes les sections", "Aucune section", "sections", "Sections ciblées"
+// pinned: values listed first, above a divider; selecting exactly them shows the "focus" summary
+// words: summary texts { all, none, noun, focus }, e.g. "Toutes les options", "Aucune option", "options", "Options ciblées"
 function createMultiSelect(containerId, stateKey, caption, options, { nullMeansAll, iconName, pinned = [], words }) {
   const pinnedValues = pinned.filter(value => options.some(option => option.value === value));
   options = [...pinnedValues.map(value => options.find(option => option.value === value)),
@@ -169,9 +169,6 @@ function createMultiSelect(containerId, stateKey, caption, options, { nullMeansA
   const menu = htmlEl('div', { className: 'menu' }, details);
   const top = htmlEl('div', { className: 'menu-top' }, menu);
   const search = htmlEl('input', { className: 'field', attrs: { type: 'search', placeholder: 'Filtrer cette liste', 'aria-label': `Filtrer la liste : ${caption.toLowerCase()}` } }, top);
-  const focusButton = pinnedValues.length
-    ? htmlEl('button', { className: 'link-button', text: 'Cibler', attrs: { type: 'button', title: `Uniquement ${pinnedValues.join(' et ')}` } }, top)
-    : null;
   const allButton = htmlEl('button', { className: 'link-button', text: 'Tout', attrs: { type: 'button' } }, top);
   const noneButton = htmlEl('button', { className: 'link-button', text: 'Aucun', attrs: { type: 'button' } }, top);
   const list = htmlEl('div', { className: 'options' }, menu);
@@ -211,7 +208,6 @@ function createMultiSelect(containerId, stateKey, caption, options, { nullMeansA
     details.classList.toggle('active', nullMeansAll && Boolean(selected));
   }
   list.addEventListener('change', () => apply(boxes.filter(box => box.input.checked).map(box => box.value)));
-  if (focusButton) focusButton.addEventListener('click', () => apply(pinnedValues));
   allButton.addEventListener('click', () => apply(options.map(option => option.value)));
   noneButton.addEventListener('click', () => apply([]));
   search.addEventListener('input', () => {
@@ -243,9 +239,9 @@ function buildFilters() {
     const note = headingCorrectionNote(option.value);
     return note ? { ...option, note, title: `${option.value}, ${note}. ${HEADING_CORRECTION_DISCLAIMER}` } : option;
   });
-  multiSelects.sections = createMultiSelect('filter-sections', 'sections', 'Sections', sectionOptions,
+  multiSelects.sections = createMultiSelect('filter-sections', 'sections', 'Options', sectionOptions,
     { nullMeansAll: true, iconName: 'layers', pinned: FOCUS_SECTIONS,
-      words: { all: 'Toutes les sections', none: 'Aucune section', noun: 'sections', focus: 'Sections ciblées' } });
+      words: { all: 'Toutes les options', none: 'Aucune option', noun: 'options', focus: 'Options ciblées' } });
   refreshSubjectOptions();
 
   const generalToggle = document.getElementById('toggle-general');
@@ -267,11 +263,6 @@ function buildFilters() {
   for (const [key, metric] of Object.entries(METRICS)) htmlEl('option', { text: metric.label, attrs: { value: key } }, metricSelect);
   metricSelect.addEventListener('change', () => { state.metric = metricSelect.value; renderAll(); });
 
-  const passInput = document.getElementById('filter-pass');
-  passInput.addEventListener('input', debounce(() => {
-    const value = Number(passInput.value);
-    if (passInput.value !== '' && Number.isFinite(value) && value >= 0 && value <= 20) { state.passMark = value; renderAll(); }
-  }, 200));
   const minInput = document.getElementById('filter-min');
   minInput.addEventListener('input', debounce(() => {
     const value = Math.round(Number(minInput.value));
@@ -292,8 +283,8 @@ function buildFilters() {
 
   document.getElementById('reset').addEventListener('click', () => {
     // Filters only: panel visibility, table views and the timeline's own settings are page layout, not filters
-    const { hiddenPanels, tableViews, timelineMeasure, timelineSplit } = state;
-    state = { ...defaultState(), hiddenPanels, tableViews, timelineMeasure, timelineSplit };
+    const { hiddenPanels, tableViews, timelineMeasures, timelineBreakdown } = state;
+    state = { ...defaultState(), hiddenPanels, tableViews, timelineMeasures, timelineBreakdown };
     syncControls();
     renderAll();
   });
@@ -305,7 +296,6 @@ function syncControls() {
   document.getElementById('filter-decision').value = state.decision;
   document.getElementById('filter-attendance').value = state.attendance;
   document.getElementById('filter-metric').value = state.metric;
-  document.getElementById('filter-pass').value = state.passMark;
   document.getElementById('filter-min').value = state.minGroup;
   document.getElementById('toggle-general').checked = state.showGeneral;
   for (const chip of document.querySelectorAll('#panel-toggles .chip')) chip.setAttribute('aria-pressed', String(!state.hiddenPanels.has(chip.dataset.panel)));
@@ -387,7 +377,7 @@ function renderDashboard() {
   renderOverview(view);
   renderTimeline(view);
   renderHistogram(view);
-  renderGroupPanel('sections', view, groupSummaries(view, row => row.section, candidate => candidate.section), 'section');
+  renderGroupPanel('sections', view, groupSummaries(view, row => row.section, candidate => candidate.section), 'option');
   renderGroupPanel('subjects', view, groupSummaries(view, subjectGroupKey(view.typedRows)), 'matière');
   renderHeatmap(view);
   renderAbsences(view);
