@@ -26,6 +26,8 @@ test("every page loads, with no broken link and no script error", async ({ page,
 
   // No page links to the exam results.
   const pathsToVisit = new Set(["/", "/exam-results/"]);
+  const idsByPath = new Map();
+  const anchorLinks = [];
   // A Set also goes through the paths added during the loop.
   for (const path of pathsToVisit) {
     currentPath = path;
@@ -41,12 +43,26 @@ test("every page loads, with no broken link and no script error", async ({ page,
     if (titleCount !== 1) {
       problems.push(`${path}: ${titleCount} visible h1, 1 expected`);
     }
+    const ids = await page.locator("[id]").evaluateAll((elements) => elements.map((element) => element.id));
+    idsByPath.set(path, ids);
     const links = await page.locator("a[href]").evaluateAll((anchors) => anchors.map((anchor) => anchor.href));
     for (const link of links) {
       const url = new URL(link);
-      if (url.origin === baseURL) {
-        pathsToVisit.add(url.pathname.replace(/index\.html$/, ""));
+      if (url.origin !== baseURL) {
+        continue;
       }
+      const targetPath = url.pathname.replace(/index\.html$/, "");
+      pathsToVisit.add(targetPath);
+      if (url.hash) {
+        anchorLinks.push({ path, targetPath, id: decodeURIComponent(url.hash.slice(1)) });
+      }
+    }
+  }
+
+  // Checked once every page has been visited, since a link can point to a page visited later.
+  for (const { path, targetPath, id } of anchorLinks) {
+    if (idsByPath.has(targetPath) && !idsByPath.get(targetPath).includes(id)) {
+      problems.push(`${path}: no element with the id "${id}" in ${targetPath}`);
     }
   }
 
