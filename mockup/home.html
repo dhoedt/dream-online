@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<!-- Clickable mockup of the platform: home, exam and step screens. Opens straight from disk, with the site's own colours. -->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette : plateforme AMPCR</title>
+<link rel="stylesheet" href="../site/css/style.css">
+<link rel="icon" href="data:,">
+<style>
+  body { padding: 0 0 4rem; }
+
+  main {
+    max-width: 60rem;
+    padding: 1.5rem 1rem 0;
+  }
+
+  h1:focus { outline: none; }
+  h2 { margin: 0; font-size: 1.2rem; line-height: 1.3; }
+  a { color: var(--accent); }
+
+  .mockup-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    padding: 0.4rem 1rem;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .mockup-bar button { padding: 0.2rem 0.7rem; }
+
+  .topbar {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .topbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 1.5rem;
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: 0 1rem;
+  }
+
+  .topbar a {
+    padding: 0.9rem 0 0.7rem;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .topbar a:hover { color: var(--text); }
+  .topbar a[aria-current] { border-bottom-color: var(--accent); color: var(--accent); }
+  .topbar .brand { margin-right: auto; color: var(--text); }
+
+  .card {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--surface);
+  }
+
+  /* A card that is a link as a whole. */
+  a.card { color: var(--text); text-decoration: none; }
+  a.card:hover { border-color: var(--accent); }
+  a.card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  a.card h2 { color: var(--accent); }
+
+  .card p { margin: 0.35rem 0; }
+  .muted { color: var(--muted); }
+
+  .button-link {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.4rem;
+    background: var(--accent);
+    color: var(--accent-text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .progress-title { margin-top: 1.5rem; }
+
+  /* The one thing to do next. */
+  .next-step {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0.75rem 0 2rem;
+    border-color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  }
+
+  .next-step strong { font-size: 1.2rem; }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+    gap: 1rem;
+    margin: 0.75rem 0 2rem;
+  }
+
+  .progress {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    margin: 0.75rem 0 0.35rem;
+    accent-color: var(--success);
+  }
+
+  .subject-card { margin-bottom: 1rem; }
+
+  .subject-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .step-list { margin: 0; padding: 0; list-style: none; }
+
+  .step-link {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 0.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .step-link:hover,
+  .step-link[aria-current] { background: var(--panel); }
+
+  .step-marker {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border: 2px solid var(--border);
+    border-radius: 50%;
+    color: var(--muted);
+  }
+
+  .step-marker.is-done {
+    border-color: var(--success);
+    background: var(--success-soft);
+    color: var(--success);
+  }
+
+  .step-check { margin-left: auto; color: var(--success); font-weight: 700; }
+
+  .kind-icon { display: inline-flex; vertical-align: -0.2em; }
+  .kind-icon svg { width: 1.2em; height: 1.2em; }
+
+  .step-title { display: flex; align-items: center; gap: 0.6rem; }
+  .step-title .kind-icon { flex: none; color: var(--accent); }
+
+  .step-kind { display: block; color: var(--muted); font-size: 0.8rem; }
+
+  .badge {
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .soon { border-style: dashed; }
+  .breadcrumb { margin: 0 0 1rem; font-size: 0.9rem; }
+
+  .step-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    align-items: start;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .placeholder {
+    display: grid;
+    place-items: center;
+    min-height: 14rem;
+    margin-bottom: 1rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 45rem) {
+    .step-layout { grid-template-columns: minmax(0, 1fr); }
+    .topbar .brand { flex-basis: 100%; padding-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="mockup-bar">
+  <span>Maquette, progression fictive&nbsp;:</span>
+  <button type="button" data-visit="new" aria-pressed="false">Première visite</button>
+  <button type="button" data-visit="returning" aria-pressed="true">Élève en cours</button>
+</div>
+
+<header class="topbar">
+  <nav class="topbar-inner" aria-label="Navigation principale">
+    <a class="brand" href="#accueil">DYL · AMPCR</a>
+    <a href="#theorie">Théorie</a>
+    <a href="#pratique">Pratique</a>
+    <a href="#flashcards">Flashcards</a>
+    <a href="#ressources">Ressources</a>
+  </nav>
+</header>
+
+<main id="screen"></main>
+
+<script>
+  const RESOURCE_URL = 'https://jurys.cfwb.be/jurys-secondaires/obtenir-mon-diplome/certificat-denseignement-secondaire-superieur-cess/cess-professionnel-p/';
+
+  // The drawing of each kind of step, in a 24 x 24 box.
+  const KIND_ICON_PATHS = {
+    'Leçon': '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+    'Exercice': '<path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a1 1 0 0 1 3 3l-9.013 9.014a2 2 0 0 1-.853.505l-2.873.84a.5.5 0 0 1-.62-.62l.84-2.873a2 2 0 0 1 .506-.852z"/>',
+    'Flashcards': '<rect x="2" y="8" width="15" height="12" rx="2"/><path d="M7 4h13a2 2 0 0 1 2 2v10"/>',
+  };
+
+  // The kind's name stays available on hover and to screen readers.
+  function kindIconHtml(kind) {
+    return `<span class="kind-icon" role="img" aria-label="${kind}" title="${kind}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${KIND_ICON_PATHS[kind]}</svg></span>`;
+  }
+
+  // A step shared by 2 exams keeps the same id, so it is done in both at once.
+  const SUBNET_LESSON = { id: 'lecon-subnet', kind: 'Leçon', title: 'Le masque de sous-réseau' };
+  const SUBNET_EXERCISE = { id: 'exercice-subnet', kind: 'Exercice', title: 'Le masque de sous-réseau' };
+  const flashcardStep = (id) => ({ id, kind: 'Flashcards', title: 'Réviser les cartes' });
+
+  const EXAMS = [
+    {
+      id: 'theorie',
+      title: 'Théorie',
+      subjects: [
+        { title: 'Hardware', steps: [flashcardStep('cartes-theorie-hardware')] },
+        { title: 'Software', steps: [flashcardStep('cartes-theorie-software')] },
+        {
+          title: 'Réseau',
+          steps: [
+            SUBNET_LESSON,
+            SUBNET_EXERCISE,
+            { id: 'exercice-osi', kind: 'Exercice', title: 'Les couches du modèle OSI' },
+            flashcardStep('cartes-theorie-reseau'),
+          ],
+        },
+      ],
+    },
+    {
+      id: 'pratique',
+      title: 'Pratique',
+      subjects: [
+        { title: 'Hardware', steps: [flashcardStep('cartes-pratique-hardware')] },
+        {
+          title: 'Software',
+          steps: [
+            { id: 'lecon-os', kind: 'Leçon', title: "Installer un système d'exploitation" },
+            flashcardStep('cartes-pratique-software'),
+          ],
+        },
+        { title: 'Réseau', steps: [SUBNET_LESSON, SUBNET_EXERCISE, flashcardStep('cartes-pratique-reseau')] },
+        { title: 'Raccourcis clavier', steps: [flashcardStep('cartes-pratique-raccourcis')] },
+      ],
+    },
+  ];
+
+  const RETURNING_STUDENT_STEPS = ['lecon-subnet', 'cartes-theorie-hardware'];
+
+  const screen = document.getElementById('screen');
+  let doneSteps = new Set(RETURNING_STUDENT_STEPS);
+
+  const stepsOf = (exam) => exam.subjects.flatMap((subject) => subject.steps);
+  const countDone = (steps) => steps.filter((step) => doneSteps.has(step.id)).length;
+  const nextStepOf = (exam) => stepsOf(exam).find((step) => !doneSteps.has(step.id));
+  const stepHref = (exam, step) => `#${exam.id}/${step.id}`;
+
+  function progressHtml(steps, label) {
+    const doneCount = countDone(steps);
+    return `
+      <progress class="progress" value="${doneCount}" max="${steps.length}" aria-label="${label}"></progress>
+      <p class="muted">${doneCount} étape${doneCount > 1 ? 's' : ''} sur ${steps.length}</p>`;
+  }
+
+  function nextStepHtml(exam) {
+    const step = nextStepOf(exam);
+    if (!step) {
+      return `<div class="card next-step"><strong>Toutes les étapes de ${exam.title} sont terminées.</strong></div>`;
+    }
+    const isStarted = countDone(stepsOf(exam)) > 0;
+    const subject = exam.subjects.find(({ steps }) => steps.includes(step));
+    return `
+      <div class="card next-step">
+        <div>
+          <span class="reminder-label">${isStarted ? 'Prochaine étape' : 'Pour commencer'}</span>
+          <strong class="step-title">${kindIconHtml(step.kind)}${step.title}</strong>
+          <span class="step-kind">${exam.title} · ${subject.title}</span>
+        </div>
+        <a class="button-link" href="${stepHref(exam, step)}">${isStarted ? 'Continuer' : 'Commencer'}</a>
+      </div>`;
+  }
+
+  function stepListHtml(exam, subject, currentStep) {
+    const items = subject.steps.map((step) => {
+      const isDone = doneSteps.has(step.id);
+      return `
+        <li>
+          <a class="step-link" href="${stepHref(exam, step)}" ${step === currentStep ? 'aria-current="step"' : ''}>
+            <span class="step-marker ${isDone ? 'is-done' : ''}">${kindIconHtml(step.kind)}</span>
+            <span>${step.title}</span>
+            ${isDone ? '<span class="step-check" role="img" aria-label="Terminé" title="Terminé">✓</span>' : ''}
+          </a>
+        </li>`;
+    });
+    return `<ol class="step-list">${items.join('')}</ol>`;
+  }
+
+  // Shown while a subject has flashcards only.
+  function comingContentHtml(subject) {
+    const hasPages = subject.steps.some((step) => step.kind !== 'Flashcards');
+    return hasPages ? '' : '<p class="muted">Les leçons et les exercices seront ajoutés progressivement.</p>';
+  }
+
+  function practiceExamHtml(exam) {
+    return `
+      <div class="card soon">
+        <div class="subject-header"><h2>Examen blanc · ${exam.title}</h2><span class="badge">Bientôt</span></div>
+        <p class="muted">Un examen complet pour te tester, avec un score par matière et la correction de tes erreurs.</p>
+      </div>`;
+  }
+
+  function homeHtml() {
+    // A step shared by both exams counts once.
+    const allSteps = [...new Set(EXAMS.flatMap(stepsOf))];
+    const examCards = EXAMS.map((exam) => `
+      <a class="card" href="#${exam.id}">
+        <h2>${exam.title}</h2>
+        <p class="muted">${exam.subjects.map((subject) => subject.title).join(' · ')}</p>
+        ${progressHtml(stepsOf(exam), `Progression en ${exam.title}`)}
+      </a>`);
+    return `
+      <h1 tabindex="-1">Cours d'informatique - DYL</h1>
+      <h2 class="progress-title">Ma progression</h2>
+      ${progressHtml(allSteps, 'Progression totale')}
+      ${nextStepHtml(EXAMS[0])}
+      <h2>Les deux examens</h2>
+      <div class="card-grid">${examCards.join('')}</div>
+      <h2>Réviser et se tester</h2>
+      <div class="card-grid">
+        <a class="card" href="#flashcards">
+          <h2 class="step-title">${kindIconHtml('Flashcards')}Flashcards</h2>
+          <p class="muted">Révise librement, en mélangeant les examens et les matières de ton choix.</p>
+        </a>
+        ${practiceExamHtml(EXAMS[0])}
+      </div>`;
+  }
+
+  // Stands for the site's current flashcards page, with its settings.
+  function flashcardsHtml() {
+    const examFilters = EXAMS.map((exam) => `
+      <fieldset class="filter-group">
+        <legend>${exam.title}</legend>
+        <div class="filter-options">
+          ${exam.subjects.map((subject) => `<label class="check"><input type="checkbox" checked> ${subject.title}</label>`).join('')}
+        </div>
+      </fieldset>`);
+    return `
+      <p class="breadcrumb"><a href="#accueil">Accueil</a> › Flashcards</p>
+      <h1 class="step-title" tabindex="-1">${kindIconHtml('Flashcards')}Flashcards</h1>
+      <p class="intro">Choisis les cartes à réviser.</p>
+      ${examFilters.join('')}
+      <fieldset class="filter-group">
+        <legend>Type de cartes</legend>
+        <div class="filter-options">
+          <label class="check"><input type="checkbox" checked> Acronymes</label>
+          <label class="check"><input type="checkbox" checked> Questions</label>
+        </div>
+      </fieldset>
+      <label class="check"><input type="checkbox" checked> Mélanger les cartes</label>
+      <div class="actions"><button type="button" class="primary">Commencer</button></div>`;
+  }
+
+  function examHtml(exam) {
+    const subjectCards = exam.subjects.map((subject) => `
+      <section class="card subject-card">
+        <div class="subject-header">
+          <h2>${subject.title}</h2>
+          <span class="badge">${countDone(subject.steps)} / ${subject.steps.length}</span>
+        </div>
+        ${comingContentHtml(subject)}
+        ${stepListHtml(exam, subject)}
+      </section>`);
+    return `
+      <p class="breadcrumb"><a href="#accueil">Accueil</a> › ${exam.title}</p>
+      <h1 tabindex="-1">Examen ${exam.title}</h1>
+      <h2 class="progress-title">Ma progression</h2>
+      ${progressHtml(stepsOf(exam), `Progression en ${exam.title}`)}
+      ${nextStepHtml(exam)}
+      ${subjectCards.join('')}
+      ${practiceExamHtml(exam)}`;
+  }
+
+  function stepHtml(exam, step) {
+    const subject = exam.subjects.find(({ steps }) => steps.includes(step));
+    const steps = stepsOf(exam);
+    const followingStep = steps[steps.indexOf(step) + 1];
+    const isDone = doneSteps.has(step.id);
+    return `
+      <p class="breadcrumb"><a href="#accueil">Accueil</a> › <a href="#${exam.id}">${exam.title}</a> › ${subject.title}</p>
+      <h1 class="step-title" tabindex="-1">${kindIconHtml(step.kind)}${step.title}</h1>
+      <div class="step-layout">
+        <div>
+          <div class="card placeholder">Le contenu actuel de la page</div>
+          <div class="actions">
+            <button type="button" id="toggle-done" class="${isDone ? '' : 'primary'}">${isDone ? 'Marquer comme non terminé' : 'Marquer comme terminé'}</button>
+            ${followingStep ? `<a href="${stepHref(exam, followingStep)}">Étape suivante&nbsp;: ${kindIconHtml(followingStep.kind)} ${followingStep.title} →</a>` : `<a href="#${exam.id}">Retour au programme</a>`}
+          </div>
+        </div>
+        <aside class="card" aria-label="Étapes de la matière">
+          <div class="subject-header"><h2>${subject.title}</h2></div>
+          ${stepListHtml(exam, subject, step)}
+        </aside>
+      </div>`;
+  }
+
+  function resourcesHtml() {
+    return `
+      <p class="breadcrumb"><a href="#accueil">Accueil</a> › Ressources</p>
+      <h1 tabindex="-1">Ressources</h1>
+      <a class="exercise-link" href="${RESOURCE_URL}" target="_blank" rel="noopener">
+        <span class="exercise-title">CESS professionnel — site de la FWB</span>
+        <span class="link-host">jurys.cfwb.be</span>
+      </a>`;
+  }
+
+  function render() {
+    const [screenId, stepId] = location.hash.slice(1).split('/');
+    const exam = EXAMS.find(({ id }) => id === screenId);
+    const step = exam && stepsOf(exam).find(({ id }) => id === stepId);
+
+    if (step) {
+      screen.innerHTML = stepHtml(exam, step);
+      document.getElementById('toggle-done').addEventListener('click', () => {
+        if (!doneSteps.delete(step.id)) {
+          doneSteps.add(step.id);
+        }
+        render();
+        document.getElementById('toggle-done').focus();
+      });
+    } else if (exam) {
+      screen.innerHTML = examHtml(exam);
+    } else if (screenId === 'flashcards') {
+      screen.innerHTML = flashcardsHtml();
+    } else if (screenId === 'ressources') {
+      screen.innerHTML = resourcesHtml();
+    } else {
+      screen.innerHTML = homeHtml();
+    }
+
+    for (const link of document.querySelectorAll('.topbar a')) {
+      const isCurrent = link.getAttribute('href') === `#${screenId || 'accueil'}`;
+      link.toggleAttribute('aria-current', isCurrent);
+      if (isCurrent) {
+        link.setAttribute('aria-current', 'page');
+      }
+    }
+  }
+
+  for (const button of document.querySelectorAll('[data-visit]')) {
+    button.addEventListener('click', () => {
+      doneSteps = new Set(button.dataset.visit === 'returning' ? RETURNING_STUDENT_STEPS : []);
+      for (const otherButton of document.querySelectorAll('[data-visit]')) {
+        otherButton.setAttribute('aria-pressed', String(otherButton === button));
+      }
+      render();
+    });
+  }
+
+  window.addEventListener('hashchange', () => {
+    render();
+    window.scrollTo(0, 0);
+    screen.querySelector('h1').focus({ preventScroll: true });
+  });
+
+  render();
+</script>
+</body>
+</html>
