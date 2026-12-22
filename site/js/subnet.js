@@ -15,7 +15,7 @@ const DECIMAL_OCTET = {
   pattern: /^(0|[1-9]\d{0,2})$/,
   radix: 10,
   maxValue: 255,
-  formatHelp: 'chaque octet décimal doit être un entier entre 0 et 255, sans zéro superflu',
+  formatHelp: 'chaque octet décimal doit être un entier entre 0 et 255, sans 0 devant (écrivez 45, pas 045)',
 };
 
 const HOST_COUNT = {
@@ -24,7 +24,7 @@ const HOST_COUNT = {
   pattern: /^(0|[1-9]\d*)$/,
   radix: 10,
   maxValue: Infinity,
-  formatHelp: 'le nombre d\'hôtes doit être un entier, sans espace ni zéro superflu',
+  formatHelp: 'le nombre d\'hôtes doit être un entier, sans espace ni 0 devant',
 };
 
 const QUESTIONS = [
@@ -36,8 +36,8 @@ const QUESTIONS = [
     hint: `
       <ol>
         <li>Convertissez chaque octet de l'adresse séparément (ne tenez pas compte du <code>/n</code>).</li>
-        <li>Divisez l'octet par 2. Si le résultat est un nombre entier (pas de décimale), notez <strong>0</strong>&nbsp;; si elle ne l'est pas (résultat en <code>,5</code>), notez <strong>1</strong>.</li>
-        <li>Recommencez avec le résultat, sans sa décimale (<code>6,5</code> devient <code>6</code>), jusqu'à la division <code>1 ÷ 2</code>.</li>
+        <li>Divisez l'octet par 2. Si le résultat n'a pas de virgule, notez <strong>0</strong>&nbsp;; s'il se termine par <code>,5</code>, notez <strong>1</strong>.</li>
+        <li>Recommencez avec le résultat, sans ce qui suit la virgule (<code>6,5</code> devient <code>6</code>), jusqu'à la division <code>1 ÷ 2</code>.</li>
         <li>Lisez les bits notés du dernier au premier&nbsp;: ce sont les bits de l'octet, de gauche à droite.</li>
         <li>Chaque octet doit compter exactement 8 bits&nbsp;: complétez à gauche avec des 0 si nécessaire.</li>
       </ol>`,
@@ -53,7 +53,7 @@ const QUESTIONS = [
       <ol>
         <li>Le préfixe <code>/n</code> indique le nombre de bits à 1 au début du masque&nbsp;: écrivez <code>n</code> bits à 1, puis complétez avec des 0 jusqu'à 32 bits.</li>
         <li>Découpez ces 32 bits en 4 octets (4 groupes de 8 bits).</li>
-        <li>Convertissez chaque octet en décimal, avec la technique du tableau, en additionnant les poids des bits à 1&nbsp;:<br> <code>128, 64, 32, 16, 8, 4, 2, 1</code>.</li>
+        <li>Convertissez chaque octet en décimal avec le tableau des poids&nbsp;: écrivez ses 8 bits, dans l'ordre, sous les poids <code>128, 64, 32, 16, 8, 4, 2, 1</code>, puis additionnez les poids placés au-dessus des 1.</li>
       </ol>`,
     explain: (exercise) => `
       <ol>
@@ -66,15 +66,15 @@ const QUESTIONS = [
       <p class="final-answer">Masque&nbsp;: <strong>${formatBinaryDotted(exercise.mask)}</strong>,<br>soit <strong>${formatDotted(exercise.mask)}</strong>.</p>`,
   },
   {
-    title: 'Combien d\'hôtes peut-on adresser sur ce réseau&nbsp;?',
+    title: 'Combien d\'hôtes peuvent recevoir une adresse dans ce sous-réseau&nbsp;?',
     groups: [
       { label: 'Nombre d\'hôtes utilisables', format: HOST_COUNT, fieldCount: 1, expected: (exercise) => [exercise.usableHosts] },
     ],
     hint: `
       <ol>
-        <li>Comptez les bits réservés aux hôtes&nbsp;: <code>32 − n</code>, où <code>n</code> est la longueur du préfixe (le <code>/n</code>).</li>
-        <li>Le sous-réseau contient <code>2<sup>(32 − n)</sup></code> adresses au total.</li>
-        <li>Deux adresses ne peuvent pas être attribuées à une machine&nbsp;: l'adresse réseau (la première) et l'adresse de diffusion (la dernière). Retirez-les.</li>
+        <li>Comptez les bits d'hôte&nbsp;: <code>32 − n</code>, où <code>n</code> est le préfixe (le nombre après le <code>/</code>).</li>
+        <li>Chaque bit d'hôte double le nombre d'adresses possibles&nbsp;: le sous-réseau contient <code>2<sup>(32 − n)</sup></code> adresses au total.</li>
+        <li>Deux adresses ne peuvent pas être données à un hôte&nbsp;: l'adresse réseau (la première du sous-réseau, qui désigne le sous-réseau lui-même) et l'adresse de diffusion (la dernière, qui sert à joindre tous les hôtes à la fois). Retirez-les.</li>
       </ol>`,
     explain: (exercise) => `
       <ol>
@@ -92,11 +92,11 @@ const QUESTIONS = [
     hint: `
       <ol>
         <li>Écrivez l'adresse IP et le masque en binaire, l'un sous l'autre.</li>
-        <li>Appliquez un ET logique bit à bit&nbsp;: le résultat vaut 1 uniquement si les deux bits valent 1.</li>
+        <li>Appliquez un ET logique bit à bit&nbsp;: comparez chaque bit de l'adresse avec le bit du masque placé juste en dessous. Le résultat vaut 1 uniquement si les deux bits valent 1.</li>
         <li>Autrement dit&nbsp;: les bits réseau de l'adresse sont conservés et tous les bits d'hôte passent à 0.</li>
         <li>Reconvertissez chaque octet du résultat en décimal.</li>
       </ol>
-      <p>Astuce&nbsp;: un octet du masque à 255 recopie l'octet de l'adresse, un octet à 0 donne 0. Seul l'octet «&nbsp;coupé&nbsp;» par le masque demande un calcul en binaire.</p>`,
+      <p>Astuce&nbsp;: un octet du masque à 255 recopie l'octet de l'adresse, un octet à 0 donne 0. Seul l'octet du masque qui n'est ni 255 ni 0, celui où tombe la frontière entre bits réseau et bits d'hôte, demande un calcul en binaire.</p>`,
     explain: (exercise) => `
       <p>On applique un ET logique bit à bit entre l'adresse et le masque&nbsp;:</p>
       ${renderBinaryTable([
@@ -114,7 +114,7 @@ const QUESTIONS = [
     ],
     hint: `
       <ol>
-        <li>Écrivez l'adresse IP en binaire et repérez la frontière entre bits réseau et bits d'hôte grâce au masque.</li>
+        <li>Écrivez l'adresse IP en binaire, avec le masque en dessous. Les bits placés au-dessus des 1 du masque sont les bits réseau&nbsp;; ceux au-dessus des 0 sont les bits d'hôte.</li>
         <li>Conservez les bits réseau tels quels et mettez tous les bits d'hôte à 1.</li>
         <li>Reconvertissez chaque octet du résultat en décimal.</li>
       </ol>`,
@@ -215,8 +215,8 @@ function explainAddressBinaryConversion(address) {
   return `
     <p>On convertit chaque octet séparément, par divisions successives par 2.<br>Détail pour le premier octet, <code>${firstOctet}</code>&nbsp;:</p>
     <ul>
-      <li>«&nbsp;Division&nbsp;»&nbsp;: l'octet, puis le résultat précédent sans sa décimale (<code>6,5</code> devient <code>6</code>).</li>
-      <li>«&nbsp;Bit&nbsp;»&nbsp;: <strong>0</strong> si le résultat est entier, <strong>1</strong> s'il se termine par <code>,5</code>.</li>
+      <li>«&nbsp;Division&nbsp;»&nbsp;: l'octet, puis le résultat précédent sans ce qui suit la virgule (<code>6,5</code> devient <code>6</code>).</li>
+      <li>«&nbsp;Bit&nbsp;»&nbsp;: <strong>0</strong> si le résultat n'a pas de virgule, <strong>1</strong> s'il se termine par <code>,5</code>.</li>
     </ul>
     <p>On divise jusqu'à obtenir le résultat 0, car il ne reste alors plus rien à diviser&nbsp;:</p>
     <div class="binary-scroll">
@@ -261,7 +261,7 @@ function explainSubtractionBinaryConversion(octet) {
   return `
     <details class="panel alternative-method">
     <summary>Méthode alternative&nbsp;: par soustractions, avec le tableau des poids</summary>
-    <p>On reprend le tableau des poids <code>128, 64, 32, 16, 8, 4, 2, 1</code>, utilisé pour passer du binaire au décimal, mais dans l'autre sens.<br>Pour chaque poids, de gauche à droite&nbsp;:</p>
+    <p>On reprend le tableau des poids <code>128, 64, 32, 16, 8, 4, 2, 1</code>, utilisé pour passer du binaire au décimal, mais dans l'autre sens.<br>On part du nombre à convertir&nbsp;: c'est le reste de départ. Puis, pour chaque poids, de gauche à droite&nbsp;:</p>
     <ul>
       <li>si le reste est <strong>supérieur ou égal</strong> au poids, on note <strong>1</strong> et on soustrait le poids du reste&nbsp;;</li>
       <li>sinon, on note <strong>0</strong> et le reste ne change pas.</li>
@@ -284,7 +284,7 @@ function explainMaskDecimalConversion(mask) {
     : `Représentation décimale&nbsp;:<br>Un octet <code>11111111</code> vaut 255.<br>Un octet <code>00000000</code> vaut 0.<br>Il reste à convertir <code>${octetToBinary(partialOctet)}</code>.`;
   return `
     ${introduction}
-    <p>Méthode du tableau pour trouver la valeur décimale de <code>${octetToBinary(detailedOctet)}</code>&nbsp;:<br>On écrit chaque bit sous son poids :</p>
+    <p>Méthode du tableau pour trouver la valeur décimale de <code>${octetToBinary(detailedOctet)}</code>&nbsp;:<br>On écrit chaque bit sous son poids&nbsp;:</p>
     ${renderWeightTable(detailedOctet)}
     <p>On additionne les poids situés au-dessus des 1&nbsp;:<br><code>${setWeights.join(' + ')} = <strong>${detailedOctet}</strong></code></p>`;
 }

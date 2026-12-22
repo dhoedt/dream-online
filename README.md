@@ -1,7 +1,7 @@
 # Cours d'informatique - DYL
 
 A static website with computer-science lessons and interactive exercises for students, in French.
-Topics so far: subnet masks, the OSI model, installing an operating system, plus flashcards for 2 exams, theory and practice, on hardware, software and networking, with keyboard shortcuts in practice.
+Topics so far: binary numbers, subnet masks, the OSI model, installing an operating system, plus flashcards for 2 exams, theory and practice, on hardware, software and networking, with keyboard shortcuts in practice.
 
 The site is static: plain HTML, CSS and JavaScript, with no framework and no server-side code. It is built with Eleventy (11ty), installed with npm. Node 22 or later is needed.
 

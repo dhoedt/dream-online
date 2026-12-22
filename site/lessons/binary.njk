@@ -1,0 +1,127 @@
+---
+title: Le binaire
+tags: lesson
+order: 1
+exams: [theorie, pratique]
+subject: reseau
+---
+{% extends "layouts/base.njk" %}
+{% block main %}
+  {% include "partials/step-heading.njk" %}
+
+  <section class="lesson-card">
+    <h2>Bit et octet</h2>
+    <div class="panel">
+      <p>Un <strong>bit</strong> (de l'anglais <em>binary digit</em>, «&nbsp;chiffre binaire&nbsp;») est la plus petite unité d'information en informatique&nbsp;: il ne peut valoir que <strong>0</strong> ou <strong>1</strong>. Un nombre écrit seulement avec des 0 et des 1 est écrit en <strong>binaire</strong>.</p>
+      <p>Un nombre écrit comme on compte d'habitude, avec les chiffres 0 à 9, est écrit en <strong>décimal</strong>. Ici, «&nbsp;décimal&nbsp;» n'a rien à voir avec les chiffres après la virgule&nbsp;: 255 est un nombre décimal.</p>
+      <p>Un <strong>octet</strong> est un groupe de <strong>8 bits</strong>. Chaque position de l'octet a un <strong>poids</strong>, de gauche à droite&nbsp;: <code>128, 64, 32, 16, 8, 4, 2, 1</code>. Chaque poids vaut le double de celui qui est à sa droite. Ces poids servent à passer du binaire au décimal, et inversement.</p>
+    </div>
+  </section>
+
+  <section class="lesson-card" id="binary-to-decimal">
+    <h2>Du binaire au décimal</h2>
+    <div class="panel">
+      <p>Pour trouver la valeur décimale d'un octet, on écrit chaque bit sous son poids, puis on additionne les poids situés au-dessus des 1. Les poids situés au-dessus des 0 ne comptent pas. Par exemple, <code>10000010</code>&nbsp;:</p>
+      <div class="binary-scroll">
+        <table class="weight-table">
+          <tbody>
+            <tr><th scope="row">Poids</th><td class="is-set">128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td class="is-set">2</td><td>1</td></tr>
+            <tr><th scope="row">Bit</th><td class="is-set">1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td class="is-set">1</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><code>128 + 2 = 130</code>, donc <code>10000010</code> vaut 130 en décimal.</p>
+      <p>La plus petite valeur d'un octet s'obtient quand tous ses bits valent 0, la plus grande quand tous ses bits valent 1 (<code>128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255</code>)&nbsp;:</p>
+      <div class="binary-scroll">
+        <table class="weight-table">
+          <thead><tr><td></td><th scope="col">Minimum</th><th scope="col">Maximum</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Binaire</th><td>00000000</td><td class="is-set">11111111</td></tr>
+            <tr><th scope="row">Décimal</th><td>0</td><td class="is-set">255</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Un octet peut donc prendre 256 valeurs différentes, de 0 à 255.</p>
+    </div>
+  </section>
+
+  <section class="lesson-card" id="decimal-to-binary">
+    <h2>Du décimal au binaire</h2>
+    <div class="panel">
+      <p>Pour écrire en binaire un nombre décimal de 0 à 255, on reprend les poids de l'octet, de gauche à droite, en partant du nombre à convertir&nbsp;:</p>
+      <ul>
+        <li>si le poids est plus petit que le nombre restant, ou égal, on écrit <strong>1</strong> sous ce poids et on le soustrait du nombre restant&nbsp;;</li>
+        <li>sinon, on écrit <strong>0</strong> sous ce poids et le nombre restant ne change pas.</li>
+      </ul>
+      <p>On continue jusqu'au poids 1. Le nombre restant vaut alors 0. Par exemple, pour 172&nbsp;:</p>
+      <ol>
+        <li>128 est plus petit que 172&nbsp;: bit <code>1</code>, il reste <code>172 − 128 = 44</code>&nbsp;;</li>
+        <li>64 est plus grand que 44&nbsp;: bit <code>0</code>, il reste 44&nbsp;;</li>
+        <li>32 est plus petit que 44&nbsp;: bit <code>1</code>, il reste <code>44 − 32 = 12</code>&nbsp;;</li>
+        <li>16 est plus grand que 12&nbsp;: bit <code>0</code>, il reste 12&nbsp;;</li>
+        <li>8 est plus petit que 12&nbsp;: bit <code>1</code>, il reste <code>12 − 8 = 4</code>&nbsp;;</li>
+        <li>4 est égal à 4&nbsp;: bit <code>1</code>, il reste <code>4 − 4 = 0</code>&nbsp;;</li>
+        <li>2 est plus grand que 0&nbsp;: bit <code>0</code>&nbsp;;</li>
+        <li>1 est plus grand que 0&nbsp;: bit <code>0</code>.</li>
+      </ol>
+      <div class="binary-scroll">
+        <table class="weight-table">
+          <tbody>
+            <tr><th scope="row">Poids</th><td class="is-set">128</td><td>64</td><td class="is-set">32</td><td>16</td><td class="is-set">8</td><td class="is-set">4</td><td>2</td><td>1</td></tr>
+            <tr><th scope="row">Bit</th><td class="is-set">1</td><td>0</td><td class="is-set">1</td><td>0</td><td class="is-set">1</td><td class="is-set">1</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>172 s'écrit donc <code>10101100</code> en binaire. Pour vérifier, on refait la conversion dans l'autre sens&nbsp;: <code>128 + 32 + 8 + 4 = 172</code>.</p>
+      <p>Il existe une autre méthode, par divisions successives par 2. Les deux donnent le même résultat&nbsp;: utilisez celle que vous préférez.</p>
+    </div>
+  </section>
+
+  <section class="lesson-card" id="why-256">
+    <h2>Pourquoi 256&nbsp;?</h2>
+    <div class="panel">
+      <p>Prenons un cadenas à code, avec des molettes qui portent chacune les chiffres 0 à 9&nbsp;:</p>
+      <ul>
+        <li>1 molette&nbsp;: les codes vont de <code>0</code> à <code>9</code>, soit 10 codes possibles&nbsp;;</li>
+        <li>2 molettes&nbsp;: de <code>00</code> à <code>99</code>, soit 100 codes (10 × 10 = 10<sup>2</sup>)&nbsp;;</li>
+        <li>4 molettes&nbsp;: de <code>0000</code> à <code>9999</code>, soit 10&nbsp;000 codes (10 × 10 × 10 × 10 = 10<sup>4</sup>).</li>
+      </ul>
+      <p>Chaque molette ajoutée multiplie le nombre de codes par 10, car chacune a 10 positions.</p>
+      <p>Imaginons maintenant un cadenas dont les molettes ne portent que deux chiffres, <code>0</code> et <code>1</code>&nbsp;: chaque molette est un bit. Le principe est le même, mais chaque molette ajoutée multiplie le nombre de codes par 2&nbsp;:</p>
+      <ul>
+        <li>1 molette&nbsp;: <code>0</code> et <code>1</code>, soit 2 codes&nbsp;;</li>
+        <li>2 molettes&nbsp;: <code>00, 01, 10, 11</code>, soit 4 codes (2 × 2 = 2<sup>2</sup>)&nbsp;;</li>
+        <li>3 molettes&nbsp;: <code>000</code> à <code>111</code>, soit 8 codes (2<sup>3</sup>)&nbsp;;</li>
+        <li>8 molettes, donc un octet&nbsp;: <code>00000000</code> à <code>11111111</code>, soit 256 codes (2<sup>8</sup>).</li>
+      </ul>
+      <p>Avec <code>n</code> bits, on écrit donc 2<sup>n</sup> valeurs différentes.</p>
+    </div>
+  </section>
+
+  <section class="lesson-card" id="logical-and">
+    <h2>Le ET logique</h2>
+    <div class="panel">
+      <p>Le <strong>ET logique</strong> (<em>AND</em> en anglais) est une opération entre deux bits&nbsp;: le résultat vaut 1 uniquement si les deux bits valent 1. Dans tous les autres cas, il vaut 0.</p>
+      <div class="binary-scroll">
+        <table class="weight-table">
+          <tbody>
+            <tr><th scope="row">Bit A</th><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+            <tr><th scope="row">Bit B</th><td>0</td><td>1</td><td>0</td><td>1</td></tr>
+            <tr><th scope="row">A ET B</th><td>0</td><td>0</td><td>0</td><td class="is-set">1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Un ET logique <strong>bit à bit</strong> entre deux octets consiste à les écrire l'un sous l'autre, puis à faire le ET entre chaque bit du premier et le bit du second placé juste en dessous. Par exemple, <code>11001010</code> ET <code>11110000</code>&nbsp;:</p>
+      <div class="binary-scroll">
+        <table class="weight-table">
+          <tbody>
+            <tr><th scope="row">Octet A</th><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+            <tr><th scope="row">Octet B</th><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">A ET B</th><td class="is-set">1</td><td class="is-set">1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Le résultat est <code>11000000</code>. Sous les 1 de l'octet B, les bits de l'octet A sont recopiés&nbsp;; sous les 0, le résultat vaut 0.</p>
+    </div>
+  </section>
+{% endblock %}
