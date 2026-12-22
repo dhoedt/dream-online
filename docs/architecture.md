@@ -103,10 +103,20 @@ A local build includes uncommitted changes; the SHA is still the one of `HEAD`.
 
 `npm start` runs 11ty's dev server into `_site/`, so it never writes into `dist/`.
 
+## Tests
+
+`npm test` builds the site into `_test/`, emptied first, serves it with 11ty's dev server and runs the Playwright tests of `tests/site.spec.js` in Chromium:
+
+- Every page reachable by links from the home page and from the exam results loads, with one title, no broken internal link and no script error.
+- The home page leads to each exam, and each exam to its first step.
+- The flashcards, the OSI exercise, the subnet exercise and the exam results each work on one short path.
+
+The tests do not depend on titles, counts or lesson text, so content can change freely. The test of an exercise is skipped when its page is turned off.
+
 ## Deploy
 
-1. A push to `main` (or a manual run) starts `.github/workflows/deploy.yml`.
-2. The workflow opens an SSH connection to the server. It sends no command: the key is restricted to `deploy.sh` by a forced command in the server's `authorized_keys`.
+1. A push to any branch (or a manual run) starts `.github/workflows/deploy.yml`, which runs the tests. The deploy follows on `main` only, when they pass.
+2. The deploy job is skipped if `main` has a newer commit than the one tested, since the server always deploys the latest `main`. Otherwise it opens an SSH connection to the server. It sends no command: the key is restricted to `deploy.sh` by a forced command in the server's `authorized_keys`.
 3. `deploy.sh` checks that `git`, `node`, `npm` and `flock` are installed, and takes a lock so only one deploy runs at a time.
 4. It resets the clone to `origin/main` and runs `npm ci`.
 5. It runs `npm run build -- --output=<release folder>`. If the build fails, the release is removed and the live site is untouched.

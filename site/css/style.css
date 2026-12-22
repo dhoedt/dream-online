@@ -759,6 +759,9 @@ button:disabled {
   color: var(--muted);
 }
 
+h1 + .card,
+h1 + .exercise-list { margin-top: 1rem; }
+
 /* A card that is a link as a whole. */
 a.card {
   color: var(--text);

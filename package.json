@@ -7,9 +7,11 @@
   },
   "scripts": {
     "start": "eleventy --serve --output=_site",
-    "build": "eleventy"
+    "build": "eleventy",
+    "test": "node -e \"fs.rmSync('_test', { recursive: true, force: true })\" && eleventy --quiet --output=_test && playwright test"
   },
   "devDependencies": {
-    "@11ty/eleventy": "^3.1.8"
+    "@11ty/eleventy": "^3.1.8",
+    "@playwright/test": "^1.66.1"
   }
 }

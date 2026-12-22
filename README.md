@@ -26,9 +26,18 @@ The build includes uncommitted changes, with no warning.
 It adds cache-busting versions to CSS/JS references and writes the build time and commit in the home page footer.
 It does not empty `dist/`: delete the folder first to drop files from earlier builds.
 
+## Test
+
+```
+npx playwright install chromium    # once, and after each Playwright upgrade
+npm test                           # builds the site into _test/ and tests it in a browser
+```
+
+The tests also run on GitHub for every push.
+
 ## Deploy
 
-A push to `main` deploys the site. The flow, the server layout and the rollback are in `docs/architecture.md` (Deploy).
+A push to `main` deploys the site, once the tests pass. The flow, the server layout and the rollback are in `docs/architecture.md` (Deploy).
 
 ## Map
 
@@ -48,7 +57,8 @@ The rules for each folder are in `CONTRIBUTING.md`.
 - [mockup/](mockup/): static mockups of the site, opened from disk (not published).
 - [data/exam-results/](data/exam-results/): the raw exam results data behind the results explorer: official notifications, extraction and statistics (not published).
 - [eleventy.config.js](eleventy.config.js), [config/](config/): the 11ty build.
-- [docs/architecture.md](docs/architecture.md): pages, shared code, build and deploy.
+- [tests/](tests/), [playwright.config.js](playwright.config.js): the end-to-end tests.
+- [docs/architecture.md](docs/architecture.md): pages, shared code, build, tests and deploy.
 - [docs/decisions.md](docs/decisions.md): what is chosen and why.
 - [docs/roadmap.md](docs/roadmap.md): planned work, in order.
 - [docs/exam-results/](docs/exam-results/README.md): the exam results explorer and its data, a separate project: architecture, updating, metrics, todos.

@@ -1,23 +1,54 @@
-name: Deploy
+name: Test and deploy
 
 on:
   push:
-    branches: [main]
   workflow_dispatch:
 
-concurrency:
-  group: deploy
-  cancel-in-progress: false
+permissions:
+  contents: read
 
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npm test
+
   deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     # A normal deploy takes under a minute; the default limit is 6 hours.
     timeout-minutes: 15
     steps:
+      # The server always deploys the latest main. When a newer commit arrived during the tests,
+      # leave the deploy to that commit's own run, so an untested commit is not deployed.
+      - name: Check that the tested commit is still the latest
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest_sha=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$latest_sha" = "$GITHUB_SHA" ]; then
+            echo "is_latest=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::main is now at $latest_sha: this deploy is skipped"
+          fi
+
       # The server restricts this key to running deploy.sh (forced command in authorized_keys),
       # so no remote command is passed here.
       - name: Run the deploy script on the server
+        if: steps.latest.outputs.is_latest == 'true'
         env:
           SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}

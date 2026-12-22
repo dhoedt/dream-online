@@ -16,41 +16,9 @@ __pycache__/
 
 # Tool output
 /.claude/reviews/
-/.playwright-cli/
-site/exam-results/.playwright-cli/console-2026-12-21T19-08-52-372Z.log
-site/exam-results/.playwright-cli/console-2026-12-21T19-09-06-630Z.log
-site/exam-results/.playwright-cli/console-2026-12-21T19-09-37-519Z.log
-site/exam-results/.playwright-cli/console-2026-12-21T19-09-44-129Z.log
-site/exam-results/.playwright-cli/console-2026-12-21T19-10-03-883Z.log
-site/exam-results/.playwright-cli/console-2026-12-21T19-10-16-684Z.log
-site/exam-results/.playwright-cli/console-2026-12-21T19-15-22-837Z.log
-site/exam-results/.playwright-cli/console-2026-12-21T19-16-09-047Z.log
-site/exam-results/.playwright-cli/console-2026-12-21T19-16-30-748Z.log
-site/exam-results/.playwright-cli/console-2026-12-21T19-17-06-000Z.log
-site/exam-results/.playwright-cli/console-2026-12-21T19-17-16-929Z.log
-site/exam-results/.playwright-cli/page-2026-12-21T19-08-52-563Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-08-54-877Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-08-59-156Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-09-06-804Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-09-09-881Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-09-13-911Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-09-37-994Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-09-44-307Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-10-04-375Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-10-16-843Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-15-23-015Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-15-28-156Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-15-35-492Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-15-40-918Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-16-09-229Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-16-13-221Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-16-17-482Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-16-21-748Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-16-30-927Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-16-35-592Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-16-39-640Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-16-43-910Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-17-06-184Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-17-10-297Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-17-14-683Z.yml
-site/exam-results/.playwright-cli/page-2026-12-21T19-17-17-203Z.yml
+.playwright-cli/
+
+# End-to-end tests (npm test)
+/_test/
+/test-results/
+/playwright-report/

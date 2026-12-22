@@ -37,15 +37,18 @@ eleventy.config.js       11ty config: input, output, filters, shortcodes, collec
 config/                  the code behind the config: asset_url, icon, page kinds, root prefix, exams, CSV and flashcards
 package.json             Node version, 11ty dependency, npm scripts
 deploy.sh                runs on the server: updates the clone, builds a release, switches to it
-.github/workflows/       the deploy workflow
+tests/                   the end-to-end tests (Playwright)
+playwright.config.js     the tests' browser and server
+.github/workflows/       the workflow that tests, then deploys
 docs/
-├── architecture.md      pages, shared code, build and deploy
+├── architecture.md      pages, shared code, build, tests and deploy
 ├── decisions.md         what is chosen and why, one section per decision
 ├── roadmap.md           planned work, in order
 ├── exam-results/        the exam results project: architecture, updating, metrics, todos
 └── ideas.md             ideas not evaluated yet
 dist/                    build output, out of git
 _site/                   output of npm start, out of git
+_test/                   output of npm test, out of git
 node_modules/            installed packages, out of git
 ```
 

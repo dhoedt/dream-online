@@ -13,11 +13,12 @@ The decisions are safeguards. Check them before implementing a change, and when 
 - [Flashcards from master CSV files](#flashcards-from-master-csv-files)
 - [One flashcard page with settings](#one-flashcard-page-with-settings)
 - [Site organised by exam](#site-organised-by-exam)
+- [End-to-end tests before a deploy](#end-to-end-tests-before-a-deploy)
 - [Exam results data prepared in Python](#exam-results-data-prepared-in-python)
 
 ## Deploy by SSH forced command
 
-A push to `main` runs a GitHub Actions workflow that connects to the server over SSH. The deploy key is restricted to running `deploy.sh` by a forced command in `authorized_keys`. The server keeps a git clone of the repository and builds the site itself, with Node 22 or later and `npm ci` on every deploy. Each build goes to its own release folder, and a `current` symlink, which nginx serves, is switched to it.
+A push to `main` runs a GitHub Actions workflow that, once the tests pass, connects to the server over SSH. The deploy key is restricted to running `deploy.sh` by a forced command in `authorized_keys`. The server keeps a git clone of the repository and builds the site itself, with Node 22 or later and `npm ci` on every deploy. Each build goes to its own release folder, and a `current` symlink, which nginx serves, is switched to it.
 
 **Why:** it is the simplest pipeline for one server serving static files. If the key leaks, it can only trigger a deploy of what is already on `origin/main`. No container, deploy tool or artifact storage is needed. Release folders make the switch atomic and allow a rollback by pointing `current` at an older release.
 
@@ -75,7 +76,7 @@ The built site keeps relative paths, so it works under any folder of a web serve
 - Neither the source pages nor the built site open straight from disk.
 - The build server needs each tool's runtime, which adds to the accepted risks of the deploy.
 
-**Applied in:** every page, `js/`, `css/style.css`. Build tools chosen under this decision: 11ty.
+**Applied in:** every page, `js/`, `css/style.css`. Tools chosen under this decision: 11ty, Playwright.
 
 ## Eleventy for the build
 
@@ -132,6 +133,21 @@ The site covers the AMPCR option of the FWB only. Its content is organised by ex
 - Core subjects with no content yet are shown, with a message.
 
 **Applied in:** `config/exams.js`, `config/page-kinds.js`, `eleventy.config.js`, `site/_flashcards/flashcards.json`, `site/_includes/`, `site/index.njk`, `site/theorie.njk`, `site/pratique.njk`, every lesson and exercise.
+
+## End-to-end tests before a deploy
+
+A few Playwright tests run in GitHub Actions on every push, in Chromium only. The deploy waits for them. There is no git hook and no unit test.
+
+**Why:** the pages are checked as a student uses them, which catches broken links, missing files and script errors on every page, new ones included. A git hook would slow each commit and could be bypassed. One browser and few tests keep the suite fast and cheap to maintain.
+
+**Accepted risks:**
+- A faulty test blocks every deploy. Running `deploy.sh` by hand on the server bypasses it.
+- The tests check a build made by GitHub, and the server builds again, maybe with another Node version.
+- A commit pushed in the few seconds between the last check and the deploy is deployed untested.
+- The server installs the Playwright package, without a browser.
+- The phone layout and other browsers are not tested.
+
+**Applied in:** `tests/`, `playwright.config.js`, `package.json`, `.github/workflows/deploy.yml`.
 
 ## Exam results data prepared in Python
 
