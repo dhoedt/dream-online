@@ -12,6 +12,7 @@ The decisions are safeguards. Check them before implementing a change, and when 
 - [Eleventy for the build](#eleventy-for-the-build)
 - [Flashcards from master CSV files](#flashcards-from-master-csv-files)
 - [One flashcard page with settings](#one-flashcard-page-with-settings)
+- [Site organised by exam](#site-organised-by-exam)
 - [Exam results data prepared in Python](#exam-results-data-prepared-in-python)
 
 ## Deploy by SSH forced command
@@ -78,9 +79,9 @@ The built site keeps relative paths, so it works under any folder of a web serve
 
 ## Eleventy for the build
 
-The build uses Eleventy (11ty), installed with npm, with Nunjucks templates. Pages share one layout and icon files, and the home page listing is generated from the pages' front matter. Pages use 11ty's default URLs (`lessons/subnet/`). The site is built on the server.
+The build uses Eleventy (11ty), installed with npm, with Nunjucks templates. Pages share one layout and icon files, and the exam pages' listings are generated from the pages' front matter. Pages use 11ty's default URLs (`lessons/subnet/`). The site is built on the server.
 
-**Why:** a build tool is allowed when it removes manual work growing with the content. Without one, each new page needs the head, the back link and the icons copied, plus a link added to the home page. 11ty removes both chores. It also gives a live-reload dev server and generates pages from data files, such as the flashcards. A Python generator using only the standard library would avoid a package manager, but it would mean home-made templating. The default URLs need no permalink config.
+**Why:** a build tool is allowed when it removes manual work growing with the content. Without one, each new page needs the head, the menu and the icons copied, plus a link added to its exam's page. 11ty removes both chores. It also gives a live-reload dev server and generates pages from data files, such as the flashcards. A Python generator using only the standard library would avoid a package manager, but it would mean home-made templating. The default URLs need no permalink config.
 
 **Accepted risks:**
 - Node runs on the server and locally.
@@ -103,7 +104,7 @@ Flashcards come from 2 master CSV files in `site/_flashcards/`, one per kind of 
 - A new subject needs an entry in `flashcards.json` before its cards build.
 - A practice card exported as plain `Pratique` fails the build, until it is given a subject.
 
-**Applied in:** `site/_flashcards/`, `config/csv.js`, `config/flashcards.js`, `site/_data/flashcards.js`.
+**Applied in:** `site/_flashcards/`, `config/csv.js`, `config/exams.js`, `config/flashcards.js`, `site/_data/flashcards.js`.
 
 ## One flashcard page with settings
 
@@ -117,7 +118,20 @@ The settings leave out a card limit, a reverse mode, an automatic repeat of the 
 - Every card is written into one page, which grows with the cards. With about 200 cards, the page stays small.
 - The settings are kept per browser: a student on another device starts with everything checked.
 
-**Applied in:** `site/flashcards.njk`, `site/index.njk`, `config/flashcards.js`, `config/page-kinds.js`, `site/_data/eleventyComputed.js`, `site/css/style.css`.
+**Applied in:** `site/flashcards.njk`, `site/index.njk`, `config/flashcards.js`, `site/css/style.css`.
+
+## Site organised by exam
+
+The site covers the AMPCR option of the FWB only. Its content is organised by exam (Théorie, Pratique), then by subject. A lesson or an exercise names its exams and its subject in its front matter, and can belong to both exams. The exams and subjects are the ones of `flashcards.json`. The flashcards have their own page and are not repeated in the subjects. A lesson or an exercise can be turned off with `enabled: false`.
+
+**Why:** students prepare one exam at a time, so the exam and the subject say more than the type of content. One shared list keeps the flashcards and the pages on the same subjects. The switch keeps a page whose topic matters less for now, such as Windows, ready to come back.
+
+**Accepted risks:**
+- A page has one URL, so a page of both exams cannot tell which exam the student came from. It shows the subject's steps of both.
+- The URL of a page that is turned off stops working.
+- Core subjects with no content yet are shown, with a message.
+
+**Applied in:** `config/exams.js`, `config/page-kinds.js`, `eleventy.config.js`, `site/_flashcards/flashcards.json`, `site/_includes/`, `site/index.njk`, `site/theorie.njk`, `site/pratique.njk`, every lesson and exercise.
 
 ## Exam results data prepared in Python
 

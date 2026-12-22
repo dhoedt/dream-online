@@ -10,7 +10,9 @@ CONTRIBUTING.md          this file
 AGENTS.md                what an AI agent needs on top of this file (CLAUDE.md imports it)
 LICENSE                  the licence of the repository (not published)
 site/                    the published site
-├── index.njk            home page: tabs listing the exercises, lessons, flashcards and resources
+├── index.njk            home page: links to the exams and the flashcards
+├── theorie.njk, pratique.njk   one page per exam: its subjects, lessons and exercises
+├── resources.njk        the resources page
 ├── flashcards.njk       the flashcards page: settings, then study
 ├── lessons/             one page per lesson (.njk)
 ├── exercises/           one page per exercise (.njk)
@@ -21,6 +23,7 @@ site/                    the published site
 ├── _includes/           layouts/, partials/ and icons/ (not published)
 ├── _data/               resources.json, build time and commit, flashcards, derived page data (not published)
 └── _flashcards/         the flashcard CSV files and flashcards.json (not published)
+mockup/                  static mockups, opened from disk (not published); home.html shows the planned saved progress
 data/exam-results/       raw exam results data (not published)
 ├── notifications/       the official notifications: PDF and its text
 ├── extracted/<session>/ the extraction output: resultats_extraits.csv
@@ -31,7 +34,7 @@ data/exam-results/       raw exam results data (not published)
 ├── fetched/             what fetch.py and find_notifications.py download, out of git
 └── .venv/               virtual environment for the scripts, out of git
 eleventy.config.js       11ty config: input, output, filters, shortcodes, collections, copied files
-config/                  the code behind the config: asset_url, icon, page kinds, root prefix, CSV and flashcards
+config/                  the code behind the config: asset_url, icon, page kinds, root prefix, exams, CSV and flashcards
 package.json             Node version, 11ty dependency, npm scripts
 deploy.sh                runs on the server: updates the clone, builds a release, switches to it
 .github/workflows/       the deploy workflow
@@ -74,18 +77,21 @@ When code and docs disagree, fix one of them; do not leave both.
 
 ### Adding a lesson or an exercise
 
-1. Copy an existing page of the same kind, then set its front matter. The page appears in its home page tab with no other change.
+1. Copy an existing page of the same kind, then set its front matter. The page appears under its exams with no other change.
 
    ```yaml
    ---
    title: Le masque de sous-réseau
    tags: lesson        # or exercise
-   order: 1            # position in its tab
+   order: 1            # position in its subject; with the same order, the lesson comes first
+   exams: [theorie, pratique]   # one or both
+   subject: reseau     # a subject id from _flashcards/flashcards.json
+   enabled: false      # only to turn the page off: neither listed nor published
    ---
    ```
 
-2. Keep `{% extends "layouts/base.njk" %}`, the `main` block (the `<h1>` and the content) and the `after_main` block (the scripts). The head, the `<title>` and the back link come from the layout.
-3. When a lesson and an exercise cover the same topic, put the shared logic in `js/<topic>.js` and link the lesson to its exercise.
+2. Keep `{% extends "layouts/base.njk" %}`, the `main` block (the content) and the `after_main` block (the scripts). The heading comes from `partials/step-heading.njk`. The head, the `<title>`, the menu, the breadcrumb and the links to the subject's other pages come from the layout.
+3. When a lesson and an exercise cover the same topic, put the shared logic in `js/<topic>.js` and give both the same `order`, so the lesson leads to its exercise. Wrap a hand-written link to another page in `{% if "/lessons/subnet/" | is_published(collections.all) %}`, so it disappears when that page is turned off.
 
 A title starting with a proper noun gets a wrong `<title>`, since its first letter is lowercased after "Leçon : " or "Exercice : ". A title starting with an acronym keeps its case.
 

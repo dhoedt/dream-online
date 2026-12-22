@@ -4,7 +4,7 @@ How the exam results explorer and its raw data are built. Site paths are relativ
 
 ## The page
 
-`exam-results/index.njk` is an interactive explorer of the CESS P exam results, at `exam-results/`. It is unlisted: it has no tag, so no home page tab links to it, and it carries `<meta name="robots" content="noindex">`.
+`exam-results/index.njk` is an interactive explorer of the CESS P exam results, at `exam-results/`. It is unlisted: no page links to it, and it carries `<meta name="robots" content="noindex">`.
 
 - It is a full HTML document with light and dark modes. It does not extend the layout and does not load `css/style.css`: the shared style sets `body`, `main`, `h1` and form controls, so using it would mean rewriting the page. It has no back link.
 - Its style is `exam-results/explorer.css`. Its script is five classic scripts in `exam-results/js/`, which share one global scope and load in this order:

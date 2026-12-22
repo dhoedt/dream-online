@@ -1,0 +1,21 @@
+{#- An exam's page: its subjects, with their lessons and exercises. Expects `examId` in the front matter. #}
+{% extends "layouts/base.njk" %}
+{% block main %}
+  <h1>{{ title }}</h1>
+{%- for exam in collections.exams %}
+{%- if exam.id == examId %}
+{%- for subject in exam.subjects %}
+  <section class="card">
+    <h2>{{ subject.title }}</h2>
+{%- if subject.steps.length > 0 %}
+{%- set steps = subject.steps %}
+{% include "partials/step-list.njk" %}
+{%- else %}
+    <p>Les leçons et les exercices seront ajoutés progressivement.</p>
+{%- endif %}
+  </section>
+{%- endfor %}
+{% include "partials/practice-exam.njk" %}
+{%- endif %}
+{%- endfor %}
+{% endblock %}

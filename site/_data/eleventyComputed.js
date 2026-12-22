@@ -10,11 +10,9 @@ function lowercaseFirst(text) {
 export default {
   rootPrefix: (data) => rootPrefixOf(data.page),
 
-  // "Exercice : le masque de sous-réseau" for a page whose kind has a prefix, the title alone otherwise.
+  // "Exercice : le masque de sous-réseau" for a lesson or an exercise, the title alone otherwise.
   pageTitle: (data) => {
-    const titlePrefix = pageKindOf(data)?.titlePrefix;
-    return titlePrefix ? `${titlePrefix} : ${lowercaseFirst(data.title)}` : data.title;
+    const kindLabel = pageKindOf(data)?.label;
+    return kindLabel ? `${kindLabel} : ${lowercaseFirst(data.title)}` : data.title;
   },
-
-  backLink: (data) => pageKindOf(data)?.backLink ?? null,
 };

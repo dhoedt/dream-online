@@ -2,13 +2,12 @@
 title: Le masque de sous-réseau
 tags: lesson
 order: 1
+exams: [theorie, pratique]
+subject: reseau
 ---
 {% extends "layouts/base.njk" %}
 {% block main %}
-  <header class="page-header">
-    <p class="eyebrow">Leçon</p>
-    <h1>Le masque de sous-réseau</h1>
-  </header>
+  {% include "partials/step-heading.njk" %}
 
   <section class="lesson-card">
     <h2>Bit, octet et adresse IPv4</h2>
@@ -32,9 +31,6 @@ order: 1
     <h2>Exemple d'un exercice résolu pas à pas&nbsp;: <code id="worked-example-address"></code></h2>
     <div id="worked-example-steps"></div>
   </section>
-
-  <a class="exercise-link lesson-link" href="{{ rootPrefix }}exercises/subnet/">
-    <span class="exercise-title">Exercice&nbsp;: le masque de sous-réseau</span>  </a>
 {% endblock %}
 {% block after_main %}
 <script src="{{ 'js/subnet.js' | asset_url }}"></script>

@@ -8,11 +8,32 @@
 <link rel="icon" href="data:,">
 </head>
 <body>
+{% include "partials/topbar.njk" %}
 <main>
-{%- if backLink %}
-{% include "partials/back-link.njk" %}
+{%- set isStep = tags | page_kind %}
+{%- if isStep %}
+{%- set navigation = collections.exams | step_navigation(page.url) %}
+  <p class="breadcrumb"><a href="{{ rootPrefix }}index.html">Accueil</a> › {% for exam in navigation.exams %}<a href="{{ rootPrefix }}{{ exam.id }}/">{{ exam.title }}</a>{% if not loop.last %} / {% endif %}{% endfor %} › {{ navigation.subjectTitle }}</p>
+  <div class="step-layout">
+  <div>
+{%- elif page.url != "/" %}
+  <p class="breadcrumb"><a href="{{ rootPrefix }}index.html">Accueil</a> › {{ title }}</p>
 {%- endif %}
 {% block main %}{% endblock %}
+{%- if isStep %}
+{%- set nextStep = navigation.nextStep %}
+{%- if nextStep %}
+{%- set kind = nextStep.data.tags | page_kind %}
+  <p class="next-step"><a href="{{ rootPrefix }}{{ nextStep.url.slice(1) }}">Étape suivante&nbsp;: {% include "partials/kind-icon.njk" %} {{ nextStep.data.title }} →</a></p>
+{%- endif %}
+  </div>
+  <aside class="card" aria-label="Étapes de la matière">
+    <h2>{{ navigation.subjectTitle }}</h2>
+{%- set steps = navigation.steps %}
+{% include "partials/step-list.njk" %}
+  </aside>
+  </div>
+{%- endif %}
 </main>
 {% block after_main %}{% endblock %}
 </body>

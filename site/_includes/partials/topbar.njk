@@ -1,0 +1,10 @@
+<header class="topbar">
+  <nav aria-label="Navigation principale">
+    <a class="brand" href="{{ rootPrefix }}index.html">DYL · AMPCR</a>
+{%- for exam in collections.exams %}
+    <a href="{{ rootPrefix }}{{ exam.id }}/"{% if page.url == "/" + exam.id + "/" %} aria-current="page"{% endif %}>{{ exam.title }}</a>
+{%- endfor %}
+    <a href="{{ rootPrefix }}flashcards/"{% if page.url == "/flashcards/" %} aria-current="page"{% endif %}>Flashcards</a>
+    <a href="{{ rootPrefix }}resources/"{% if page.url == "/resources/" %} aria-current="page"{% endif %}>Ressources</a>
+  </nav>
+</header>

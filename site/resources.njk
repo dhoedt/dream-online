@@ -1,0 +1,17 @@
+---
+title: Ressources
+---
+{% extends "layouts/base.njk" %}
+{% block main %}
+  <h1>{{ title }}</h1>
+  <ul class="exercise-list">
+{%- for resource in resources %}
+    <li>
+      <a class="exercise-link" href="{{ resource.url }}" target="_blank" rel="noopener">
+        <span class="exercise-title">{{ resource.title }}</span>
+        <span class="link-host">{{ resource.host }}</span>
+      </a>
+    </li>
+{%- endfor %}
+  </ul>
+{% endblock %}

@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { parseCsv } from "./csv.js";
+import { loadExams } from "./exams.js";
 
 const COLUMNS = ["Importance", "Matiere", "Front", "Back", "Extra"];
 const CARD_TEXT_COLUMNS = ["Front", "Back", "Extra"];
@@ -105,23 +106,9 @@ function readSourceCards(file, subjectIdByMatiere) {
   return cardsBySubject;
 }
 
-// An exam's subjects: the shared categories first, in their listed order, then the exam's own extras.
 // A subject's id is prefixed with its exam's id, so 2 exams can share a category.
-function examSubjects(exam, categories) {
-  const unknown = Object.keys(exam.categories).filter(
-    (categoryId) => !categories.some((category) => category.id === categoryId),
-  );
-  if (unknown.length > 0) {
-    throw new Error(`flashcards.json, exam "${exam.id}": unknown categories: ${unknown.join(", ")}`);
-  }
-  const coreSubjects = categories.map((category) => ({
-    id: category.id,
-    title: category.title,
-    matieres: exam.categories[category.id] ?? [],
-    isCore: true,
-  }));
-  const extraSubjects = (exam.extras ?? []).map((extra) => ({ ...extra, isCore: false }));
-  return [...coreSubjects, ...extraSubjects].map((subject) => ({
+function flashcardSubjects(exam) {
+  return exam.subjects.map((subject) => ({
     ...subject,
     id: `${exam.id}-${subject.id}`,
     origin: `${exam.title} · ${subject.title}`,
@@ -130,10 +117,8 @@ function examSubjects(exam, categories) {
 
 // Every card, sorted by exam, then by subject, then by source, with the filters' counts.
 export function loadFlashcards(flashcardsDir) {
-  const { sources, categories, exams } = JSON.parse(
-    readFileSync(path.join(flashcardsDir, "flashcards.json"), "utf8"),
-  );
-  const subjectsByExam = exams.map((exam) => ({ exam, subjects: examSubjects(exam, categories) }));
+  const { sources, exams } = loadExams(flashcardsDir);
+  const subjectsByExam = exams.map((exam) => ({ exam, subjects: flashcardSubjects(exam) }));
   const subjects = subjectsByExam.flatMap(({ subjects: examSubjectList }) => examSubjectList);
   const subjectIdByMatiere = new Map(
     subjects.flatMap((subject) => subject.matieres.map((matiere) => [matiere, subject.id])),

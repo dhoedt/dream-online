@@ -1,0 +1,3 @@
+{#- The title of a lesson or an exercise, from its front matter. #}
+{%- set kind = tags | page_kind %}
+  <h1 class="icon-heading">{% include "partials/kind-icon.njk" %}<span>{{ title }}</span></h1>

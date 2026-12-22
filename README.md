@@ -1,7 +1,7 @@
 # Cours d'informatique - DYL
 
 A static website with computer-science lessons and interactive exercises for students, in French.
-Topics so far: subnet masks, the OSI model, installing an operating system, Windows 11 recovery options, plus flashcards for 2 exams, theory and practice, on hardware, software and networking, with keyboard shortcuts in practice.
+Topics so far: subnet masks, the OSI model, installing an operating system, plus flashcards for 2 exams, theory and practice, on hardware, software and networking, with keyboard shortcuts in practice.
 
 The site is static: plain HTML, CSS and JavaScript, with no framework and no server-side code. It is built with Eleventy (11ty), installed with npm. Node 22 or later is needed.
 
@@ -35,7 +35,9 @@ A push to `main` deploys the site. The flow, the server layout and the rollback 
 The rules for each folder are in `CONTRIBUTING.md`.
 
 - [site/](site/): the published site, and nothing else.
-  - [index.njk](site/index.njk): home page, with the Exercices, Leçons, Flashcards and Ressources tabs.
+  - [index.njk](site/index.njk): home page, with links to the exams and the flashcards.
+  - [theorie.njk](site/theorie.njk), [pratique.njk](site/pratique.njk): one page per exam, with its lessons and exercises by subject.
+  - [resources.njk](site/resources.njk): the resources page.
   - [_includes/](site/_includes/), [_data/](site/_data/): layout, partials, icons and data (not published).
   - [_flashcards/](site/_flashcards/): the flashcard CSV files and their exams and subjects (not published).
   - [lessons/](site/lessons/): one page per lesson.
@@ -43,6 +45,7 @@ The rules for each folder are in `CONTRIBUTING.md`.
   - [flashcards.njk](site/flashcards.njk): the flashcards page, with its settings screen.
   - [exam-results/](site/exam-results/): the unlisted CESS P results explorer and its data, one CSV per session.
   - [css/](site/css/), [js/](site/js/): shared style and scripts.
+- [mockup/](mockup/): static mockups of the site, opened from disk (not published).
 - [data/exam-results/](data/exam-results/): the raw exam results data behind the results explorer: official notifications, extraction and statistics (not published).
 - [eleventy.config.js](eleventy.config.js), [config/](config/): the 11ty build.
 - [docs/architecture.md](docs/architecture.md): pages, shared code, build and deploy.

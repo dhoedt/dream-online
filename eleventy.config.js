@@ -1,14 +1,12 @@
 import { createAssetUrlFilter } from "./config/asset-url.js";
+import { groupStepsByExam, loadExams, stepNavigation } from "./config/exams.js";
 import { createIconShortcode } from "./config/icon.js";
+import { STEP_TAGS, pageKindOf } from "./config/page-kinds.js";
 
 const INPUT_DIR = "site";
 
 // Files with these extensions are copied as they are, keeping their path under site/.
 const PASSTHROUGH_EXTENSIONS = "{css,js,png,jpg,svg,webp,ico,csv,json}";
-
-function byOrder(pages) {
-  return pages.sort((first, second) => first.data.order - second.data.order);
-}
 
 export default function (eleventyConfig) {
   // Any folder in site/ except top-level _-prefixed ones (_includes, _data).
@@ -22,13 +20,21 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("asset_url", createAssetUrlFilter(INPUT_DIR));
   eleventyConfig.addShortcode("icon", createIconShortcode(`${INPUT_DIR}/_includes/icons`));
 
-  // The home page tabs, in the order given by each page's front matter.
-  eleventyConfig.addCollection("lessons", (collectionApi) =>
-    byOrder(collectionApi.getFilteredByTag("lesson")),
+  // A page with `enabled: false` is neither listed nor published.
+  eleventyConfig.addPreprocessor("disabled-pages", "njk", (data) =>
+    data.enabled === false ? false : undefined,
   );
-  eleventyConfig.addCollection("exercises", (collectionApi) =>
-    byOrder(collectionApi.getFilteredByTag("exercise")),
+
+  // The exams, each with its subjects and their lessons and exercises.
+  eleventyConfig.addCollection("exams", (collectionApi) =>
+    groupStepsByExam(
+      loadExams(`${INPUT_DIR}/_flashcards`).exams,
+      STEP_TAGS.flatMap((tag) => collectionApi.getFilteredByTag(tag)),
+    ),
   );
+  eleventyConfig.addFilter("step_navigation", stepNavigation);
+  eleventyConfig.addFilter("page_kind", (tags) => pageKindOf({ tags }));
+  eleventyConfig.addFilter("is_published", (url, pages) => pages.some((page) => page.url === url));
 }
 
 export const config = {

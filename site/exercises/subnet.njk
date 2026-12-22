@@ -2,10 +2,12 @@
 title: Le masque de sous-réseau
 tags: exercise
 order: 1
+exams: [theorie, pratique]
+subject: reseau
 ---
 {% extends "layouts/base.njk" %}
 {% block main %}
-
+{% if "/lessons/subnet/" | is_published(collections.all) %}
   <a class="exercise-link lesson-link lesson-reminder" href="{{ rootPrefix }}lessons/subnet/">
     <span class="reminder-label">À lire avant de commencer</span>
     <span class="exercise-title">
@@ -14,8 +16,8 @@ order: 1
     </span>
     <span class="reminder-text">Une leçon couvre ce sujet, avec un exemple résolu pas à pas. Prenez le temps de la lire avant de vous lancer dans l'exercice.</span>
   </a>
-
-  <h1>Exercice&nbsp;: le masque de sous-réseau</h1>
+{% endif %}
+  {% include "partials/step-heading.njk" %}
   <div class="statement" id="statement">
     <p class="statement-label">Adresse IPv4 d'un hôte et son masque de sous-réseau</p>
     <div class="statement-row">

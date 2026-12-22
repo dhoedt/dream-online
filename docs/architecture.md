@@ -6,24 +6,31 @@ How the site is built: pages, shared code, build and deploy.
 
 - Pages are Nunjucks templates (`.njk`). Each one extends `_includes/layouts/base.njk` and fills its `main` block, plus `after_main` for the footer and scripts. The exam results page is the one exception (Exam results).
 - A page's URL follows its path: `lessons/subnet.njk` becomes `lessons/subnet/` (`lessons/subnet/index.html`).
-- The home page (`index.njk`) lists the content in four tabs: Exercices, Leçons, Flashcards, Ressources. The active tab is kept in the URL hash (`#lessons`), so it survives the back button.
-  - Leçons and Exercices are generated from the `lessons` and `exercises` collections: the pages tagged `lesson` or `exercise`, sorted by `order`.
-  - Flashcards links to the flashcards page, with the card count from `_data/flashcards.js` (Flashcards).
-  - Ressources is generated from `_data/resources.json`.
-  - The footer shows the build time, in Belgian time, and the short SHA of `HEAD`, from `_data/build.js`. The SHA matches the release folder's name on the server.
+- The home page (`index.njk`) links to the 2 exams, the flashcards and the coming practice exam. Its footer shows the build time, in Belgian time, and the short SHA of `HEAD`, from `_data/build.js`. The SHA matches the release folder's name on the server.
+- Each exam has a page (`theorie.njk`, `pratique.njk`), built by `_includes/layouts/exam.njk`. It lists the exam's subjects, with their lessons and exercises (Exams and subjects).
+- The resources page (`resources.njk`) is generated from `_data/resources.json`.
+- Every page starts with the main menu (the exams, Flashcards, Ressources) and, except the home page, a breadcrumb.
 - Each lesson, exercise and the flashcards page is a standalone page with its own inline script. Pages do not load each other.
 - Exercise data (questions, accepted answers, hints) lives in the page's inline script.
 
+### Exams and subjects
+
+The exams and their subjects come from `_flashcards/flashcards.json`, which the flashcards, lessons and exercises share. `config/exams.js` reads it.
+
+A lesson or an exercise is a step. Its front matter gives its `exams`, its `subject` and its `order`. The `exams` collection holds each exam, its subjects and their steps:
+
+- Steps are sorted by `order`. With the same order, the lesson comes before the exercise.
+- A core subject with no step shows a message saying that content is coming. An extra subject (Raccourcis clavier) is left out until it has a step.
+- A step with no exam, an unknown exam, or a subject that one of its exams does not have fails the build.
+- A page with `enabled: false` is skipped by a preprocessor: it is neither listed nor published. The `is_published` filter hides a hand-written link to such a page.
+
+A step's page shows its subject's steps beside the content, and a link to the next one. A step that belongs to 2 exams has a single page, so it shows the subject's steps of both exams.
+
 ### What the layout derives
 
-From a page's front matter (`title`, `tags`, `order`), `_data/eleventyComputed.js` and `config/page-kinds.js` derive:
+`_data/eleventyComputed.js` and `config/page-kinds.js` derive the `<title>`: "Leçon : " or "Exercice : " and the title for a step, the title alone for any other page. After the prefix, the title's first letter is lowercased, unless the title starts with 2 capitals, like an acronym ("OSI").
 
-| Value | Lesson | Exercise | Flashcards | Home page |
-|---|---|---|---|---|
-| `<title>` | "Leçon : " + title | "Exercice : " + title | the title | the title |
-| Back link | "Leçons", to the home page's `#lessons` tab | "Accueil", to the home page | "Accueil", to the home page's `#flashcards` tab | none |
-
-After the prefix, the title's first letter is lowercased, unless the title starts with 2 capitals, like an acronym ("OSI").
+The page's kind also gives the icon shown before the title and in the lists. The kind's name is on the icon's `title` and `aria-label`.
 
 `rootPrefix` is `../` once per folder between the page and the site root (`../../` for `lessons/subnet/`). Links between pages start with it, so they stay relative.
 
@@ -40,14 +47,14 @@ The cards come from 2 master CSV files in `_flashcards/`, which is not published
 | `acronymes.csv`, `questions.csv` | the cards, with the header `Importance,Matiere,Front,Back,Extra` |
 | `flashcards.json` | `sources`: each CSV file, with its id and title (a card type). `categories`: the core categories every exam shares (Hardware, Software, Réseau), with their id and title. `exams`: the exams in display order (Théorie, Pratique), each with its id, title, the `Matiere` values of each category, and `extras`: the exam's own subjects, each with an id, a title and its `Matiere` values |
 
-`_data/flashcards.js` loads them through `config/flashcards.js`, which parses with `config/csv.js`:
+`_data/flashcards.js` loads them through `config/flashcards.js`, which parses with `config/csv.js` and reads the exams with `config/exams.js`:
 
 - **Subjects.** An exam's subjects are the core categories, in their listed order, then its extras. A subject's id is prefixed with its exam's id (`pratique-hardware`). `Matiere` picks a card's subject. Cards are sorted by exam, then by subject, then by source. Each subject and source has its card count. A card also carries its origin, "Pratique · Réseau".
 - **Format.** UTF-8, with a leading BOM stripped. The separator is `;` if the header line holds one, `,` otherwise. Standard CSV quoting.
 - **Card text.** `Front`, `Back` and `Extra` are escaped, then `<br>` and line breaks give `<br>`, `<b>` gives `<strong>`, and `` `text` `` gives `<code>`. `Importance` is not used.
 - **Checks.** Rows with no `Front`, `Back` and `Extra` are skipped. These fail the build, naming the file and the line: text with U+FFFD (a file saved as Windows-1252), a quote not closed, a header that is not exactly the 5 columns, a row with another number of fields, an empty `Front` or `Back`, a `Matiere` not in `flashcards.json`, a category in an exam that is not in `categories`, a `Front` repeated in a subject of one source, any other markup, or a backtick not closed.
 
-`flashcards.njk` is one page at `flashcards/`, tagged `flashcards`. Every card is written into the page as a hidden list, with its subject and source, so the page needs no request. Its inline script has 2 screens.
+`flashcards.njk` is one page at `flashcards/`. Every card is written into the page as a hidden list, with its subject and source, so the page needs no request. Its inline script has 2 screens.
 
 The settings screen comes first:
 
@@ -73,8 +80,9 @@ The study screen shows one card at a time, with its origin above it:
 | `css/style.css` | every page except the exam results | the whole style |
 | `js/common.js` | exercises | hint/answer panels (one open at a time), feedback line, wrong-field marking |
 | `js/subnet.js` | subnet lesson and exercise | subnet calculations and their rendering |
-| `_includes/layouts/base.njk` | every page except the exam results | the head and the back link |
-| `_includes/partials/` | the layout, the home page | the back link, one home page tab |
+| `_includes/layouts/base.njk` | every page except the exam results | the head, the main menu, the breadcrumb, and what surrounds a step |
+| `_includes/layouts/exam.njk` | the 2 exam pages | an exam's subjects and steps |
+| `_includes/partials/` | the layouts, the home page, the steps | the main menu, a step's heading, the list of steps, a step's icon, the practice exam card |
 | `_includes/icons/` | pages, through `{% icon "name" %}` | one SVG file per icon |
 
 Scripts are plain `<script>` files, not modules.

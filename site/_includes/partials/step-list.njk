@@ -1,0 +1,12 @@
+{#- The steps of one subject. Expects `steps`. #}
+    <ol class="step-list">
+{%- for step in steps %}
+{%- set kind = step.data.tags | page_kind %}
+      <li>
+        <a class="step-link" href="{{ rootPrefix }}{{ step.url.slice(1) }}"{% if step.url == page.url %} aria-current="page"{% endif %}>
+          <span class="step-marker">{% include "partials/kind-icon.njk" %}</span>
+          <span>{{ step.data.title }}</span>
+        </a>
+      </li>
+{%- endfor %}
+    </ol>

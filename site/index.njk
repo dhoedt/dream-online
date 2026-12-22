@@ -5,86 +5,29 @@ title: Cours d'informatique - DYL
 {% block main %}
   <h1>{{ title }}</h1>
 
-  <div class="tabs" role="tablist" aria-label="Sections du site">
-    <button type="button" role="tab" id="tab-exercises" aria-controls="exercises">Exercices</button>
-    <button type="button" role="tab" id="tab-lessons" aria-controls="lessons">Leçons</button>
-    <button type="button" role="tab" id="tab-flashcards" aria-controls="flashcards">Flashcards</button>
-    <button type="button" role="tab" id="tab-resources" aria-controls="resources">Ressources</button>
+  <h2 class="section-title">Les deux examens</h2>
+  <div class="card-grid">
+{%- for exam in collections.exams %}
+    <a class="card" href="{{ rootPrefix }}{{ exam.id }}/">
+      <h2>{{ exam.title }}</h2>
+      <p>{% for subject in exam.subjects %}{{ subject.title }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    </a>
+{%- endfor %}
   </div>
 
-  <section class="tab-panel" role="tabpanel" id="resources" aria-labelledby="tab-resources">
-    <ul class="exercise-list">
-{%- for resource in resources %}
-      <li>
-        <a class="exercise-link" href="{{ resource.url }}" target="_blank" rel="noopener">
-          <span class="exercise-title">{{ resource.title }}</span>
-          <span class="link-host">{{ resource.host }}</span>
-        </a>
-      </li>
-{%- endfor %}
-    </ul>
-  </section>
-
-  <section class="tab-panel" role="tabpanel" id="flashcards" aria-labelledby="tab-flashcards">
-    <ul class="exercise-list">
-      <li>
-        <a class="exercise-link" href="{{ rootPrefix }}flashcards/">
-          <span class="exercise-title">Réviser les flashcards</span>
-          <span class="link-host">{{ flashcards.cards.length }} cartes, à filtrer par examen, matière et type</span>
-        </a>
-      </li>
-    </ul>
-  </section>
-
-  <section class="tab-panel" role="tabpanel" id="lessons" aria-labelledby="tab-lessons">
-{%- set pages = collections.lessons %}
-{% include "partials/page-list.njk" %}
-  </section>
-
-  <section class="tab-panel" role="tabpanel" id="exercises" aria-labelledby="tab-exercises">
-{%- set pages = collections.exercises %}
-{% include "partials/page-list.njk" %}
-  </section>
+  <h2 class="section-title">Réviser et se tester</h2>
+  <div class="card-grid">
+    <a class="card" href="{{ rootPrefix }}flashcards/">
+      <h2 class="icon-heading"><span class="kind-icon">{% icon "cards" %}</span>Flashcards</h2>
+      <p>{{ flashcards.cards.length }} cartes à réviser librement, en mélangeant les examens et les matières de votre choix.</p>
+    </a>
+{%- set exam = collections.exams[0] %}
+{% include "partials/practice-exam.njk" %}
+  </div>
 {% endblock %}
 
 {% block after_main %}
 <footer class="site-footer">
   <p>build: <time datetime="{{ build.datetime }}">{{ build.label }}</time> · {{ build.commit }}</p>
 </footer>
-
-<script>
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-
-  // The active tab is kept in the URL (#lessons, #exercises…) so it survives the back button.
-  function selectTab(panelId) {
-    for (const tab of tabs) {
-      const isSelected = tab.getAttribute('aria-controls') === panelId;
-      tab.setAttribute('aria-selected', String(isSelected));
-      tab.tabIndex = isSelected ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !isSelected;
-    }
-    history.replaceState(null, '', `#${panelId}`);
-  }
-
-  function panelIdFromHash() {
-    const hashId = location.hash.slice(1);
-    const hasTab = tabs.some((tab) => tab.getAttribute('aria-controls') === hashId);
-    return hasTab ? hashId : tabs[0].getAttribute('aria-controls');
-  }
-
-  for (const tab of tabs) {
-    tab.addEventListener('click', () => selectTab(tab.getAttribute('aria-controls')));
-    tab.addEventListener('keydown', (event) => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (!step) {
-        return;
-      }
-      const nextTab = tabs[(tabs.indexOf(tab) + step + tabs.length) % tabs.length];
-      selectTab(nextTab.getAttribute('aria-controls'));
-      nextTab.focus();
-    });
-  }
-
-  selectTab(panelIdFromHash());
-</script>
 {% endblock %}
